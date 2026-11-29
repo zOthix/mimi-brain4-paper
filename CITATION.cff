@@ -4,14 +4,23 @@ title: "Code and data for: Deployment-Time Plasticity and Experience-Driven Memo
 type: software
 license: "LicenseRef-PolyForm-Noncommercial-1.0.0"
 version: "paper-1.0"
-date-released: "[AUTHORS TO COMPLETE]"
+date-released: "2026-11-29"
 repository-code: "https://github.com/zOthix/mimi-brain4-paper"
 authors:
-  - name: "[AUTHORS TO COMPLETE: names, order, affiliations, as in the paper]"
+  - family-names: "Aitsam"
+    given-names: "Rana"
+    affiliation: "K-hive Pvt Ltd (Khive Labs), Rawalpindi/Islamabad, Pakistan"
+    email: "ranaa@khive.io"
+  - family-names: "Kazmi"
+    given-names: "Anab Batool"
+    affiliation: "Department of Computer Science, National University of Modern Languages (NUML), Islamabad, Pakistan"
 preferred-citation:
   type: article
   title: "Deployment-Time Plasticity and Experience-Driven Memory in a Compact Recurrent Reinforcement Learner: A Pre-Registered Empirical Study"
   authors:
-    - name: "[AUTHORS TO COMPLETE]"
-  journal: "[AUTHORS TO COMPLETE]"
+    - family-names: "Aitsam"
+      given-names: "Rana"
+    - family-names: "Kazmi"
+      given-names: "Anab Batool"
+  status: preprint
   year: 2026

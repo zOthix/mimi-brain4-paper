@@ -7,7 +7,7 @@ decision rules, the result files with their verdicts, and the figure scripts.
 Licence: **PolyForm Noncommercial 1.0.0** (`LICENSE`). Research, teaching and other non-commercial use are allowed.
 Commercial use needs a separate licence from the authors.
 
-Required Notice: Copyright (c) 2026 the authors of the paper above.
+Required Notice: Copyright (c) 2026 Rana Aitsam (K-hive Pvt Ltd) and Anab Batool Kazmi.
 
 ## Layout: one folder per measurement commit
 
