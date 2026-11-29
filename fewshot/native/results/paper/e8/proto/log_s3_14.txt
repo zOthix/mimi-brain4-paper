@@ -1,0 +1,52 @@
+shot 1 ep 500 loss 0.9546 val 0.9575 best 0.9575@500 9s
+shot 1 ep 1000 loss 0.6160 val 0.9645 best 0.9645@1000 18s
+shot 1 ep 1500 loss 0.5499 val 0.9700 best 0.9700@1500 27s
+shot 1 ep 2000 loss 0.3805 val 0.9765 best 0.9765@2000 35s
+shot 1 ep 2500 loss 0.3167 val 0.9780 best 0.9780@2500 44s
+shot 1 ep 3000 loss 0.4301 val 0.9815 best 0.9815@3000 53s
+shot 1 ep 3500 loss 0.2522 val 0.9780 best 0.9815@3000 61s
+shot 1 ep 4000 loss 0.1799 val 0.9820 best 0.9820@4000 69s
+shot 1 ep 4500 loss 0.2110 val 0.9805 best 0.9820@4000 77s
+shot 1 ep 5000 loss 0.3284 val 0.9825 best 0.9825@5000 85s
+shot 1 ep 5500 loss 0.1288 val 0.9810 best 0.9825@5000 92s
+shot 1 ep 6000 loss 0.1843 val 0.9830 best 0.9830@6000 100s
+shot 1 ep 6500 loss 0.2461 val 0.9830 best 0.9830@6000 108s
+shot 1 ep 7000 loss 0.2020 val 0.9840 best 0.9840@7000 115s
+shot 1 ep 7500 loss 0.1508 val 0.9845 best 0.9845@7500 123s
+shot 1 ep 8000 loss 0.1580 val 0.9805 best 0.9845@7500 131s
+shot 1 ep 8500 loss 0.1431 val 0.9840 best 0.9845@7500 140s
+shot 1 ep 9000 loss 0.2317 val 0.9820 best 0.9845@7500 148s
+shot 1 ep 9500 loss 0.2174 val 0.9825 best 0.9845@7500 155s
+shot 1 ep 10000 loss 0.2136 val 0.9845 best 0.9845@7500 163s
+shot 1 ep 10500 loss 0.1903 val 0.9835 best 0.9845@7500 171s
+shot 1 ep 11000 loss 0.1183 val 0.9845 best 0.9845@7500 178s
+shot 1 ep 11500 loss 0.1905 val 0.9835 best 0.9845@7500 186s
+shot 1 ep 12000 loss 0.2091 val 0.9845 best 0.9845@7500 194s
+TEST way 5 shot 1 side 14 seed 3: right 0.9647 se 0.0019
+TEST way 20 shot 1 side 14 seed 3: right 0.8935 se 0.0016
+shot 5 ep 500 loss 0.1780 val 0.9835 best 0.9835@500 9s
+shot 5 ep 1000 loss 0.1372 val 0.9895 best 0.9895@1000 19s
+shot 5 ep 1500 loss 0.1640 val 0.9920 best 0.9920@1500 28s
+shot 5 ep 2000 loss 0.1252 val 0.9940 best 0.9940@2000 37s
+shot 5 ep 2500 loss 0.1031 val 0.9940 best 0.9940@2000 46s
+shot 5 ep 3000 loss 0.0488 val 0.9910 best 0.9940@2000 55s
+shot 5 ep 3500 loss 0.0853 val 0.9920 best 0.9940@2000 64s
+shot 5 ep 4000 loss 0.0717 val 0.9925 best 0.9940@2000 73s
+shot 5 ep 4500 loss 0.0337 val 0.9925 best 0.9940@2000 82s
+shot 5 ep 5000 loss 0.0549 val 0.9935 best 0.9940@2000 91s
+shot 5 ep 5500 loss 0.0697 val 0.9935 best 0.9940@2000 100s
+shot 5 ep 6000 loss 0.0140 val 0.9945 best 0.9945@6000 109s
+shot 5 ep 6500 loss 0.0295 val 0.9930 best 0.9945@6000 118s
+shot 5 ep 7000 loss 0.0345 val 0.9940 best 0.9945@6000 128s
+shot 5 ep 7500 loss 0.0641 val 0.9945 best 0.9945@6000 137s
+shot 5 ep 8000 loss 0.0411 val 0.9940 best 0.9945@6000 146s
+shot 5 ep 8500 loss 0.0505 val 0.9940 best 0.9945@6000 155s
+shot 5 ep 9000 loss 0.0576 val 0.9940 best 0.9945@6000 164s
+shot 5 ep 9500 loss 0.0731 val 0.9945 best 0.9945@6000 173s
+shot 5 ep 10000 loss 0.0135 val 0.9940 best 0.9945@6000 182s
+shot 5 ep 10500 loss 0.0346 val 0.9950 best 0.9950@10500 190s
+shot 5 ep 11000 loss 0.0464 val 0.9940 best 0.9950@10500 199s
+shot 5 ep 11500 loss 0.0362 val 0.9940 best 0.9950@10500 208s
+shot 5 ep 12000 loss 0.0298 val 0.9940 best 0.9950@10500 217s
+TEST way 5 shot 5 side 14 seed 3: right 0.9896 se 0.0010
+TEST way 20 shot 5 side 14 seed 3: right 0.9672 se 0.0009

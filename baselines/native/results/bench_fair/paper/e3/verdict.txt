@@ -1,0 +1,22 @@
+TABLE E3 ppo c14/det + failure memory k=3 77M: fresh blocks 0.2708 (se 0.0032, n=10) | block 700000 0.2720 (se 0.0046) | seeds with NaN-guard skips 0
+FAMILIES E3 ppo c14/det + failure memory k=3 fresh: bandit4 0.210 context 0.638 detour 0.392 distract 0.000 harlow 0.015 maze 0.950 observe 0.000 probreversal 0.431 tool 0.000 watermaze 0.072
+TABLE E4a ppo c14/det no memory 77M: fresh blocks 0.0977 (se 0.0022, n=10) | block 700000 0.0996 (se 0.0043) | seeds with NaN-guard skips 0
+FAMILIES E4a ppo c14/det no memory fresh: bandit4 0.212 context 0.052 detour 0.189 distract 0.005 harlow 0.014 maze 0.007 observe 0.000 probreversal 0.431 tool 0.000 watermaze 0.068
+VERDICT HELPS paper-e3 ppo: with memory 0.2708 (se 0.0032) vs without 0.0977 (se 0.0022): gain +0.1732 (+44.1 se)
+GAIN-BY-FAMILY ppo: bandit4 -0.002 context +0.586 detour +0.204 distract -0.005 harlow +0.001 maze +0.943 observe +0.000 probreversal +0.000 tool +0.000 watermaze +0.004
+TABLE E3 rppo c14/det + failure memory k=3 77M: fresh blocks 0.2362 (se 0.0045, n=10) | block 700000 0.2371 (se 0.0053) | seeds with NaN-guard skips 0
+FAMILIES E3 rppo c14/det + failure memory k=3 fresh: bandit4 0.210 context 0.631 detour 0.129 distract 0.000 harlow 0.016 maze 0.944 observe 0.000 probreversal 0.431 tool 0.000 watermaze 0.002
+TABLE E4a rppo c14/det no memory 77M: fresh blocks 0.0894 (se 0.0059, n=10) | block 700000 0.0889 (se 0.0057) | seeds with NaN-guard skips 0
+FAMILIES E4a rppo c14/det no memory fresh: bandit4 0.220 context 0.072 detour 0.029 distract 0.005 harlow 0.216 maze 0.003 observe 0.001 probreversal 0.349 tool 0.000 watermaze 0.000
+VERDICT HELPS paper-e3 rppo: with memory 0.2362 (se 0.0045) vs without 0.0894 (se 0.0059): gain +0.1467 (+19.7 se)
+GAIN-BY-FAMILY rppo: bandit4 -0.010 context +0.559 detour +0.100 distract -0.005 harlow -0.200 maze +0.941 observe -0.001 probreversal +0.082 tool +0.000 watermaze +0.002
+TABLE E3 rl2na c0/det + failure memory k=1.5 77M: fresh blocks 0.2254 (se 0.0035, n=10) | block 700000 0.2246 (se 0.0035) | seeds with NaN-guard skips 0
+FAMILIES E3 rl2na c0/det + failure memory k=1.5 fresh: bandit4 0.209 context 0.630 detour 0.019 distract 0.001 harlow 0.055 maze 0.938 observe 0.000 probreversal 0.397 tool 0.000 watermaze 0.006
+TABLE E4a rl2na c0/det no memory 77M: fresh blocks 0.0938 (se 0.0058, n=10) | block 700000 0.0935 (se 0.0063) | seeds with NaN-guard skips 0
+FAMILIES E4a rl2na c0/det no memory fresh: bandit4 0.202 context 0.091 detour 0.032 distract 0.005 harlow 0.239 maze 0.012 observe 0.001 probreversal 0.354 tool 0.000 watermaze 0.003
+VERDICT HELPS paper-e3 rl2na: with memory 0.2254 (se 0.0035) vs without 0.0938 (se 0.0058): gain +0.1316 (+19.4 se)
+GAIN-BY-FAMILY rl2na: bandit4 +0.007 context +0.540 detour -0.013 distract -0.004 harlow -0.184 maze +0.926 observe -0.001 probreversal +0.043 tool +0.000 watermaze +0.003
+VERDICT CLAIM the memory helps any learner (all three HELP)
+TABLE v4 nofm (E1, ten raisings, dbe, fresh blocks): 0.4386 (se 0.0082)
+VERDICT CLAIM the learner wins without the memory: v4 nofm minus each memory-wrapped baseline ppo +0.1678 (+18.9 se), rppo +0.2024 (+21.5 se), rl2na +0.2132 (+23.8 se)
+PREDICTION all memory-wrapped baselines under 0.2: FAILED

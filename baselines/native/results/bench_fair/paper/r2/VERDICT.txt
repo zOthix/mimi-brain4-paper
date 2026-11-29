@@ -1,0 +1,13 @@
+TABLE r2 held ppo c14 + pathway eta=0.075 sig=0.1: n=10 det 0.0762 (se 0.0006) sampled 0.0750 (se 0.0006)
+  FAMILIES r2 held ppo det: harlow 0.016 maze 0.033 probreversal 0.436 distract 0.007 tool 0.000 detour 0.003 watermaze 0.010 observe 0.000 bandit4 0.221 context 0.035
+TABLE r2 held rppo c14 + pathway eta=0.0025 sig=0.1: n=10 det 0.0847 (se 0.0025) sampled 0.0843 (se 0.0025)
+  FAMILIES r2 held rppo det: harlow 0.063 maze 0.040 probreversal 0.387 distract 0.003 tool 0.000 detour 0.047 watermaze 0.010 observe 0.002 bandit4 0.216 context 0.079
+TABLE r2 held pathway alone eta=0.025 sig=0.1: 0.0787 (32 lives x 3 blocks)
+TABLE r2 blind ppo c14 + pathway eta=0.075 sig=0.1: n=10 det 0.0525 (se 0.0003) sampled 0.0522 (se 0.0003)
+  FAMILIES r2 blind ppo det: bandit3 0.247 cuemap5 0.110 relevantfeature 0.020 delaymatch 0.000 hiddengoal 0.002 cuecorner 0.000 sequence4 0.009 linearrule 0.032
+TABLE r2 blind rppo c14 + pathway eta=0.0025 sig=0.1: n=10 det 0.0455 (se 0.0027) sampled 0.0453 (se 0.0029)
+  FAMILIES r2 blind rppo det: bandit3 0.192 cuemap5 0.092 relevantfeature 0.019 delaymatch 0.000 hiddengoal 0.023 cuecorner 0.000 sequence4 0.009 linearrule 0.028
+TABLE r2 blind pathway alone eta=0.025 sig=0.1: 0.0541 (32 lives x 3 blocks)
+BITS PASS: held-out det re-score equal to the in-training block read, life for life
+VERDICT PASS paper-r2 held: ten raisings E1 fm/dbe held-out ten 0.4977 (95% CI lower 0.4801) vs best plastic baseline rppo+pathway entry max(det,sampled) 0.0847 + 2 se 0.0896; pathway alone 0.0787 (below our lower CI)
+SECONDARY PASS paper-r2 blind: ten raisings E2 fm/dbe blind 8 0.0672 (95% CI lower 0.0648) vs best plastic baseline ppo+pathway entry max(det,sampled) 0.0525 + 2 se 0.0530; pathway alone 0.0541 (below our lower CI)

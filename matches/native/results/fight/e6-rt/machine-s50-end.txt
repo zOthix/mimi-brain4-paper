@@ -1,0 +1,6 @@
+type=c6a.2xlarge
+lifecycle=on-demand
+cpus=8
+model=AMD EPYC 7R13 Processor
+date=2026-11-26T23:05:44Z
+commit=1af359b7

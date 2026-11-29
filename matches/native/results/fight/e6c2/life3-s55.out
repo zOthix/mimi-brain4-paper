@@ -1,0 +1,3 @@
+[100%] Built target brain4_shared
+LIFE agent fresh obs a opp ERHEA_PI seed 255 rounds 100 win 0.790 diff 137.9  second-half win 0.800 diff 136.7
+LIFE agent fresh obs a opp ERHEA_PI seed 255 rounds 100 win 0.610 diff 27.9  second-half win 0.780 diff 95.2

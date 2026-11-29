@@ -1,0 +1,278 @@
+RFEX 0 same_expert_as_this_family_last_time -1.000 of 0 experts 1.46 expert_changes_so_far 7.2 subgoal_updates 3.7 subgoal_felt 0.00 registered 2.7 merged 2.2 pruned 0.0 direct 0.0 by_low_reward 4.6
+RFEX 1 same_expert_as_this_family_last_time 0.400 of 5 experts 1.52 expert_changes_so_far 19.4 subgoal_updates 7.0 subgoal_felt 0.00 registered 6.3 merged 5.8 pruned 0.0 direct 0.0 by_low_reward 15.0
+RFEX 2 same_expert_as_this_family_last_time 0.700 of 10 experts 1.55 expert_changes_so_far 32.1 subgoal_updates 10.9 subgoal_felt 0.00 registered 10.2 merged 9.7 pruned 0.0 direct 0.0 by_low_reward 28.8
+RFEX 3 same_expert_as_this_family_last_time 0.571 of 21 experts 1.58 expert_changes_so_far 47.6 subgoal_updates 14.6 subgoal_felt 0.00 registered 14.0 merged 13.3 pruned 0.0 direct 0.0 by_low_reward 45.6
+RFEX 4 same_expert_as_this_family_last_time 0.700 of 20 experts 1.83 expert_changes_so_far 61.2 subgoal_updates 18.0 subgoal_felt 0.00 registered 17.2 merged 16.3 pruned 0.0 direct 0.0 by_low_reward 60.8
+RFEX 5 same_expert_as_this_family_last_time 0.533 of 15 experts 1.70 expert_changes_so_far 76.3 subgoal_updates 22.1 subgoal_felt 0.00 registered 20.8 merged 20.0 pruned 0.0 direct 0.0 by_low_reward 74.6
+RFEX 6 same_expert_as_this_family_last_time 0.444 of 18 experts 2.13 expert_changes_so_far 94.1 subgoal_updates 26.5 subgoal_felt 0.00 registered 24.3 merged 23.1 pruned 0.0 direct 0.0 by_low_reward 88.3
+RFEX 7 same_expert_as_this_family_last_time 0.625 of 24 experts 1.66 expert_changes_so_far 107.8 subgoal_updates 30.5 subgoal_felt 0.00 registered 27.6 merged 26.8 pruned 0.0 direct 0.0 by_low_reward 98.8
+RFEX 8 same_expert_as_this_family_last_time 0.613 of 31 experts 1.58 expert_changes_so_far 122.1 subgoal_updates 34.0 subgoal_felt 0.00 registered 31.3 merged 30.6 pruned 0.0 direct 0.0 by_low_reward 113.5
+RFEX 9 same_expert_as_this_family_last_time 0.690 of 29 experts 1.65 expert_changes_so_far 135.9 subgoal_updates 38.1 subgoal_felt 0.00 registered 34.8 merged 34.0 pruned 0.0 direct 0.0 by_low_reward 126.5
+RFEX 10 same_expert_as_this_family_last_time 0.774 of 31 experts 1.72 expert_changes_so_far 146.8 subgoal_updates 41.7 subgoal_felt 0.00 registered 37.9 merged 37.0 pruned 0.0 direct 0.0 by_low_reward 136.8
+RFEX 11 same_expert_as_this_family_last_time 0.516 of 31 experts 1.95 expert_changes_so_far 160.7 subgoal_updates 45.9 subgoal_felt 0.00 registered 40.8 merged 39.6 pruned 0.0 direct 0.0 by_low_reward 149.5
+RFEX 12 same_expert_as_this_family_last_time 0.571 of 21 experts 2.01 expert_changes_so_far 175.2 subgoal_updates 50.3 subgoal_felt 0.00 registered 42.7 merged 41.5 pruned 0.0 direct 0.0 by_low_reward 158.8
+ROUND 0 stretches 13 mean_eff 0.0487 best_mind 0.1927 seconds 115 right_at_end 0.4378 harlow_trial2 0.0289
+RCUM 0 bandit 1902 109689 reversal 642 109729 delay 128 38082 memory 128 47165 sequence 128 69794 nav 128 7481 forage 128 7139 cuereward 544 109711 match 128 85395 gonogo 128 109738 pairs 23733 329163
+RTRIAL2 0 pairs 0.5007 problems_so_far 23733
+RFAM 0 bandit 0.025 0.515 reversal 0.014 0.511 delay 0.011 0.521 memory 0.000 0.500 sequence 0.000 0.497 nav 0.000 0.001 forage 0.000 0.000 cuereward 0.003 0.465 match 0.267 0.634 gonogo 0.007 0.501 pairs 0.102 0.515
+RFEX 13 same_expert_as_this_family_last_time 0.617 of 128 experts 1.66 expert_changes_so_far 189.3 subgoal_updates 53.9 subgoal_felt 0.00 registered 46.0 merged 45.1 pruned 0.0 direct 0.0 by_low_reward 170.1
+RFEX 14 same_expert_as_this_family_last_time 0.648 of 128 experts 1.66 expert_changes_so_far 203.1 subgoal_updates 57.2 subgoal_felt 0.00 registered 49.2 merged 48.3 pruned 0.0 direct 0.0 by_low_reward 182.6
+RFEX 15 same_expert_as_this_family_last_time 0.617 of 128 experts 1.58 expert_changes_so_far 214.9 subgoal_updates 61.1 subgoal_felt 0.00 registered 52.9 merged 52.0 pruned 0.0 direct 0.0 by_low_reward 195.4
+RFEX 16 same_expert_as_this_family_last_time 0.609 of 128 experts 1.62 expert_changes_so_far 227.8 subgoal_updates 64.5 subgoal_felt 0.00 registered 56.1 merged 55.2 pruned 0.0 direct 0.0 by_low_reward 210.3
+RFEX 17 same_expert_as_this_family_last_time 0.641 of 128 experts 1.69 expert_changes_so_far 240.7 subgoal_updates 68.6 subgoal_felt 0.00 registered 59.1 merged 58.1 pruned 0.0 direct 0.0 by_low_reward 222.7
+RFEX 18 same_expert_as_this_family_last_time 0.547 of 128 experts 1.85 expert_changes_so_far 253.3 subgoal_updates 72.9 subgoal_felt 0.00 registered 61.8 merged 60.6 pruned 0.0 direct 0.0 by_low_reward 235.4
+RFEX 19 same_expert_as_this_family_last_time 0.531 of 128 experts 1.85 expert_changes_so_far 266.9 subgoal_updates 77.5 subgoal_felt 0.00 registered 64.6 merged 63.4 pruned 0.0 direct 0.0 by_low_reward 247.3
+RFEX 20 same_expert_as_this_family_last_time 0.586 of 128 experts 1.71 expert_changes_so_far 283.0 subgoal_updates 81.5 subgoal_felt 0.00 registered 68.6 merged 67.5 pruned 0.0 direct 0.0 by_low_reward 260.5
+RFEX 21 same_expert_as_this_family_last_time 0.594 of 128 experts 1.74 expert_changes_so_far 297.2 subgoal_updates 85.0 subgoal_felt 0.00 registered 72.5 merged 71.3 pruned 0.0 direct 0.0 by_low_reward 273.9
+RFEX 22 same_expert_as_this_family_last_time 0.578 of 128 experts 1.83 expert_changes_so_far 313.3 subgoal_updates 88.9 subgoal_felt 0.00 registered 76.6 merged 75.3 pruned 0.0 direct 0.0 by_low_reward 287.2
+RFEX 23 same_expert_as_this_family_last_time 0.594 of 128 experts 1.85 expert_changes_so_far 328.8 subgoal_updates 92.2 subgoal_felt 0.00 registered 79.9 merged 78.5 pruned 0.0 direct 0.0 by_low_reward 299.6
+RFEX 24 same_expert_as_this_family_last_time 0.641 of 128 experts 1.77 expert_changes_so_far 341.0 subgoal_updates 96.3 subgoal_felt 0.00 registered 83.0 merged 81.6 pruned 0.0 direct 0.0 by_low_reward 311.2
+RFEX 25 same_expert_as_this_family_last_time 0.586 of 128 experts 1.78 expert_changes_so_far 355.6 subgoal_updates 100.0 subgoal_felt 0.00 registered 86.5 merged 85.1 pruned 0.0 direct 0.0 by_low_reward 325.4
+ROUND 1 stretches 26 mean_eff 0.0969 best_mind 0.2253 seconds 231 right_at_end 0.4590 harlow_trial2 0.0287
+RCUM 1 bandit 3786 219470 reversal 1284 219414 delay 256 77515 memory 256 94480 sequence 256 139601 nav 256 14898 forage 256 14069 cuereward 1091 219435 match 256 170752 gonogo 256 219429 pairs 47398 658308
+RTRIAL2 1 pairs 0.4980 problems_so_far 47398
+RFAM 1 bandit 0.042 0.529 reversal 0.021 0.517 delay 0.047 0.539 memory 0.000 0.505 sequence 0.019 0.503 nav 0.000 0.001 forage 0.000 0.000 cuereward 0.003 0.460 match 0.743 0.858 gonogo 0.008 0.501 pairs 0.126 0.518
+RFEX 26 same_expert_as_this_family_last_time 0.625 of 128 experts 1.77 expert_changes_so_far 368.5 subgoal_updates 103.9 subgoal_felt 0.00 registered 89.6 merged 88.2 pruned 0.0 direct 0.0 by_low_reward 338.8
+RFEX 27 same_expert_as_this_family_last_time 0.555 of 128 experts 1.90 expert_changes_so_far 382.1 subgoal_updates 108.0 subgoal_felt 0.00 registered 92.4 merged 90.9 pruned 0.0 direct 0.0 by_low_reward 351.6
+RFEX 28 same_expert_as_this_family_last_time 0.617 of 128 experts 1.73 expert_changes_so_far 396.9 subgoal_updates 111.7 subgoal_felt 0.00 registered 95.6 merged 94.2 pruned 0.0 direct 0.0 by_low_reward 365.6
+RFEX 29 same_expert_as_this_family_last_time 0.594 of 128 experts 1.74 expert_changes_so_far 409.6 subgoal_updates 115.7 subgoal_felt 0.00 registered 98.6 merged 97.2 pruned 0.0 direct 0.0 by_low_reward 380.2
+RFEX 30 same_expert_as_this_family_last_time 0.570 of 128 experts 1.88 expert_changes_so_far 424.5 subgoal_updates 119.7 subgoal_felt 0.00 registered 102.0 merged 100.4 pruned 0.0 direct 0.0 by_low_reward 394.6
+RFEX 31 same_expert_as_this_family_last_time 0.625 of 128 experts 1.77 expert_changes_so_far 437.4 subgoal_updates 123.7 subgoal_felt 0.00 registered 105.0 merged 103.5 pruned 0.0 direct 0.0 by_low_reward 405.7
+RFEX 32 same_expert_as_this_family_last_time 0.555 of 128 experts 1.70 expert_changes_so_far 452.1 subgoal_updates 127.6 subgoal_felt 0.00 registered 108.6 merged 107.1 pruned 0.0 direct 0.0 by_low_reward 418.6
+RFEX 33 same_expert_as_this_family_last_time 0.625 of 128 experts 1.78 expert_changes_so_far 466.8 subgoal_updates 131.5 subgoal_felt 0.00 registered 111.9 merged 110.4 pruned 0.0 direct 0.0 by_low_reward 434.1
+RFEX 34 same_expert_as_this_family_last_time 0.562 of 128 experts 1.89 expert_changes_so_far 480.6 subgoal_updates 135.9 subgoal_felt 0.00 registered 114.9 merged 113.2 pruned 0.0 direct 0.0 by_low_reward 445.8
+RFEX 35 same_expert_as_this_family_last_time 0.539 of 128 experts 1.70 expert_changes_so_far 497.3 subgoal_updates 139.9 subgoal_felt 0.00 registered 119.0 merged 117.3 pruned 0.0 direct 0.0 by_low_reward 459.4
+RFEX 36 same_expert_as_this_family_last_time 0.594 of 128 experts 1.82 expert_changes_so_far 510.6 subgoal_updates 143.7 subgoal_felt 0.00 registered 122.5 merged 120.7 pruned 0.0 direct 0.0 by_low_reward 473.1
+RFEX 37 same_expert_as_this_family_last_time 0.586 of 128 experts 1.78 expert_changes_so_far 524.0 subgoal_updates 147.7 subgoal_felt 0.00 registered 126.6 merged 124.8 pruned 0.0 direct 0.0 by_low_reward 484.6
+RFEX 38 same_expert_as_this_family_last_time 0.602 of 128 experts 1.73 expert_changes_so_far 538.2 subgoal_updates 151.5 subgoal_felt 0.00 registered 130.0 merged 128.2 pruned 0.0 direct 0.0 by_low_reward 496.8
+ROUND 2 stretches 39 mean_eff 0.1500 best_mind 0.3004 seconds 347 right_at_end 0.4734 harlow_trial2 0.0293
+RCUM 2 bandit 5678 329273 reversal 1939 329125 delay 384 115071 memory 384 141133 sequence 384 209408 nav 384 22343 forage 384 20941 cuereward 1652 329194 match 384 256072 gonogo 384 329149 pairs 71119 987532
+RTRIAL2 2 pairs 0.5085 problems_so_far 71119
+RFAM 2 bandit 0.023 0.528 reversal 0.045 0.549 delay 0.058 0.536 memory 0.160 0.570 sequence 0.092 0.538 nav 0.000 0.002 forage 0.000 0.000 cuereward 0.009 0.472 match 0.826 0.876 gonogo 0.008 0.497 pairs 0.243 0.529
+RFEX 39 same_expert_as_this_family_last_time 0.555 of 128 experts 1.86 expert_changes_so_far 551.5 subgoal_updates 155.3 subgoal_felt 0.00 registered 133.2 merged 131.3 pruned 0.0 direct 0.0 by_low_reward 510.4
+RFEX 40 same_expert_as_this_family_last_time 0.578 of 128 experts 1.82 expert_changes_so_far 564.1 subgoal_updates 159.4 subgoal_felt 0.00 registered 135.5 merged 133.6 pruned 0.0 direct 0.0 by_low_reward 522.8
+RFEX 41 same_expert_as_this_family_last_time 0.492 of 128 experts 1.75 expert_changes_so_far 579.8 subgoal_updates 163.1 subgoal_felt 0.00 registered 139.5 merged 137.6 pruned 0.0 direct 0.0 by_low_reward 537.1
+RFEX 42 same_expert_as_this_family_last_time 0.516 of 128 experts 1.80 expert_changes_so_far 596.4 subgoal_updates 166.9 subgoal_felt 0.00 registered 143.5 merged 141.5 pruned 0.0 direct 0.0 by_low_reward 553.2
+RFEX 43 same_expert_as_this_family_last_time 0.617 of 128 experts 1.65 expert_changes_so_far 608.8 subgoal_updates 171.4 subgoal_felt 0.00 registered 146.6 merged 144.8 pruned 0.0 direct 0.0 by_low_reward 566.5
+RFEX 44 same_expert_as_this_family_last_time 0.570 of 128 experts 1.88 expert_changes_so_far 625.1 subgoal_updates 175.3 subgoal_felt 0.00 registered 149.8 merged 147.7 pruned 0.0 direct 0.0 by_low_reward 582.8
+RFEX 45 same_expert_as_this_family_last_time 0.562 of 128 experts 1.73 expert_changes_so_far 638.2 subgoal_updates 179.6 subgoal_felt 0.00 registered 153.0 merged 151.1 pruned 0.0 direct 0.0 by_low_reward 596.3
+RFEX 46 same_expert_as_this_family_last_time 0.594 of 128 experts 1.87 expert_changes_so_far 653.3 subgoal_updates 183.9 subgoal_felt 0.00 registered 156.6 merged 154.5 pruned 0.0 direct 0.0 by_low_reward 611.1
+RFEX 47 same_expert_as_this_family_last_time 0.555 of 128 experts 1.73 expert_changes_so_far 668.7 subgoal_updates 187.7 subgoal_felt 0.00 registered 160.4 merged 158.5 pruned 0.0 direct 0.1 by_low_reward 625.7
+RFEX 48 same_expert_as_this_family_last_time 0.641 of 128 experts 1.77 expert_changes_so_far 681.3 subgoal_updates 191.8 subgoal_felt 0.00 registered 163.3 merged 161.2 pruned 0.0 direct 0.1 by_low_reward 640.2
+RFEX 49 same_expert_as_this_family_last_time 0.609 of 128 experts 1.60 expert_changes_so_far 696.4 subgoal_updates 195.5 subgoal_felt 0.00 registered 167.4 merged 165.5 pruned 0.0 direct 0.1 by_low_reward 654.7
+RFEX 50 same_expert_as_this_family_last_time 0.625 of 128 experts 1.75 expert_changes_so_far 709.4 subgoal_updates 199.2 subgoal_felt 0.00 registered 170.4 merged 168.3 pruned 0.0 direct 0.1 by_low_reward 669.1
+RFEX 51 same_expert_as_this_family_last_time 0.609 of 128 experts 1.65 expert_changes_so_far 721.8 subgoal_updates 202.2 subgoal_felt 0.00 registered 173.8 merged 171.8 pruned 0.0 direct 0.1 by_low_reward 683.1
+ROUND 3 stretches 52 mean_eff 0.2238 best_mind 0.4153 seconds 462 right_at_end 0.4997 harlow_trial2 0.0294
+RCUM 3 bandit 7564 438987 reversal 2642 438782 delay 512 150913 memory 512 187249 sequence 512 279219 nav 512 29907 forage 512 27822 cuereward 2202 438844 match 512 341424 gonogo 512 438871 pairs 94886 1316709
+RTRIAL2 3 pairs 0.5088 problems_so_far 94886
+RFAM 3 bandit 0.139 0.585 reversal 0.128 0.578 delay 0.071 0.553 memory 0.393 0.706 sequence 0.125 0.562 nav 0.000 0.002 forage 0.000 0.000 cuereward 0.006 0.479 match 0.880 0.896 gonogo 0.000 0.506 pairs 0.390 0.543
+RFEX 52 same_expert_as_this_family_last_time 0.625 of 128 experts 1.72 expert_changes_so_far 735.0 subgoal_updates 206.4 subgoal_felt 0.00 registered 177.3 merged 175.3 pruned 0.0 direct 0.1 by_low_reward 695.8
+RFEX 53 same_expert_as_this_family_last_time 0.586 of 128 experts 1.73 expert_changes_so_far 749.3 subgoal_updates 209.6 subgoal_felt 0.00 registered 180.5 merged 178.5 pruned 0.0 direct 0.1 by_low_reward 709.8
+RFEX 54 same_expert_as_this_family_last_time 0.648 of 128 experts 1.67 expert_changes_so_far 761.6 subgoal_updates 213.3 subgoal_felt 0.00 registered 184.1 merged 182.0 pruned 0.0 direct 0.1 by_low_reward 723.2
+RFEX 55 same_expert_as_this_family_last_time 0.711 of 128 experts 1.75 expert_changes_so_far 777.3 subgoal_updates 217.5 subgoal_felt 0.00 registered 187.1 merged 185.0 pruned 0.0 direct 0.1 by_low_reward 741.2
+RFEX 56 same_expert_as_this_family_last_time 0.695 of 128 experts 1.61 expert_changes_so_far 789.8 subgoal_updates 221.0 subgoal_felt 0.00 registered 190.6 merged 188.6 pruned 0.0 direct 0.1 by_low_reward 754.6
+RFEX 57 same_expert_as_this_family_last_time 0.555 of 128 experts 1.56 expert_changes_so_far 804.4 subgoal_updates 224.9 subgoal_felt 0.00 registered 194.5 merged 192.5 pruned 0.0 direct 0.1 by_low_reward 768.9
+RFEX 58 same_expert_as_this_family_last_time 0.586 of 128 experts 1.67 expert_changes_so_far 819.9 subgoal_updates 228.2 subgoal_felt 0.00 registered 198.2 merged 196.0 pruned 0.0 direct 0.1 by_low_reward 784.1
+RFEX 59 same_expert_as_this_family_last_time 0.570 of 128 experts 1.65 expert_changes_so_far 831.4 subgoal_updates 231.9 subgoal_felt 0.00 registered 201.3 merged 199.2 pruned 0.0 direct 0.1 by_low_reward 796.9
+RFEX 60 same_expert_as_this_family_last_time 0.523 of 128 experts 1.67 expert_changes_so_far 844.9 subgoal_updates 235.1 subgoal_felt 0.00 registered 205.0 merged 202.9 pruned 0.0 direct 0.1 by_low_reward 809.9
+RFEX 61 same_expert_as_this_family_last_time 0.578 of 128 experts 1.64 expert_changes_so_far 861.2 subgoal_updates 238.3 subgoal_felt 0.00 registered 209.4 merged 207.2 pruned 0.0 direct 0.1 by_low_reward 825.9
+RFEX 62 same_expert_as_this_family_last_time 0.617 of 128 experts 1.70 expert_changes_so_far 873.9 subgoal_updates 241.6 subgoal_felt 0.00 registered 212.5 merged 210.3 pruned 0.0 direct 0.1 by_low_reward 841.1
+RFEX 63 same_expert_as_this_family_last_time 0.578 of 128 experts 1.65 expert_changes_so_far 889.4 subgoal_updates 245.3 subgoal_felt 0.00 registered 216.5 merged 214.3 pruned 0.0 direct 0.1 by_low_reward 857.6
+RFEX 64 same_expert_as_this_family_last_time 0.602 of 128 experts 1.73 expert_changes_so_far 903.8 subgoal_updates 248.1 subgoal_felt 0.00 registered 220.1 merged 217.8 pruned 0.0 direct 0.1 by_low_reward 871.5
+ROUND 4 stretches 65 mean_eff 0.3058 best_mind 0.4850 seconds 578 right_at_end 0.5369 harlow_trial2 0.0298
+RCUM 4 bandit 9454 548804 reversal 3493 548526 delay 640 189567 memory 640 235026 sequence 640 348975 nav 640 37252 forage 640 34704 cuereward 2756 548547 match 640 426754 gonogo 640 548587 pairs 118581 1645802
+RTRIAL2 4 pairs 0.5160 problems_so_far 118581
+RFAM 4 bandit 0.504 0.759 reversal 0.273 0.624 delay 0.069 0.531 memory 0.406 0.725 sequence 0.217 0.612 nav 0.000 0.001 forage 0.000 0.000 cuereward 0.006 0.509 match 0.923 0.925 gonogo 0.011 0.502 pairs 0.522 0.597
+RFEX 65 same_expert_as_this_family_last_time 0.641 of 128 experts 1.65 expert_changes_so_far 918.8 subgoal_updates 251.2 subgoal_felt 0.00 registered 224.0 merged 221.8 pruned 0.0 direct 0.1 by_low_reward 886.3
+RFEX 66 same_expert_as_this_family_last_time 0.641 of 128 experts 1.69 expert_changes_so_far 932.7 subgoal_updates 254.0 subgoal_felt 0.00 registered 227.5 merged 225.2 pruned 0.0 direct 0.1 by_low_reward 899.1
+RFEX 67 same_expert_as_this_family_last_time 0.688 of 128 experts 1.60 expert_changes_so_far 943.0 subgoal_updates 257.2 subgoal_felt 0.00 registered 229.9 merged 227.7 pruned 0.0 direct 0.1 by_low_reward 912.1
+RFEX 68 same_expert_as_this_family_last_time 0.578 of 128 experts 1.65 expert_changes_so_far 958.7 subgoal_updates 260.3 subgoal_felt 0.00 registered 233.8 merged 231.5 pruned 0.0 direct 0.1 by_low_reward 928.6
+RFEX 69 same_expert_as_this_family_last_time 0.586 of 128 experts 1.66 expert_changes_so_far 972.5 subgoal_updates 263.1 subgoal_felt 0.00 registered 237.0 merged 234.7 pruned 0.0 direct 0.1 by_low_reward 943.3
+RFEX 70 same_expert_as_this_family_last_time 0.664 of 128 experts 1.63 expert_changes_so_far 984.4 subgoal_updates 266.0 subgoal_felt 0.00 registered 239.6 merged 237.4 pruned 0.0 direct 0.1 by_low_reward 958.2
+RFEX 71 same_expert_as_this_family_last_time 0.664 of 128 experts 1.52 expert_changes_so_far 998.1 subgoal_updates 269.0 subgoal_felt 0.00 registered 243.1 merged 240.9 pruned 0.0 direct 0.1 by_low_reward 973.5
+RFEX 72 same_expert_as_this_family_last_time 0.664 of 128 experts 1.65 expert_changes_so_far 1012.3 subgoal_updates 272.0 subgoal_felt 0.00 registered 245.9 merged 243.6 pruned 0.0 direct 0.1 by_low_reward 988.4
+RFEX 73 same_expert_as_this_family_last_time 0.664 of 128 experts 1.55 expert_changes_so_far 1026.9 subgoal_updates 275.1 subgoal_felt 0.00 registered 249.6 merged 247.3 pruned 0.0 direct 0.1 by_low_reward 1002.1
+RFEX 74 same_expert_as_this_family_last_time 0.609 of 128 experts 1.73 expert_changes_so_far 1042.4 subgoal_updates 277.3 subgoal_felt 0.00 registered 253.5 merged 251.1 pruned 0.0 direct 0.1 by_low_reward 1017.5
+RFEX 75 same_expert_as_this_family_last_time 0.664 of 128 experts 1.65 expert_changes_so_far 1056.0 subgoal_updates 280.2 subgoal_felt 0.00 registered 256.6 merged 254.2 pruned 0.0 direct 0.1 by_low_reward 1032.2
+RFEX 76 same_expert_as_this_family_last_time 0.617 of 128 experts 1.60 expert_changes_so_far 1067.5 subgoal_updates 282.5 subgoal_felt 0.00 registered 259.4 merged 257.0 pruned 0.0 direct 0.1 by_low_reward 1044.6
+RFEX 77 same_expert_as_this_family_last_time 0.609 of 128 experts 1.59 expert_changes_so_far 1080.1 subgoal_updates 284.9 subgoal_felt 0.00 registered 262.1 merged 259.8 pruned 0.0 direct 0.1 by_low_reward 1057.0
+ROUND 5 stretches 78 mean_eff 0.4268 best_mind 0.5371 seconds 694 right_at_end 0.5959 harlow_trial2 0.0331
+RCUM 5 bandit 11349 658492 reversal 4924 658346 delay 768 227591 memory 768 281644 sequence 768 418796 nav 768 44752 forage 768 41643 cuereward 3311 658293 match 768 512066 gonogo 768 658333 pairs 142228 1975185
+RTRIAL2 5 pairs 0.5730 problems_so_far 142228
+RFAM 5 bandit 0.598 0.812 reversal 0.588 0.766 delay 0.053 0.544 memory 0.526 0.750 sequence 0.219 0.608 nav 0.000 0.004 forage 0.000 0.000 cuereward 0.005 0.498 match 0.943 0.932 gonogo 0.018 0.508 pairs 0.866 0.775
+RFEX 78 same_expert_as_this_family_last_time 0.703 of 128 experts 1.51 expert_changes_so_far 1092.3 subgoal_updates 287.3 subgoal_felt 0.00 registered 265.1 merged 262.9 pruned 0.0 direct 0.1 by_low_reward 1069.8
+RFEX 79 same_expert_as_this_family_last_time 0.672 of 128 experts 1.62 expert_changes_so_far 1105.4 subgoal_updates 289.7 subgoal_felt 0.00 registered 268.4 merged 266.0 pruned 0.0 direct 0.1 by_low_reward 1084.7
+RFEX 80 same_expert_as_this_family_last_time 0.578 of 128 experts 1.72 expert_changes_so_far 1121.4 subgoal_updates 291.8 subgoal_felt 0.00 registered 271.5 merged 268.9 pruned 0.0 direct 0.1 by_low_reward 1101.0
+RFEX 81 same_expert_as_this_family_last_time 0.742 of 128 experts 1.66 expert_changes_so_far 1136.9 subgoal_updates 294.4 subgoal_felt 0.00 registered 274.7 merged 272.1 pruned 0.0 direct 0.1 by_low_reward 1116.2
+RFEX 82 same_expert_as_this_family_last_time 0.703 of 128 experts 1.45 expert_changes_so_far 1147.9 subgoal_updates 297.0 subgoal_felt 0.00 registered 277.6 merged 275.2 pruned 0.0 direct 0.1 by_low_reward 1127.8
+RFEX 83 same_expert_as_this_family_last_time 0.586 of 128 experts 1.77 expert_changes_so_far 1160.7 subgoal_updates 301.1 subgoal_felt 0.00 registered 279.5 merged 276.8 pruned 0.0 direct 0.1 by_low_reward 1139.7
+RFEX 84 same_expert_as_this_family_last_time 0.578 of 128 experts 1.66 expert_changes_so_far 1176.9 subgoal_updates 303.6 subgoal_felt 0.00 registered 282.8 merged 280.1 pruned 0.0 direct 0.1 by_low_reward 1154.7
+RFEX 85 same_expert_as_this_family_last_time 0.672 of 128 experts 1.66 expert_changes_so_far 1190.8 subgoal_updates 305.6 subgoal_felt 0.00 registered 285.8 merged 283.1 pruned 0.0 direct 0.1 by_low_reward 1168.7
+RFEX 86 same_expert_as_this_family_last_time 0.656 of 128 experts 1.58 expert_changes_so_far 1205.4 subgoal_updates 308.3 subgoal_felt 0.00 registered 289.7 merged 287.0 pruned 0.0 direct 0.1 by_low_reward 1183.2
+RFEX 87 same_expert_as_this_family_last_time 0.672 of 128 experts 1.57 expert_changes_so_far 1221.8 subgoal_updates 310.8 subgoal_felt 0.00 registered 293.2 merged 290.6 pruned 0.0 direct 0.1 by_low_reward 1197.8
+RFEX 88 same_expert_as_this_family_last_time 0.672 of 128 experts 1.80 expert_changes_so_far 1235.5 subgoal_updates 313.5 subgoal_felt 0.00 registered 296.1 merged 293.2 pruned 0.0 direct 0.1 by_low_reward 1210.6
+RFEX 89 same_expert_as_this_family_last_time 0.672 of 128 experts 1.67 expert_changes_so_far 1250.3 subgoal_updates 316.4 subgoal_felt 0.00 registered 299.0 merged 296.2 pruned 0.0 direct 0.1 by_low_reward 1224.5
+RFEX 90 same_expert_as_this_family_last_time 0.758 of 128 experts 1.77 expert_changes_so_far 1265.1 subgoal_updates 319.4 subgoal_felt 0.00 registered 302.2 merged 299.3 pruned 0.0 direct 0.1 by_low_reward 1238.5
+ROUND 6 stretches 91 mean_eff 0.4448 best_mind 0.5479 seconds 809 right_at_end 0.6202 harlow_trial2 0.0401
+RCUM 6 bandit 13245 768184 reversal 6763 768064 delay 896 264718 memory 896 327325 sequence 896 488591 nav 896 51966 forage 896 48545 cuereward 3862 767970 match 896 597349 gonogo 896 768089 pairs 165944 2304530
+RTRIAL2 6 pairs 0.6953 problems_so_far 165944
+RFAM 6 bandit 0.617 0.824 reversal 0.764 0.852 delay 0.066 0.531 memory 0.497 0.750 sequence 0.104 0.550 nav 0.000 0.002 forage 0.000 0.000 cuereward 0.016 0.540 match 0.944 0.922 gonogo 0.007 0.507 pairs 0.922 0.861
+RFEX 91 same_expert_as_this_family_last_time 0.695 of 128 experts 1.62 expert_changes_so_far 1278.4 subgoal_updates 322.3 subgoal_felt 0.00 registered 305.5 merged 302.7 pruned 0.0 direct 0.1 by_low_reward 1250.7
+RFEX 92 same_expert_as_this_family_last_time 0.695 of 128 experts 1.68 expert_changes_so_far 1291.5 subgoal_updates 324.7 subgoal_felt 0.00 registered 308.7 merged 305.7 pruned 0.0 direct 0.1 by_low_reward 1261.2
+RFEX 93 same_expert_as_this_family_last_time 0.672 of 128 experts 1.66 expert_changes_so_far 1305.0 subgoal_updates 326.7 subgoal_felt 0.00 registered 311.8 merged 308.8 pruned 0.0 direct 0.1 by_low_reward 1273.5
+RFEX 94 same_expert_as_this_family_last_time 0.734 of 128 experts 1.61 expert_changes_so_far 1316.9 subgoal_updates 328.9 subgoal_felt 0.00 registered 314.8 merged 311.8 pruned 0.0 direct 0.1 by_low_reward 1285.8
+RFEX 95 same_expert_as_this_family_last_time 0.617 of 128 experts 1.69 expert_changes_so_far 1331.8 subgoal_updates 331.7 subgoal_felt 0.00 registered 317.8 merged 314.7 pruned 0.0 direct 0.1 by_low_reward 1299.7
+RFEX 96 same_expert_as_this_family_last_time 0.688 of 128 experts 1.59 expert_changes_so_far 1341.7 subgoal_updates 333.9 subgoal_felt 0.00 registered 320.2 merged 317.1 pruned 0.0 direct 0.1 by_low_reward 1308.4
+RFEX 97 same_expert_as_this_family_last_time 0.688 of 128 experts 1.60 expert_changes_so_far 1354.4 subgoal_updates 336.0 subgoal_felt 0.00 registered 322.8 merged 319.7 pruned 0.0 direct 0.1 by_low_reward 1320.8
+RFEX 98 same_expert_as_this_family_last_time 0.617 of 128 experts 1.66 expert_changes_so_far 1366.1 subgoal_updates 338.1 subgoal_felt 0.00 registered 325.5 merged 322.4 pruned 0.0 direct 0.1 by_low_reward 1333.4
+RFEX 99 same_expert_as_this_family_last_time 0.656 of 128 experts 1.66 expert_changes_so_far 1377.5 subgoal_updates 340.7 subgoal_felt 0.00 registered 328.2 merged 325.0 pruned 0.0 direct 0.1 by_low_reward 1345.5
+RFEX 100 same_expert_as_this_family_last_time 0.641 of 128 experts 1.55 expert_changes_so_far 1391.5 subgoal_updates 343.0 subgoal_felt 0.00 registered 331.4 merged 328.3 pruned 0.0 direct 0.1 by_low_reward 1357.7
+RFEX 101 same_expert_as_this_family_last_time 0.594 of 128 experts 1.77 expert_changes_so_far 1405.9 subgoal_updates 345.4 subgoal_felt 0.00 registered 334.7 merged 331.4 pruned 0.0 direct 0.1 by_low_reward 1372.8
+RFEX 102 same_expert_as_this_family_last_time 0.625 of 128 experts 1.76 expert_changes_so_far 1422.1 subgoal_updates 347.6 subgoal_felt 0.00 registered 337.7 merged 334.4 pruned 0.0 direct 0.1 by_low_reward 1387.4
+RFEX 103 same_expert_as_this_family_last_time 0.602 of 128 experts 1.64 expert_changes_so_far 1436.2 subgoal_updates 350.3 subgoal_felt 0.00 registered 341.1 merged 337.9 pruned 0.0 direct 0.1 by_low_reward 1400.1
+ROUND 7 stretches 104 mean_eff 0.4808 best_mind 0.5967 seconds 925 right_at_end 0.6404 harlow_trial2 0.0458
+RCUM 7 bandit 15130 877938 reversal 8769 877763 delay 1024 302517 memory 1024 373428 sequence 1024 558377 nav 1024 59290 forage 1024 55474 cuereward 4416 877686 match 1024 682703 gonogo 1024 877817 pairs 189662 2633738
+RTRIAL2 7 pairs 0.7930 problems_so_far 189662
+RFAM 7 bandit 0.622 0.838 reversal 0.808 0.885 delay 0.162 0.572 memory 0.590 0.751 sequence 0.304 0.650 nav 0.000 0.001 forage 0.000 0.001 cuereward 0.010 0.515 match 0.944 0.930 gonogo 0.003 0.502 pairs 0.936 0.894
+RFEX 104 same_expert_as_this_family_last_time 0.680 of 128 experts 1.52 expert_changes_so_far 1449.5 subgoal_updates 353.1 subgoal_felt 0.00 registered 343.8 merged 340.7 pruned 0.0 direct 0.1 by_low_reward 1412.9
+RFEX 105 same_expert_as_this_family_last_time 0.586 of 128 experts 1.80 expert_changes_so_far 1466.5 subgoal_updates 355.2 subgoal_felt 0.00 registered 347.1 merged 343.7 pruned 0.0 direct 0.1 by_low_reward 1428.0
+RFEX 106 same_expert_as_this_family_last_time 0.680 of 128 experts 1.72 expert_changes_so_far 1478.6 subgoal_updates 357.3 subgoal_felt 0.00 registered 350.0 merged 346.5 pruned 0.0 direct 0.1 by_low_reward 1439.2
+RFEX 107 same_expert_as_this_family_last_time 0.680 of 128 experts 1.74 expert_changes_so_far 1493.5 subgoal_updates 359.2 subgoal_felt 0.00 registered 353.1 merged 349.5 pruned 0.0 direct 0.1 by_low_reward 1453.0
+RFEX 108 same_expert_as_this_family_last_time 0.641 of 128 experts 1.65 expert_changes_so_far 1508.1 subgoal_updates 361.4 subgoal_felt 0.00 registered 356.1 merged 352.5 pruned 0.0 direct 0.1 by_low_reward 1466.6
+RFEX 109 same_expert_as_this_family_last_time 0.641 of 128 experts 1.61 expert_changes_so_far 1520.9 subgoal_updates 363.7 subgoal_felt 0.00 registered 358.6 merged 355.1 pruned 0.0 direct 0.1 by_low_reward 1478.1
+RFEX 110 same_expert_as_this_family_last_time 0.625 of 128 experts 1.70 expert_changes_so_far 1536.2 subgoal_updates 365.6 subgoal_felt 0.00 registered 362.1 merged 358.5 pruned 0.0 direct 0.1 by_low_reward 1491.2
+RFEX 111 same_expert_as_this_family_last_time 0.742 of 128 experts 1.52 expert_changes_so_far 1546.6 subgoal_updates 367.6 subgoal_felt 0.00 registered 364.5 merged 361.1 pruned 0.0 direct 0.1 by_low_reward 1501.3
+RFEX 112 same_expert_as_this_family_last_time 0.641 of 128 experts 1.62 expert_changes_so_far 1560.0 subgoal_updates 370.3 subgoal_felt 0.00 registered 367.2 merged 363.6 pruned 0.0 direct 0.1 by_low_reward 1513.8
+RFEX 113 same_expert_as_this_family_last_time 0.695 of 128 experts 1.64 expert_changes_so_far 1571.8 subgoal_updates 373.0 subgoal_felt 0.00 registered 369.2 merged 365.5 pruned 0.0 direct 0.1 by_low_reward 1524.4
+RFEX 114 same_expert_as_this_family_last_time 0.695 of 128 experts 1.69 expert_changes_so_far 1585.2 subgoal_updates 375.1 subgoal_felt 0.00 registered 372.4 merged 368.7 pruned 0.0 direct 0.1 by_low_reward 1536.4
+RFEX 115 same_expert_as_this_family_last_time 0.578 of 128 experts 1.84 expert_changes_so_far 1600.6 subgoal_updates 377.1 subgoal_felt 0.00 registered 375.4 merged 371.4 pruned 0.0 direct 0.1 by_low_reward 1549.8
+RFEX 116 same_expert_as_this_family_last_time 0.711 of 128 experts 1.59 expert_changes_so_far 1612.2 subgoal_updates 379.6 subgoal_felt 0.00 registered 378.0 merged 374.2 pruned 0.0 direct 0.1 by_low_reward 1560.7
+ROUND 8 stretches 117 mean_eff 0.4852 best_mind 0.6141 seconds 1040 right_at_end 0.6468 harlow_trial2 0.0487
+RCUM 8 bandit 17039 987619 reversal 10886 987474 delay 1152 339615 memory 1152 419645 sequence 1152 628185 nav 1152 66636 forage 1152 62385 cuereward 4971 987485 match 1152 768059 gonogo 1152 987580 pairs 213335 2962933
+RTRIAL2 8 pairs 0.8442 problems_so_far 213335
+RFAM 8 bandit 0.641 0.837 reversal 0.829 0.905 delay 0.312 0.588 memory 0.641 0.822 sequence 0.101 0.555 nav 0.000 0.002 forage 0.000 0.002 cuereward 0.019 0.546 match 0.943 0.926 gonogo 0.002 0.504 pairs 0.940 0.907
+RFEX 117 same_expert_as_this_family_last_time 0.609 of 128 experts 1.73 expert_changes_so_far 1626.9 subgoal_updates 382.6 subgoal_felt 0.00 registered 380.9 merged 377.0 pruned 0.0 direct 0.1 by_low_reward 1573.2
+RFEX 118 same_expert_as_this_family_last_time 0.648 of 128 experts 1.69 expert_changes_so_far 1641.1 subgoal_updates 384.7 subgoal_felt 0.00 registered 383.8 merged 379.8 pruned 0.0 direct 0.1 by_low_reward 1584.1
+RFEX 119 same_expert_as_this_family_last_time 0.719 of 128 experts 1.64 expert_changes_so_far 1652.6 subgoal_updates 387.3 subgoal_felt 0.00 registered 387.1 merged 383.1 pruned 0.0 direct 0.1 by_low_reward 1595.5
+RFEX 120 same_expert_as_this_family_last_time 0.727 of 128 experts 1.61 expert_changes_so_far 1665.4 subgoal_updates 389.2 subgoal_felt 0.00 registered 390.3 merged 386.3 pruned 0.0 direct 0.1 by_low_reward 1606.4
+RFEX 121 same_expert_as_this_family_last_time 0.727 of 128 experts 1.73 expert_changes_so_far 1679.8 subgoal_updates 390.9 subgoal_felt 0.00 registered 393.4 merged 389.2 pruned 0.0 direct 0.1 by_low_reward 1619.2
+RFEX 122 same_expert_as_this_family_last_time 0.734 of 128 experts 1.66 expert_changes_so_far 1691.9 subgoal_updates 393.0 subgoal_felt 0.00 registered 396.3 merged 392.0 pruned 0.0 direct 0.1 by_low_reward 1632.0
+RFEX 123 same_expert_as_this_family_last_time 0.719 of 128 experts 1.59 expert_changes_so_far 1704.3 subgoal_updates 395.4 subgoal_felt 0.00 registered 399.2 merged 394.9 pruned 0.0 direct 0.1 by_low_reward 1642.6
+RFEX 124 same_expert_as_this_family_last_time 0.703 of 128 experts 1.81 expert_changes_so_far 1717.3 subgoal_updates 398.0 subgoal_felt 0.00 registered 401.9 merged 397.4 pruned 0.0 direct 0.1 by_low_reward 1653.9
+RFEX 125 same_expert_as_this_family_last_time 0.664 of 128 experts 1.76 expert_changes_so_far 1731.7 subgoal_updates 400.2 subgoal_felt 0.00 registered 404.3 merged 399.9 pruned 0.0 direct 0.1 by_low_reward 1664.9
+RFEX 126 same_expert_as_this_family_last_time 0.742 of 128 experts 1.64 expert_changes_so_far 1744.5 subgoal_updates 402.2 subgoal_felt 0.00 registered 407.1 merged 402.8 pruned 0.0 direct 0.1 by_low_reward 1676.8
+RFEX 127 same_expert_as_this_family_last_time 0.766 of 128 experts 1.48 expert_changes_so_far 1756.8 subgoal_updates 403.9 subgoal_felt 0.00 registered 409.8 merged 405.5 pruned 0.0 direct 0.1 by_low_reward 1688.6
+RFEX 128 same_expert_as_this_family_last_time 0.695 of 128 experts 1.59 expert_changes_so_far 1770.6 subgoal_updates 405.9 subgoal_felt 0.00 registered 413.1 merged 408.7 pruned 0.0 direct 0.1 by_low_reward 1701.4
+RFEX 129 same_expert_as_this_family_last_time 0.664 of 128 experts 1.62 expert_changes_so_far 1784.2 subgoal_updates 407.8 subgoal_felt 0.00 registered 415.8 merged 411.4 pruned 0.0 direct 0.1 by_low_reward 1715.2
+ROUND 9 stretches 130 mean_eff 0.4879 best_mind 0.6269 seconds 1156 right_at_end 0.6519 harlow_trial2 0.0502
+RCUM 9 bandit 18931 1097261 reversal 13007 1097253 delay 1280 376874 memory 1280 466629 sequence 1280 697968 nav 1280 73909 forage 1280 69355 cuereward 5520 1097259 match 1280 853372 gonogo 1280 1097361 pairs 237002 3292193
+RTRIAL2 9 pairs 0.8695 problems_so_far 237002
+RFAM 9 bandit 0.653 0.855 reversal 0.830 0.912 delay 0.229 0.588 memory 0.690 0.835 sequence 0.163 0.565 nav 0.000 0.005 forage 0.000 0.001 cuereward 0.011 0.527 match 0.943 0.936 gonogo 0.005 0.507 pairs 0.940 0.914
+RFEX 130 same_expert_as_this_family_last_time 0.648 of 128 experts 1.59 expert_changes_so_far 1796.4 subgoal_updates 410.0 subgoal_felt 0.00 registered 418.5 merged 414.1 pruned 0.0 direct 0.1 by_low_reward 1726.5
+RFEX 131 same_expert_as_this_family_last_time 0.648 of 128 experts 1.69 expert_changes_so_far 1811.9 subgoal_updates 412.1 subgoal_felt 0.00 registered 421.9 merged 417.3 pruned 0.0 direct 0.1 by_low_reward 1741.0
+RFEX 132 same_expert_as_this_family_last_time 0.703 of 128 experts 1.63 expert_changes_so_far 1824.6 subgoal_updates 414.1 subgoal_felt 0.00 registered 424.9 merged 420.3 pruned 0.0 direct 0.1 by_low_reward 1752.0
+RFEX 133 same_expert_as_this_family_last_time 0.703 of 128 experts 1.71 expert_changes_so_far 1841.1 subgoal_updates 416.0 subgoal_felt 0.00 registered 428.0 merged 423.3 pruned 0.0 direct 0.1 by_low_reward 1765.6
+RFEX 134 same_expert_as_this_family_last_time 0.672 of 128 experts 1.66 expert_changes_so_far 1854.9 subgoal_updates 418.1 subgoal_felt 0.00 registered 430.6 merged 426.0 pruned 0.0 direct 0.1 by_low_reward 1779.7
+RFEX 135 same_expert_as_this_family_last_time 0.648 of 128 experts 1.61 expert_changes_so_far 1869.4 subgoal_updates 420.9 subgoal_felt 0.00 registered 433.7 merged 429.1 pruned 0.0 direct 0.1 by_low_reward 1793.3
+RFEX 136 same_expert_as_this_family_last_time 0.711 of 128 experts 1.61 expert_changes_so_far 1881.4 subgoal_updates 423.0 subgoal_felt 0.00 registered 436.6 merged 431.9 pruned 0.0 direct 0.1 by_low_reward 1805.6
+RFEX 137 same_expert_as_this_family_last_time 0.695 of 128 experts 1.65 expert_changes_so_far 1892.4 subgoal_updates 425.4 subgoal_felt 0.00 registered 439.1 merged 434.4 pruned 0.0 direct 0.1 by_low_reward 1815.4
+RFEX 138 same_expert_as_this_family_last_time 0.656 of 128 experts 1.68 expert_changes_so_far 1908.4 subgoal_updates 427.5 subgoal_felt 0.00 registered 442.4 merged 437.6 pruned 0.0 direct 0.1 by_low_reward 1831.1
+RFEX 139 same_expert_as_this_family_last_time 0.680 of 128 experts 1.64 expert_changes_so_far 1920.3 subgoal_updates 429.9 subgoal_felt 0.00 registered 444.9 merged 440.1 pruned 0.0 direct 0.1 by_low_reward 1843.6
+RFEX 140 same_expert_as_this_family_last_time 0.672 of 128 experts 1.66 expert_changes_so_far 1934.8 subgoal_updates 432.1 subgoal_felt 0.00 registered 448.0 merged 443.3 pruned 0.0 direct 0.1 by_low_reward 1855.5
+RFEX 141 same_expert_as_this_family_last_time 0.664 of 128 experts 1.54 expert_changes_so_far 1946.9 subgoal_updates 434.2 subgoal_felt 0.00 registered 450.7 merged 446.0 pruned 0.0 direct 0.1 by_low_reward 1866.7
+RFEX 142 same_expert_as_this_family_last_time 0.641 of 128 experts 1.62 expert_changes_so_far 1959.6 subgoal_updates 436.2 subgoal_felt 0.00 registered 453.6 merged 448.9 pruned 0.0 direct 0.1 by_low_reward 1880.7
+ROUND 10 stretches 143 mean_eff 0.4939 best_mind 0.6160 seconds 1272 right_at_end 0.6566 harlow_trial2 0.0509
+RCUM 10 bandit 20833 1207001 reversal 15150 1206998 delay 1408 412931 memory 1408 513068 sequence 1408 767758 nav 1408 81295 forage 1408 76234 cuereward 6071 1206992 match 1408 938663 gonogo 1408 1207009 pairs 260753 3621377
+RTRIAL2 10 pairs 0.8824 problems_so_far 260753
+RFAM 10 bandit 0.625 0.844 reversal 0.834 0.921 delay 0.243 0.597 memory 0.737 0.826 sequence 0.192 0.614 nav 0.000 0.003 forage 0.000 0.001 cuereward 0.011 0.524 match 0.944 0.938 gonogo 0.004 0.508 pairs 0.943 0.920
+RFEX 143 same_expert_as_this_family_last_time 0.695 of 128 experts 1.59 expert_changes_so_far 1971.2 subgoal_updates 438.0 subgoal_felt 0.00 registered 456.5 merged 451.7 pruned 0.0 direct 0.1 by_low_reward 1891.8
+RFEX 144 same_expert_as_this_family_last_time 0.688 of 128 experts 1.52 expert_changes_so_far 1981.4 subgoal_updates 439.9 subgoal_felt 0.00 registered 458.8 merged 454.0 pruned 0.0 direct 0.1 by_low_reward 1901.4
+RFEX 145 same_expert_as_this_family_last_time 0.727 of 128 experts 1.68 expert_changes_so_far 1995.7 subgoal_updates 441.5 subgoal_felt 0.00 registered 461.3 merged 456.4 pruned 0.0 direct 0.1 by_low_reward 1916.0
+RFEX 146 same_expert_as_this_family_last_time 0.742 of 128 experts 1.63 expert_changes_so_far 2008.6 subgoal_updates 443.4 subgoal_felt 0.00 registered 464.4 merged 459.5 pruned 0.0 direct 0.1 by_low_reward 1927.3
+RFEX 147 same_expert_as_this_family_last_time 0.711 of 128 experts 1.52 expert_changes_so_far 2020.3 subgoal_updates 445.6 subgoal_felt 0.00 registered 467.2 merged 462.3 pruned 0.0 direct 0.1 by_low_reward 1939.4
+RFEX 148 same_expert_as_this_family_last_time 0.688 of 128 experts 1.84 expert_changes_so_far 2035.8 subgoal_updates 447.6 subgoal_felt 0.00 registered 470.0 merged 464.8 pruned 0.0 direct 0.1 by_low_reward 1954.4
+RFEX 149 same_expert_as_this_family_last_time 0.625 of 128 experts 1.64 expert_changes_so_far 2047.3 subgoal_updates 450.0 subgoal_felt 0.00 registered 472.2 merged 467.2 pruned 0.0 direct 0.1 by_low_reward 1964.0
+RFEX 150 same_expert_as_this_family_last_time 0.680 of 128 experts 1.59 expert_changes_so_far 2059.6 subgoal_updates 452.1 subgoal_felt 0.00 registered 475.1 merged 470.1 pruned 0.0 direct 0.1 by_low_reward 1976.3
+RFEX 151 same_expert_as_this_family_last_time 0.641 of 128 experts 1.77 expert_changes_so_far 2075.3 subgoal_updates 454.3 subgoal_felt 0.00 registered 478.2 merged 472.9 pruned 0.0 direct 0.1 by_low_reward 1989.5
+RFEX 152 same_expert_as_this_family_last_time 0.617 of 128 experts 1.67 expert_changes_so_far 2088.9 subgoal_updates 456.7 subgoal_felt 0.00 registered 481.2 merged 476.0 pruned 0.0 direct 0.1 by_low_reward 2000.8
+RFEX 153 same_expert_as_this_family_last_time 0.750 of 128 experts 1.59 expert_changes_so_far 2100.4 subgoal_updates 459.0 subgoal_felt 0.00 registered 483.6 merged 478.5 pruned 0.0 direct 0.1 by_low_reward 2010.8
+RFEX 154 same_expert_as_this_family_last_time 0.617 of 128 experts 1.70 expert_changes_so_far 2115.0 subgoal_updates 460.8 subgoal_felt 0.00 registered 486.6 merged 481.3 pruned 0.0 direct 0.1 by_low_reward 2025.0
+RFEX 155 same_expert_as_this_family_last_time 0.672 of 128 experts 1.71 expert_changes_so_far 2129.5 subgoal_updates 462.7 subgoal_felt 0.00 registered 489.6 merged 484.2 pruned 0.0 direct 0.1 by_low_reward 2038.3
+ROUND 11 stretches 156 mean_eff 0.5191 best_mind 0.6115 seconds 1387 right_at_end 0.6697 harlow_trial2 0.0513
+RCUM 11 bandit 22746 1316799 reversal 17286 1316689 delay 1536 450524 memory 1536 559670 sequence 1536 837579 nav 1536 88787 forage 1536 83278 cuereward 6622 1316740 match 1536 1024016 gonogo 1536 1316619 pairs 284434 3950494
+RTRIAL2 11 pairs 0.8895 problems_so_far 284434
+RFAM 11 bandit 0.631 0.851 reversal 0.831 0.930 delay 0.438 0.657 memory 0.742 0.859 sequence 0.325 0.658 nav 0.000 0.003 forage 0.000 0.002 cuereward 0.005 0.519 match 0.943 0.944 gonogo 0.000 0.514 pairs 0.944 0.923
+RFEX 156 same_expert_as_this_family_last_time 0.633 of 128 experts 1.68 expert_changes_so_far 2141.0 subgoal_updates 464.8 subgoal_felt 0.00 registered 492.2 merged 486.9 pruned 0.0 direct 0.1 by_low_reward 2050.2
+RFEX 157 same_expert_as_this_family_last_time 0.695 of 128 experts 1.62 expert_changes_so_far 2154.5 subgoal_updates 466.7 subgoal_felt 0.00 registered 495.0 merged 489.7 pruned 0.0 direct 0.1 by_low_reward 2061.0
+RFEX 158 same_expert_as_this_family_last_time 0.711 of 128 experts 1.66 expert_changes_so_far 2167.8 subgoal_updates 468.8 subgoal_felt 0.00 registered 497.5 merged 492.2 pruned 0.0 direct 0.1 by_low_reward 2074.3
+RFEX 159 same_expert_as_this_family_last_time 0.695 of 128 experts 1.70 expert_changes_so_far 2181.7 subgoal_updates 470.8 subgoal_felt 0.00 registered 500.4 merged 495.0 pruned 0.0 direct 0.1 by_low_reward 2085.4
+RFEX 160 same_expert_as_this_family_last_time 0.719 of 128 experts 1.59 expert_changes_so_far 2192.7 subgoal_updates 473.0 subgoal_felt 0.00 registered 502.5 merged 497.2 pruned 0.0 direct 0.1 by_low_reward 2097.0
+RFEX 161 same_expert_as_this_family_last_time 0.664 of 128 experts 1.84 expert_changes_so_far 2209.0 subgoal_updates 475.0 subgoal_felt 0.00 registered 506.0 merged 500.2 pruned 0.0 direct 0.1 by_low_reward 2111.9
+RFEX 162 same_expert_as_this_family_last_time 0.695 of 128 experts 1.73 expert_changes_so_far 2222.0 subgoal_updates 477.1 subgoal_felt 0.00 registered 509.1 merged 503.5 pruned 0.0 direct 0.1 by_low_reward 2123.5
+RFEX 163 same_expert_as_this_family_last_time 0.688 of 128 experts 1.67 expert_changes_so_far 2236.8 subgoal_updates 478.9 subgoal_felt 0.00 registered 512.5 merged 506.9 pruned 0.0 direct 0.1 by_low_reward 2136.2
+RFEX 164 same_expert_as_this_family_last_time 0.602 of 128 experts 1.66 expert_changes_so_far 2249.0 subgoal_updates 481.2 subgoal_felt 0.00 registered 515.4 merged 509.8 pruned 0.0 direct 0.1 by_low_reward 2146.5
+RFEX 165 same_expert_as_this_family_last_time 0.727 of 128 experts 1.68 expert_changes_so_far 2261.3 subgoal_updates 483.2 subgoal_felt 0.00 registered 517.8 merged 512.1 pruned 0.0 direct 0.1 by_low_reward 2156.1
+RFEX 166 same_expert_as_this_family_last_time 0.688 of 128 experts 1.75 expert_changes_so_far 2275.4 subgoal_updates 485.5 subgoal_felt 0.00 registered 520.3 merged 514.4 pruned 0.0 direct 0.1 by_low_reward 2168.1
+RFEX 167 same_expert_as_this_family_last_time 0.703 of 128 experts 1.66 expert_changes_so_far 2285.3 subgoal_updates 487.4 subgoal_felt 0.00 registered 522.4 merged 516.7 pruned 0.0 direct 0.1 by_low_reward 2177.4
+RFEX 168 same_expert_as_this_family_last_time 0.656 of 128 experts 1.61 expert_changes_so_far 2297.5 subgoal_updates 489.8 subgoal_felt 0.00 registered 524.9 merged 519.2 pruned 0.0 direct 0.1 by_low_reward 2189.2
+ROUND 12 stretches 169 mean_eff 0.5307 best_mind 0.6207 seconds 1503 right_at_end 0.6805 harlow_trial2 0.0519
+RCUM 12 bandit 24636 1426562 reversal 19460 1426471 delay 1664 487414 memory 1664 606480 sequence 1664 907381 nav 1664 96487 forage 1664 90069 cuereward 7180 1426453 match 1664 1109321 gonogo 1664 1426261 pairs 308078 4279691
+RTRIAL2 12 pairs 0.8993 problems_so_far 308078
+RFAM 12 bandit 0.626 0.838 reversal 0.838 0.932 delay 0.517 0.716 memory 0.723 0.842 sequence 0.377 0.724 nav 0.000 0.003 forage 0.000 0.000 cuereward 0.034 0.555 match 0.943 0.940 gonogo 0.006 0.521 pairs 0.945 0.925
+RFEX 169 same_expert_as_this_family_last_time 0.641 of 128 experts 1.66 expert_changes_so_far 2311.5 subgoal_updates 491.6 subgoal_felt 0.00 registered 527.9 merged 522.1 pruned 0.0 direct 0.1 by_low_reward 2201.0
+RFEX 170 same_expert_as_this_family_last_time 0.617 of 128 experts 1.64 expert_changes_so_far 2325.0 subgoal_updates 493.4 subgoal_felt 0.00 registered 530.4 merged 524.5 pruned 0.0 direct 0.1 by_low_reward 2213.7
+RFEX 171 same_expert_as_this_family_last_time 0.727 of 128 experts 1.70 expert_changes_so_far 2339.8 subgoal_updates 495.2 subgoal_felt 0.00 registered 533.4 merged 527.4 pruned 0.0 direct 0.1 by_low_reward 2225.5
+RFEX 172 same_expert_as_this_family_last_time 0.734 of 128 experts 1.73 expert_changes_so_far 2352.8 subgoal_updates 497.4 subgoal_felt 0.00 registered 536.6 merged 530.5 pruned 0.0 direct 0.1 by_low_reward 2237.7
+RFEX 173 same_expert_as_this_family_last_time 0.578 of 128 experts 1.73 expert_changes_so_far 2366.1 subgoal_updates 499.8 subgoal_felt 0.00 registered 539.1 merged 533.1 pruned 0.0 direct 0.1 by_low_reward 2249.6
+RFEX 174 same_expert_as_this_family_last_time 0.688 of 128 experts 1.72 expert_changes_so_far 2381.5 subgoal_updates 502.2 subgoal_felt 0.00 registered 542.1 merged 536.0 pruned 0.0 direct 0.1 by_low_reward 2259.9
+RFEX 175 same_expert_as_this_family_last_time 0.625 of 128 experts 1.75 expert_changes_so_far 2395.1 subgoal_updates 504.7 subgoal_felt 0.00 registered 544.8 merged 538.7 pruned 0.0 direct 0.1 by_low_reward 2270.8
+RFEX 176 same_expert_as_this_family_last_time 0.680 of 128 experts 1.70 expert_changes_so_far 2406.9 subgoal_updates 507.0 subgoal_felt 0.00 registered 547.4 merged 541.3 pruned 0.0 direct 0.1 by_low_reward 2281.5
+RFEX 177 same_expert_as_this_family_last_time 0.609 of 128 experts 1.73 expert_changes_so_far 2422.4 subgoal_updates 509.7 subgoal_felt 0.00 registered 550.3 merged 544.2 pruned 0.0 direct 0.1 by_low_reward 2292.4
+RFEX 178 same_expert_as_this_family_last_time 0.727 of 128 experts 1.86 expert_changes_so_far 2436.5 subgoal_updates 512.2 subgoal_felt 0.00 registered 552.8 merged 546.4 pruned 0.0 direct 0.1 by_low_reward 2305.4
+RFEX 179 same_expert_as_this_family_last_time 0.680 of 128 experts 1.87 expert_changes_so_far 2453.8 subgoal_updates 514.4 subgoal_felt 0.00 registered 556.0 merged 549.5 pruned 0.0 direct 0.1 by_low_reward 2317.9
+RFEX 180 same_expert_as_this_family_last_time 0.648 of 128 experts 1.66 expert_changes_so_far 2464.4 subgoal_updates 516.5 subgoal_felt 0.00 registered 557.9 merged 551.6 pruned 0.0 direct 0.1 by_low_reward 2327.2
+RFEX 181 same_expert_as_this_family_last_time 0.664 of 128 experts 1.57 expert_changes_so_far 2476.7 subgoal_updates 518.8 subgoal_felt 0.00 registered 560.1 merged 553.9 pruned 0.0 direct 0.1 by_low_reward 2336.9
+ROUND 13 stretches 182 mean_eff 0.5378 best_mind 0.6246 seconds 1618 right_at_end 0.6861 harlow_trial2 0.0520
+RCUM 13 bandit 26539 1536280 reversal 21641 1536106 delay 1792 527009 memory 1792 652568 sequence 1792 977132 nav 1792 104282 forage 1792 96785 cuereward 7731 1536200 match 1792 1194648 gonogo 1792 1535952 pairs 331745 4608852
+RTRIAL2 13 pairs 0.9021 problems_so_far 331745
+RFAM 13 bandit 0.591 0.825 reversal 0.839 0.939 delay 0.480 0.684 memory 0.598 0.788 sequence 0.611 0.844 nav 0.000 0.005 forage 0.000 0.001 cuereward 0.074 0.585 match 0.944 0.948 gonogo 0.019 0.517 pairs 0.945 0.928
+RFEX 182 same_expert_as_this_family_last_time 0.758 of 128 experts 1.67 expert_changes_so_far 2489.7 subgoal_updates 520.8 subgoal_felt 0.00 registered 562.6 merged 556.3 pruned 0.0 direct 0.1 by_low_reward 2347.7
+RFEX 183 same_expert_as_this_family_last_time 0.656 of 128 experts 1.78 expert_changes_so_far 2504.7 subgoal_updates 522.9 subgoal_felt 0.00 registered 565.1 merged 558.6 pruned 0.0 direct 0.1 by_low_reward 2358.7
+RFEX 184 same_expert_as_this_family_last_time 0.672 of 128 experts 1.70 expert_changes_so_far 2519.2 subgoal_updates 525.0 subgoal_felt 0.00 registered 568.2 merged 561.8 pruned 0.0 direct 0.1 by_low_reward 2372.6
+RFEX 185 same_expert_as_this_family_last_time 0.688 of 128 experts 1.59 expert_changes_so_far 2533.8 subgoal_updates 527.6 subgoal_felt 0.00 registered 571.0 merged 564.6 pruned 0.0 direct 0.1 by_low_reward 2383.8
+RFEX 186 same_expert_as_this_family_last_time 0.727 of 128 experts 1.59 expert_changes_so_far 2544.2 subgoal_updates 530.0 subgoal_felt 0.00 registered 573.2 merged 566.8 pruned 0.0 direct 0.1 by_low_reward 2392.8
+RFEX 187 same_expert_as_this_family_last_time 0.641 of 128 experts 1.71 expert_changes_so_far 2558.9 subgoal_updates 532.0 subgoal_felt 0.00 registered 576.1 merged 569.6 pruned 0.0 direct 0.1 by_low_reward 2405.5
+RFEX 188 same_expert_as_this_family_last_time 0.688 of 128 experts 1.63 expert_changes_so_far 2571.1 subgoal_updates 534.1 subgoal_felt 0.00 registered 578.7 merged 572.2 pruned 0.0 direct 0.1 by_low_reward 2415.8
+RFEX 189 same_expert_as_this_family_last_time 0.758 of 128 experts 1.73 expert_changes_so_far 2584.6 subgoal_updates 536.1 subgoal_felt 0.00 registered 581.2 merged 574.5 pruned 0.0 direct 0.1 by_low_reward 2427.9
+RFEX 190 same_expert_as_this_family_last_time 0.656 of 128 experts 1.80 expert_changes_so_far 2599.3 subgoal_updates 538.6 subgoal_felt 0.00 registered 583.9 merged 577.2 pruned 0.0 direct 0.1 by_low_reward 2438.7
+RFEX 191 same_expert_as_this_family_last_time 0.734 of 128 experts 1.51 expert_changes_so_far 2610.5 subgoal_updates 540.7 subgoal_felt 0.00 registered 586.5 merged 580.1 pruned 0.0 direct 0.1 by_low_reward 2446.3
+RFEX 192 same_expert_as_this_family_last_time 0.656 of 128 experts 1.87 expert_changes_so_far 2629.0 subgoal_updates 542.5 subgoal_felt 0.00 registered 589.7 merged 582.7 pruned 0.0 direct 0.1 by_low_reward 2460.9
+RFEX 193 same_expert_as_this_family_last_time 0.688 of 128 experts 1.73 expert_changes_so_far 2641.6 subgoal_updates 544.8 subgoal_felt 0.00 registered 592.6 merged 585.7 pruned 0.0 direct 0.1 by_low_reward 2471.3
+RFEX 194 same_expert_as_this_family_last_time 0.602 of 128 experts 1.78 expert_changes_so_far 2657.0 subgoal_updates 547.4 subgoal_felt 0.00 registered 595.6 merged 588.6 pruned 0.0 direct 0.1 by_low_reward 2481.5
+ROUND 14 stretches 195 mean_eff 0.5442 best_mind 0.6756 seconds 1734 right_at_end 0.6875 harlow_trial2 0.0523
+RCUM 14 bandit 28433 1645956 reversal 23804 1645824 delay 1920 563895 memory 1920 698648 sequence 1920 1046934 nav 1920 111861 forage 1920 103577 cuereward 8290 1645883 match 1920 1279951 gonogo 1920 1645632 pairs 355401 4937956
+RTRIAL2 14 pairs 0.9070 problems_so_far 355401
+RFAM 14 bandit 0.603 0.828 reversal 0.837 0.943 delay 0.482 0.697 memory 0.663 0.784 sequence 0.645 0.840 nav 0.000 0.003 forage 0.000 0.002 cuereward 0.061 0.576 match 0.943 0.947 gonogo 0.015 0.527 pairs 0.942 0.931
+RFEX 195 same_expert_as_this_family_last_time 0.758 of 128 experts 1.66 expert_changes_so_far 2667.8 subgoal_updates 549.6 subgoal_felt 0.00 registered 598.0 merged 591.1 pruned 0.0 direct 0.1 by_low_reward 2490.2
+RFEX 196 same_expert_as_this_family_last_time 0.742 of 128 experts 1.71 expert_changes_so_far 2681.7 subgoal_updates 551.6 subgoal_felt 0.00 registered 600.8 merged 593.8 pruned 0.0 direct 0.1 by_low_reward 2503.0
+RFEX 197 same_expert_as_this_family_last_time 0.641 of 128 experts 1.77 expert_changes_so_far 2695.5 subgoal_updates 553.5 subgoal_felt 0.00 registered 603.6 merged 596.5 pruned 0.0 direct 0.1 by_low_reward 2514.6
+RFEX 198 same_expert_as_this_family_last_time 0.703 of 128 experts 1.68 expert_changes_so_far 2707.0 subgoal_updates 555.8 subgoal_felt 0.00 registered 605.8 merged 598.7 pruned 0.0 direct 0.1 by_low_reward 2525.2
+RFEX 199 same_expert_as_this_family_last_time 0.656 of 128 experts 1.62 expert_changes_so_far 2720.6 subgoal_updates 558.1 subgoal_felt 0.00 registered 608.6 merged 601.5 pruned 0.0 direct 0.1 by_low_reward 2536.9
+ROUND 15 stretches 200 mean_eff 0.5609 best_mind 0.9283 seconds 1778 right_at_end 0.7046 harlow_trial2 0.0535
+RCUM 15 bandit 29119 1685388 reversal 24705 1691239 delay 1964 576380 memory 1972 717523 sequence 1971 1074758 nav 1968 114722 forage 1967 106076 cuereward 8524 1693014 match 1964 1309287 gonogo 1969 1687625 pairs 364737 5067397
+RTRIAL2 15 pairs 0.9062 problems_so_far 364737
+RFAM 15 bandit 0.603 0.830 reversal 0.838 0.943 delay 0.715 0.796 memory 0.545 0.795 sequence 0.724 0.880 nav 0.000 0.008 forage 0.000 0.007 cuereward 0.075 0.591 match 0.944 0.943 gonogo 0.037 0.536 pairs 0.945 0.931
+GYM bandit 0 1966 1269 39.0 48.6 136 42.3 0.753 0.466 0.006
+GYM reversal 0 1973 1379 62.0 99.6 218 84.2 0.788 0.573 0.008
+GYM delay 0 1964 579 600.0 463.7 3000 -1.0 0.595 0.227 0.008
+GYM memory 0 1972 1218 200.5 304.5 1656 -1.0 0.736 0.493 0.009
+GYM sequence 0 1971 698 600.0 452.6 3000 -1.0 0.628 0.246 0.008
+GYM nav 0 1968 0 300.0 300.0 3000 -1.0 0.003 0.000 0.000
+FAILREP nav fail_share 0.9591 0.9610 (0.0008) rebump_trial 0.5732 0.5608 (0.0019) rebump_life 0.8657 0.8540 (0.0014) bumps_a_trial 5.8049 5.9050 (0.0366) touch_a_bump 3.0353 2.9602 (0.0157) failend_repeat 0.5072 0.5101 (0.0036) jacc_fail_fail 0.3557 0.3584 (0.0019) jacc_ok_ok 0.0744 0.0714 (0.0027) ok_after_ok 0.0568 0.0344 (0.0025) ok_after_fail 0.0403 0.0396 (0.0008) reach_steps_a_trial 1.0535 1.0125 (0.0215)
+GYM forage 0 1967 0 300.0 300.0 3000 -1.0 0.001 0.000 0.000
+FAILREP forage fail_share 0.9886 0.9892 (0.0004) rebump_trial 0.7066 0.7046 (0.0016) rebump_life 0.9396 0.9382 (0.0007) bumps_a_trial 8.2705 8.3625 (0.0259) touch_a_bump 3.8409 3.8587 (0.0161) failend_repeat 0.8005 0.8024 (0.0022) jacc_fail_fail 0.5118 0.5138 (0.0016) jacc_ok_ok 0.1246 0.1103 (0.0091) ok_after_ok 0.0492 0.0276 (0.0039) ok_after_fail 0.0109 0.0107 (0.0004) reach_steps_a_trial 0.2830 0.2710 (0.0103)
+GYM cuereward 0 1975 31 300.0 297.6 3000 292.5 0.520 0.020 0.001
+GYM match 0 1964 1862 30.0 76.1 136 -1.0 0.904 0.873 0.005
+GYM gonogo 0 1969 32 600.0 595.1 3000 -1.0 0.509 0.008 0.002
+GYM pairs 2 5911 4904 35.0 168.3 121 -1.0 0.783 0.720 0.005
+GYMSCORE train 0.2905 heldout -1.0000

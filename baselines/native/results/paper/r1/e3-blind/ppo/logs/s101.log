@@ -1,0 +1,1 @@
+scored native/results/paper/r1/e3-blind/ppo/final/score_ppo_c14_s101_77M.zip.json {'8710000': (0.0747, 0.068), '8720000': (0.0677, 0.0745), '8730000': (0.0741, 0.0691)}

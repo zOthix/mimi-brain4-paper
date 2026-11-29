@@ -1,0 +1,6 @@
+TABLE fm dbe blind fresh: n=10 mean 0.0672 sd 0.0034 95% CI 0.0648-0.0696 | m3 0.0656 born0 0.0627 m3s2 0.0735 m3s3 0.0683 r1 0.0709 r2 0.0679 r3 0.0665 r4 0.0684 r5 0.0655 r6 0.0627 | IQM 0.0522 (stratified bootstrap 95% 0.0502-0.0541)
+FAMILIES fm: bandit3 0.030 cuemap5 0.165 relevantfeature 0.105 delaymatch 0.000 hiddengoal 0.061 cuecorner 0.002 sequence4 0.012 linearrule 0.161
+TABLE nofm dbe blind fresh: n=10 mean 0.0843 sd 0.0045 95% CI 0.0811-0.0875 | m3 0.0816 born0 0.0772 m3s2 0.0908 m3s3 0.0881 r1 0.0889 r2 0.0814 r3 0.0826 r4 0.0890 r5 0.0817 r6 0.0818 | IQM 0.0803 (stratified bootstrap 95% 0.0758-0.0847)
+FAMILIES nofm: bandit3 0.182 cuemap5 0.114 relevantfeature 0.108 delaymatch 0.000 hiddengoal 0.086 cuecorner 0.007 sequence4 0.013 linearrule 0.165
+CAVEAT all-zero act scores (no learner): bandit3 0.276 cuemap5 0.127 sequence4 0.014; random about 0 on all 8
+INTERIM paper-e2 no baseline score files

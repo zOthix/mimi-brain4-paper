@@ -1,0 +1,4 @@
+== host aws-host-11 cpu 'AMD EPYC 7R13 Processor' nproc 2 commit 6a49a22f
+E11-TIME nofm rc 1 thoughts 960000 wall_s 188.8 ms_per_thought 0.1967 peak_rss_MB 22.7 (max over child processes so far)
+E11-TIME fm rc 1 thoughts 960000 wall_s 191.7 ms_per_thought 0.1997 peak_rss_MB 22.6 (max over child processes so far)
+E11-MIND bytes 419844

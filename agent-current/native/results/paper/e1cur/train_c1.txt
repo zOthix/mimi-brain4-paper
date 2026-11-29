@@ -1,0 +1,478 @@
+GYMSLEEP stretch 1 sleeps 1506 sleeps_all 1506 press_left 1193 kinds 1607 keep 0
+RFEX 0 same_expert_as_this_family_last_time -1.000 of 0 experts 1.55 expert_changes_so_far 7.9 subgoal_updates 2.9 subgoal_felt 0.00 registered 2.7 merged 2.1 pruned 0.0 direct 0.0 by_low_reward 11.6
+GYMSLEEP stretch 2 sleeps 1502 sleeps_all 1502 press_left 1109 kinds 1480 keep 0
+RFEX 1 same_expert_as_this_family_last_time 0.750 of 8 experts 1.73 expert_changes_so_far 20.0 subgoal_updates 7.0 subgoal_felt 0.00 registered 5.6 merged 4.8 pruned 0.0 direct 0.0 by_low_reward 25.7
+GYMSLEEP stretch 3 sleeps 1405 sleeps_all 1405 press_left 1100 kinds 1343 keep 0
+RFEX 2 same_expert_as_this_family_last_time 0.556 of 9 experts 1.79 expert_changes_so_far 32.6 subgoal_updates 10.6 subgoal_felt 0.00 registered 8.6 merged 7.8 pruned 0.0 direct 0.0 by_low_reward 42.4
+GYMSLEEP stretch 4 sleeps 1372 sleeps_all 1372 press_left 1204 kinds 1416 keep 0
+RFEX 3 same_expert_as_this_family_last_time 0.462 of 13 experts 1.77 expert_changes_so_far 45.5 subgoal_updates 14.1 subgoal_felt 0.00 registered 11.5 merged 10.7 pruned 0.0 direct 0.0 by_low_reward 58.7
+GYMSLEEP stretch 5 sleeps 1349 sleeps_all 1349 press_left 1215 kinds 1271 keep 0
+RFEX 4 same_expert_as_this_family_last_time 0.400 of 15 experts 1.85 expert_changes_so_far 58.0 subgoal_updates 18.2 subgoal_felt 0.00 registered 14.5 merged 13.6 pruned 0.0 direct 0.0 by_low_reward 73.8
+GYMSLEEP stretch 6 sleeps 1381 sleeps_all 1381 press_left 1110 kinds 1405 keep 0
+RFEX 5 same_expert_as_this_family_last_time 0.500 of 20 experts 1.86 expert_changes_so_far 71.2 subgoal_updates 22.0 subgoal_felt 0.00 registered 17.6 merged 16.6 pruned 0.0 direct 0.0 by_low_reward 88.0
+GYMSLEEP stretch 7 sleeps 1462 sleeps_all 1462 press_left 1160 kinds 1416 keep 0
+RFEX 6 same_expert_as_this_family_last_time 0.667 of 24 experts 1.69 expert_changes_so_far 83.9 subgoal_updates 25.2 subgoal_felt 0.00 registered 21.0 merged 20.2 pruned 0.0 direct 0.0 by_low_reward 103.0
+GYMSLEEP stretch 8 sleeps 1432 sleeps_all 1432 press_left 1192 kinds 1472 keep 0
+RFEX 7 same_expert_as_this_family_last_time 0.630 of 27 experts 1.80 expert_changes_so_far 96.5 subgoal_updates 29.2 subgoal_felt 0.00 registered 24.1 merged 23.2 pruned 0.0 direct 0.0 by_low_reward 118.4
+GYMSLEEP stretch 9 sleeps 1516 sleeps_all 1516 press_left 1180 kinds 1484 keep 0
+RFEX 8 same_expert_as_this_family_last_time 0.703 of 37 experts 1.84 expert_changes_so_far 108.8 subgoal_updates 33.1 subgoal_felt 0.00 registered 27.1 merged 26.1 pruned 0.0 direct 0.1 by_low_reward 133.8
+GYMSLEEP stretch 10 sleeps 1372 sleeps_all 1372 press_left 1230 kinds 1342 keep 0
+RFEX 9 same_expert_as_this_family_last_time 0.714 of 21 experts 1.94 expert_changes_so_far 122.0 subgoal_updates 37.6 subgoal_felt 0.00 registered 30.2 merged 29.1 pruned 0.0 direct 0.1 by_low_reward 147.5
+GYMSLEEP stretch 11 sleeps 1517 sleeps_all 1517 press_left 1200 kinds 1453 keep 0
+RFEX 10 same_expert_as_this_family_last_time 0.643 of 28 experts 1.74 expert_changes_so_far 134.8 subgoal_updates 41.9 subgoal_felt 0.00 registered 33.6 merged 32.7 pruned 0.0 direct 0.1 by_low_reward 158.9
+GYMSLEEP stretch 12 sleeps 1474 sleeps_all 1474 press_left 1267 kinds 1391 keep 0
+RFEX 11 same_expert_as_this_family_last_time 0.500 of 22 experts 1.84 expert_changes_so_far 148.1 subgoal_updates 45.9 subgoal_felt 0.00 registered 37.0 merged 36.0 pruned 0.0 direct 0.1 by_low_reward 174.8
+GYMSLEEP stretch 13 sleeps 1476 sleeps_all 1476 press_left 1208 kinds 1476 keep 0
+RFEX 12 same_expert_as_this_family_last_time 0.562 of 32 experts 1.75 expert_changes_so_far 161.1 subgoal_updates 50.3 subgoal_felt 0.00 registered 40.0 merged 39.0 pruned 0.0 direct 0.1 by_low_reward 188.0
+ROUND 0 stretches 13 mean_eff 0.0723 best_mind 0.2179 seconds 1318 right_at_end 0.4365 harlow_trial2 0.0291
+RCUM 0 bandit 1893 109733 reversal 676 109676 delay 128 36756 memory 128 46067 sequence 128 69815 nav 128 8409 forage 128 7352 cuereward 558 109785 match 128 85335 gonogo 128 109717 pairs 23740 329129
+RTRIAL2 0 pairs 0.5036 problems_so_far 23740
+RFAM 0 bandit 0.083 0.496 reversal 0.153 0.520 delay 0.000 0.494 memory 0.006 0.499 sequence 0.000 0.495 nav 0.017 0.069 forage 0.000 0.007 cuereward 0.042 0.469 match 0.017 0.525 gonogo 0.057 0.512 pairs 0.188 0.529
+GYMSLEEP stretch 14 sleeps 1478 sleeps_all 1478 press_left 1106 kinds 1403 keep 0
+RFEX 13 same_expert_as_this_family_last_time 0.578 of 128 experts 1.80 expert_changes_so_far 172.8 subgoal_updates 54.1 subgoal_felt 0.00 registered 42.8 merged 41.7 pruned 0.0 direct 0.1 by_low_reward 204.0
+GYMSLEEP stretch 15 sleeps 1517 sleeps_all 1517 press_left 1203 kinds 1498 keep 0
+RFEX 14 same_expert_as_this_family_last_time 0.570 of 128 experts 1.66 expert_changes_so_far 185.1 subgoal_updates 58.2 subgoal_felt 0.00 registered 45.6 merged 44.7 pruned 0.0 direct 0.1 by_low_reward 218.5
+GYMSLEEP stretch 16 sleeps 1417 sleeps_all 1417 press_left 1227 kinds 1502 keep 0
+RFEX 15 same_expert_as_this_family_last_time 0.516 of 128 experts 1.88 expert_changes_so_far 196.5 subgoal_updates 61.7 subgoal_felt 0.00 registered 48.4 merged 47.2 pruned 0.0 direct 0.1 by_low_reward 233.3
+GYMSLEEP stretch 17 sleeps 1512 sleeps_all 1512 press_left 1190 kinds 1448 keep 0
+RFEX 16 same_expert_as_this_family_last_time 0.594 of 128 experts 1.70 expert_changes_so_far 208.4 subgoal_updates 65.6 subgoal_felt 0.00 registered 51.1 merged 50.1 pruned 0.0 direct 0.1 by_low_reward 244.9
+GYMSLEEP stretch 18 sleeps 1473 sleeps_all 1473 press_left 1149 kinds 1379 keep 0
+RFEX 17 same_expert_as_this_family_last_time 0.508 of 128 experts 1.74 expert_changes_so_far 220.0 subgoal_updates 69.3 subgoal_felt 0.00 registered 53.8 merged 52.8 pruned 0.0 direct 0.1 by_low_reward 260.0
+GYMSLEEP stretch 19 sleeps 1498 sleeps_all 1498 press_left 1158 kinds 1587 keep 0
+RFEX 18 same_expert_as_this_family_last_time 0.547 of 128 experts 1.74 expert_changes_so_far 231.4 subgoal_updates 73.0 subgoal_felt 0.00 registered 56.4 merged 55.4 pruned 0.0 direct 0.1 by_low_reward 274.5
+GYMSLEEP stretch 20 sleeps 1460 sleeps_all 1460 press_left 1237 kinds 1485 keep 0
+RFEX 19 same_expert_as_this_family_last_time 0.578 of 128 experts 1.70 expert_changes_so_far 242.1 subgoal_updates 76.9 subgoal_felt 0.00 registered 58.9 merged 57.9 pruned 0.0 direct 0.1 by_low_reward 288.5
+GYMSLEEP stretch 21 sleeps 1354 sleeps_all 1354 press_left 1144 kinds 1213 keep 0
+RFEX 20 same_expert_as_this_family_last_time 0.547 of 128 experts 1.77 expert_changes_so_far 254.4 subgoal_updates 80.2 subgoal_felt 0.00 registered 61.9 merged 60.8 pruned 0.0 direct 0.1 by_low_reward 303.9
+GYMSLEEP stretch 22 sleeps 1515 sleeps_all 1515 press_left 1179 kinds 1542 keep 0
+RFEX 21 same_expert_as_this_family_last_time 0.578 of 128 experts 1.73 expert_changes_so_far 267.7 subgoal_updates 84.5 subgoal_felt 0.00 registered 64.8 merged 63.7 pruned 0.0 direct 0.1 by_low_reward 319.9
+GYMSLEEP stretch 23 sleeps 1362 sleeps_all 1362 press_left 1254 kinds 1282 keep 0
+RFEX 22 same_expert_as_this_family_last_time 0.562 of 128 experts 1.86 expert_changes_so_far 279.3 subgoal_updates 88.6 subgoal_felt 0.00 registered 67.5 merged 66.3 pruned 0.0 direct 0.1 by_low_reward 335.7
+GYMSLEEP stretch 24 sleeps 1427 sleeps_all 1427 press_left 1125 kinds 1452 keep 0
+RFEX 23 same_expert_as_this_family_last_time 0.531 of 128 experts 1.73 expert_changes_so_far 291.3 subgoal_updates 92.6 subgoal_felt 0.00 registered 70.5 merged 69.4 pruned 0.0 direct 0.1 by_low_reward 350.0
+GYMSLEEP stretch 25 sleeps 1400 sleeps_all 1400 press_left 1148 kinds 1418 keep 0
+RFEX 24 same_expert_as_this_family_last_time 0.477 of 128 experts 1.76 expert_changes_so_far 304.8 subgoal_updates 96.8 subgoal_felt 0.00 registered 74.1 merged 72.9 pruned 0.0 direct 0.1 by_low_reward 365.1
+GYMSLEEP stretch 26 sleeps 1388 sleeps_all 1388 press_left 1184 kinds 1428 keep 0
+RFEX 25 same_expert_as_this_family_last_time 0.547 of 128 experts 1.73 expert_changes_so_far 318.1 subgoal_updates 100.7 subgoal_felt 0.00 registered 77.2 merged 76.0 pruned 0.0 direct 0.1 by_low_reward 379.9
+ROUND 1 stretches 26 mean_eff 0.1113 best_mind 0.2664 seconds 2644 right_at_end 0.4518 harlow_trial2 0.0290
+RCUM 1 bandit 3775 219502 reversal 1347 219390 delay 256 74944 memory 256 92398 sequence 256 139622 nav 256 17767 forage 256 14957 cuereward 1111 219441 match 256 170661 gonogo 256 219392 pairs 47429 658313
+RTRIAL2 1 pairs 0.5023 problems_so_far 47429
+RFAM 1 bandit 0.096 0.491 reversal 0.139 0.522 delay 0.000 0.515 memory 0.000 0.504 sequence 0.000 0.499 nav 0.106 0.116 forage 0.000 0.018 cuereward 0.049 0.486 match 0.430 0.629 gonogo 0.053 0.511 pairs 0.192 0.528
+GYMSLEEP stretch 27 sleeps 1432 sleeps_all 1432 press_left 1282 kinds 1528 keep 0
+RFEX 26 same_expert_as_this_family_last_time 0.539 of 128 experts 1.80 expert_changes_so_far 330.1 subgoal_updates 104.6 subgoal_felt 0.00 registered 79.8 merged 78.6 pruned 0.0 direct 0.1 by_low_reward 393.7
+GYMSLEEP stretch 28 sleeps 1406 sleeps_all 1406 press_left 1307 kinds 1544 keep 0
+RFEX 27 same_expert_as_this_family_last_time 0.508 of 128 experts 1.84 expert_changes_so_far 341.9 subgoal_updates 108.8 subgoal_felt 0.00 registered 82.3 merged 81.1 pruned 0.0 direct 0.1 by_low_reward 408.3
+GYMSLEEP stretch 29 sleeps 1452 sleeps_all 1452 press_left 1174 kinds 1379 keep 0
+RFEX 28 same_expert_as_this_family_last_time 0.617 of 128 experts 1.70 expert_changes_so_far 354.0 subgoal_updates 112.4 subgoal_felt 0.00 registered 85.2 merged 84.0 pruned 0.0 direct 0.1 by_low_reward 421.8
+GYMSLEEP stretch 30 sleeps 1382 sleeps_all 1382 press_left 1137 kinds 1439 keep 0
+RFEX 29 same_expert_as_this_family_last_time 0.562 of 128 experts 1.78 expert_changes_so_far 369.2 subgoal_updates 116.4 subgoal_felt 0.00 registered 89.1 merged 87.7 pruned 0.0 direct 0.1 by_low_reward 438.8
+GYMSLEEP stretch 31 sleeps 1260 sleeps_all 1260 press_left 1165 kinds 1388 keep 0
+RFEX 30 same_expert_as_this_family_last_time 0.469 of 128 experts 1.88 expert_changes_so_far 384.4 subgoal_updates 120.3 subgoal_felt 0.00 registered 92.7 merged 91.2 pruned 0.0 direct 0.1 by_low_reward 455.7
+GYMSLEEP stretch 32 sleeps 1434 sleeps_all 1434 press_left 1196 kinds 1447 keep 0
+RFEX 31 same_expert_as_this_family_last_time 0.602 of 128 experts 1.72 expert_changes_so_far 396.4 subgoal_updates 124.6 subgoal_felt 0.00 registered 95.6 merged 94.3 pruned 0.0 direct 0.1 by_low_reward 468.4
+GYMSLEEP stretch 33 sleeps 1416 sleeps_all 1416 press_left 1281 kinds 1376 keep 0
+RFEX 32 same_expert_as_this_family_last_time 0.531 of 128 experts 1.73 expert_changes_so_far 408.8 subgoal_updates 128.6 subgoal_felt 0.00 registered 98.6 merged 97.3 pruned 0.0 direct 0.1 by_low_reward 480.5
+GYMSLEEP stretch 34 sleeps 1436 sleeps_all 1436 press_left 1158 kinds 1390 keep 0
+RFEX 33 same_expert_as_this_family_last_time 0.594 of 128 experts 1.65 expert_changes_so_far 422.1 subgoal_updates 132.8 subgoal_felt 0.00 registered 102.3 merged 101.0 pruned 0.0 direct 0.1 by_low_reward 493.7
+GYMSLEEP stretch 35 sleeps 1338 sleeps_all 1338 press_left 1084 kinds 1459 keep 0
+RFEX 34 same_expert_as_this_family_last_time 0.570 of 128 experts 1.83 expert_changes_so_far 438.0 subgoal_updates 137.0 subgoal_felt 0.00 registered 106.4 merged 104.8 pruned 0.0 direct 0.1 by_low_reward 508.2
+GYMSLEEP stretch 36 sleeps 1459 sleeps_all 1459 press_left 1211 kinds 1536 keep 0
+RFEX 35 same_expert_as_this_family_last_time 0.461 of 128 experts 1.85 expert_changes_so_far 452.0 subgoal_updates 141.2 subgoal_felt 0.00 registered 110.1 merged 108.3 pruned 0.0 direct 0.1 by_low_reward 518.0
+GYMSLEEP stretch 37 sleeps 1473 sleeps_all 1473 press_left 1226 kinds 1378 keep 0
+RFEX 36 same_expert_as_this_family_last_time 0.500 of 128 experts 1.88 expert_changes_so_far 465.3 subgoal_updates 145.4 subgoal_felt 0.00 registered 113.9 merged 112.0 pruned 0.0 direct 0.1 by_low_reward 530.4
+GYMSLEEP stretch 38 sleeps 1553 sleeps_all 1553 press_left 1181 kinds 1489 keep 0
+RFEX 37 same_expert_as_this_family_last_time 0.617 of 128 experts 1.71 expert_changes_so_far 477.5 subgoal_updates 149.6 subgoal_felt 0.00 registered 117.1 merged 115.3 pruned 0.0 direct 0.1 by_low_reward 544.3
+GYMSLEEP stretch 39 sleeps 1466 sleeps_all 1466 press_left 1208 kinds 1371 keep 0
+RFEX 38 same_expert_as_this_family_last_time 0.555 of 128 experts 1.76 expert_changes_so_far 489.1 subgoal_updates 154.1 subgoal_felt 0.00 registered 119.9 merged 118.0 pruned 0.0 direct 0.1 by_low_reward 559.3
+ROUND 2 stretches 39 mean_eff 0.0877 best_mind 0.2384 seconds 3954 right_at_end 0.4411 harlow_trial2 0.0290
+RCUM 2 bandit 5653 329174 reversal 2015 329100 delay 384 112249 memory 384 138064 sequence 384 209441 nav 384 26023 forage 384 22130 cuereward 1659 329222 match 384 255992 gonogo 384 329109 pairs 71134 987432
+RTRIAL2 2 pairs 0.5020 problems_so_far 71134
+RFAM 2 bandit 0.118 0.481 reversal 0.136 0.518 delay 0.000 0.489 memory 0.004 0.498 sequence 0.002 0.504 nav 0.000 0.070 forage 0.000 0.004 cuereward 0.119 0.495 match 0.217 0.576 gonogo 0.052 0.510 pairs 0.164 0.530
+GYMSLEEP stretch 40 sleeps 1449 sleeps_all 1449 press_left 1265 kinds 1452 keep 0
+RFEX 39 same_expert_as_this_family_last_time 0.523 of 128 experts 1.82 expert_changes_so_far 501.2 subgoal_updates 158.4 subgoal_felt 0.00 registered 123.1 merged 121.1 pruned 0.0 direct 0.2 by_low_reward 573.6
+GYMSLEEP stretch 41 sleeps 1432 sleeps_all 1432 press_left 1122 kinds 1436 keep 0
+RFEX 40 same_expert_as_this_family_last_time 0.648 of 128 experts 1.85 expert_changes_so_far 514.2 subgoal_updates 162.5 subgoal_felt 0.00 registered 126.1 merged 124.0 pruned 0.0 direct 0.2 by_low_reward 590.1
+GYMSLEEP stretch 42 sleeps 1499 sleeps_all 1499 press_left 1240 kinds 1507 keep 0
+RFEX 41 same_expert_as_this_family_last_time 0.531 of 128 experts 1.88 expert_changes_so_far 526.0 subgoal_updates 166.6 subgoal_felt 0.00 registered 128.7 merged 126.6 pruned 0.0 direct 0.2 by_low_reward 602.7
+GYMSLEEP stretch 43 sleeps 1396 sleeps_all 1396 press_left 1130 kinds 1583 keep 0
+RFEX 42 same_expert_as_this_family_last_time 0.453 of 128 experts 2.03 expert_changes_so_far 539.2 subgoal_updates 170.5 subgoal_felt 0.00 registered 131.4 merged 128.9 pruned 0.0 direct 0.2 by_low_reward 619.6
+GYMSLEEP stretch 44 sleeps 1506 sleeps_all 1506 press_left 1201 kinds 1483 keep 0
+RFEX 43 same_expert_as_this_family_last_time 0.586 of 128 experts 1.80 expert_changes_so_far 550.3 subgoal_updates 174.5 subgoal_felt 0.00 registered 134.0 merged 131.8 pruned 0.0 direct 0.2 by_low_reward 631.5
+GYMSLEEP stretch 45 sleeps 1351 sleeps_all 1351 press_left 1219 kinds 1358 keep 0
+RFEX 44 same_expert_as_this_family_last_time 0.547 of 128 experts 1.85 expert_changes_so_far 563.3 subgoal_updates 178.2 subgoal_felt 0.00 registered 136.9 merged 134.6 pruned 0.0 direct 0.3 by_low_reward 647.9
+GYMSLEEP stretch 46 sleeps 1444 sleeps_all 1444 press_left 1198 kinds 1431 keep 0
+RFEX 45 same_expert_as_this_family_last_time 0.492 of 128 experts 1.69 expert_changes_so_far 575.0 subgoal_updates 182.1 subgoal_felt 0.00 registered 140.1 merged 137.8 pruned 0.0 direct 0.3 by_low_reward 661.7
+GYMSLEEP stretch 47 sleeps 1474 sleeps_all 1474 press_left 1174 kinds 1443 keep 0
+RFEX 46 same_expert_as_this_family_last_time 0.516 of 128 experts 1.78 expert_changes_so_far 589.2 subgoal_updates 186.0 subgoal_felt 0.00 registered 143.5 merged 141.0 pruned 0.0 direct 0.3 by_low_reward 678.9
+GYMSLEEP stretch 48 sleeps 1374 sleeps_all 1374 press_left 1178 kinds 1223 keep 0
+RFEX 47 same_expert_as_this_family_last_time 0.547 of 128 experts 1.84 expert_changes_so_far 600.2 subgoal_updates 190.3 subgoal_felt 0.00 registered 146.5 merged 143.9 pruned 0.0 direct 0.3 by_low_reward 692.0
+GYMSLEEP stretch 49 sleeps 1386 sleeps_all 1386 press_left 1203 kinds 1426 keep 0
+RFEX 48 same_expert_as_this_family_last_time 0.523 of 128 experts 1.80 expert_changes_so_far 612.5 subgoal_updates 194.6 subgoal_felt 0.00 registered 150.0 merged 147.3 pruned 0.0 direct 0.4 by_low_reward 704.1
+GYMSLEEP stretch 50 sleeps 1464 sleeps_all 1464 press_left 1090 kinds 1436 keep 0
+RFEX 49 same_expert_as_this_family_last_time 0.484 of 128 experts 1.70 expert_changes_so_far 627.0 subgoal_updates 199.1 subgoal_felt 0.00 registered 153.8 merged 151.2 pruned 0.0 direct 0.4 by_low_reward 720.0
+GYMSLEEP stretch 51 sleeps 1406 sleeps_all 1406 press_left 1155 kinds 1430 keep 0
+RFEX 50 same_expert_as_this_family_last_time 0.516 of 128 experts 1.83 expert_changes_so_far 641.4 subgoal_updates 203.2 subgoal_felt 0.00 registered 157.2 merged 154.3 pruned 0.0 direct 0.4 by_low_reward 735.0
+GYMSLEEP stretch 52 sleeps 1461 sleeps_all 1461 press_left 1245 kinds 1442 keep 0
+RFEX 51 same_expert_as_this_family_last_time 0.508 of 128 experts 1.81 expert_changes_so_far 654.0 subgoal_updates 207.9 subgoal_felt 0.00 registered 160.4 merged 157.5 pruned 0.0 direct 0.4 by_low_reward 747.8
+ROUND 3 stretches 52 mean_eff 0.0933 best_mind 0.2063 seconds 5319 right_at_end 0.4474 harlow_trial2 0.0290
+RCUM 3 bandit 7557 438813 reversal 2684 438818 delay 512 148579 memory 512 183911 sequence 512 279232 nav 512 35056 forage 512 29198 cuereward 2219 438910 match 512 341312 gonogo 512 438838 pairs 94798 1316544
+RTRIAL2 3 pairs 0.5021 problems_so_far 94798
+RFAM 3 bandit 0.117 0.491 reversal 0.145 0.523 delay 0.005 0.502 memory 0.000 0.505 sequence 0.003 0.498 nav 0.066 0.136 forage 0.000 0.008 cuereward 0.119 0.505 match 0.061 0.546 gonogo 0.051 0.511 pairs 0.215 0.531
+GYMSLEEP stretch 53 sleeps 1402 sleeps_all 1402 press_left 1259 kinds 1335 keep 0
+RFEX 52 same_expert_as_this_family_last_time 0.500 of 128 experts 1.91 expert_changes_so_far 666.1 subgoal_updates 212.5 subgoal_felt 0.00 registered 163.3 merged 160.3 pruned 0.0 direct 0.4 by_low_reward 761.8
+GYMSLEEP stretch 54 sleeps 1420 sleeps_all 1420 press_left 1175 kinds 1435 keep 0
+RFEX 53 same_expert_as_this_family_last_time 0.508 of 128 experts 1.87 expert_changes_so_far 678.9 subgoal_updates 216.9 subgoal_felt 0.00 registered 166.1 merged 163.1 pruned 0.0 direct 0.4 by_low_reward 774.6
+GYMSLEEP stretch 55 sleeps 1402 sleeps_all 1402 press_left 1198 kinds 1442 keep 0
+RFEX 54 same_expert_as_this_family_last_time 0.586 of 128 experts 1.82 expert_changes_so_far 693.7 subgoal_updates 220.4 subgoal_felt 0.00 registered 169.5 merged 166.5 pruned 0.0 direct 0.4 by_low_reward 790.1
+GYMSLEEP stretch 56 sleeps 1464 sleeps_all 1464 press_left 1091 kinds 1429 keep 0
+RFEX 55 same_expert_as_this_family_last_time 0.508 of 128 experts 1.76 expert_changes_so_far 704.0 subgoal_updates 223.9 subgoal_felt 0.00 registered 172.0 merged 169.0 pruned 0.0 direct 0.4 by_low_reward 804.3
+GYMSLEEP stretch 57 sleeps 1446 sleeps_all 1446 press_left 1211 kinds 1473 keep 0
+RFEX 56 same_expert_as_this_family_last_time 0.547 of 128 experts 1.77 expert_changes_so_far 717.9 subgoal_updates 227.9 subgoal_felt 0.00 registered 175.3 merged 172.2 pruned 0.0 direct 0.4 by_low_reward 821.8
+GYMSLEEP stretch 58 sleeps 1459 sleeps_all 1459 press_left 1303 kinds 1519 keep 0
+RFEX 57 same_expert_as_this_family_last_time 0.617 of 128 experts 1.80 expert_changes_so_far 731.7 subgoal_updates 231.5 subgoal_felt 0.00 registered 178.9 merged 175.8 pruned 0.0 direct 0.4 by_low_reward 838.5
+GYMSLEEP stretch 59 sleeps 1376 sleeps_all 1376 press_left 1142 kinds 1324 keep 0
+RFEX 58 same_expert_as_this_family_last_time 0.570 of 128 experts 1.78 expert_changes_so_far 744.9 subgoal_updates 235.8 subgoal_felt 0.00 registered 182.3 merged 179.0 pruned 0.0 direct 0.4 by_low_reward 852.5
+GYMSLEEP stretch 60 sleeps 1509 sleeps_all 1509 press_left 1330 kinds 1554 keep 0
+RFEX 59 same_expert_as_this_family_last_time 0.617 of 128 experts 1.66 expert_changes_so_far 757.5 subgoal_updates 239.7 subgoal_felt 0.00 registered 185.5 merged 182.3 pruned 0.0 direct 0.4 by_low_reward 867.2
+GYMSLEEP stretch 61 sleeps 1362 sleeps_all 1362 press_left 1048 kinds 1460 keep 0
+RFEX 60 same_expert_as_this_family_last_time 0.469 of 128 experts 1.85 expert_changes_so_far 771.9 subgoal_updates 243.4 subgoal_felt 0.00 registered 188.8 merged 185.3 pruned 0.0 direct 0.4 by_low_reward 884.0
+GYMSLEEP stretch 62 sleeps 1494 sleeps_all 1494 press_left 1263 kinds 1493 keep 0
+RFEX 61 same_expert_as_this_family_last_time 0.508 of 128 experts 1.84 expert_changes_so_far 783.9 subgoal_updates 247.4 subgoal_felt 0.00 registered 191.8 merged 188.3 pruned 0.0 direct 0.4 by_low_reward 897.4
+GYMSLEEP stretch 63 sleeps 1345 sleeps_all 1345 press_left 1070 kinds 1430 keep 0
+RFEX 62 same_expert_as_this_family_last_time 0.523 of 128 experts 1.73 expert_changes_so_far 797.7 subgoal_updates 251.4 subgoal_felt 0.00 registered 195.0 merged 191.5 pruned 0.0 direct 0.4 by_low_reward 911.0
+GYMSLEEP stretch 64 sleeps 1420 sleeps_all 1420 press_left 1165 kinds 1356 keep 0
+RFEX 63 same_expert_as_this_family_last_time 0.609 of 128 experts 1.77 expert_changes_so_far 809.5 subgoal_updates 255.1 subgoal_felt 0.00 registered 198.3 merged 194.7 pruned 0.0 direct 0.4 by_low_reward 924.1
+GYMSLEEP stretch 65 sleeps 1434 sleeps_all 1434 press_left 1297 kinds 1420 keep 0
+RFEX 64 same_expert_as_this_family_last_time 0.508 of 128 experts 1.76 expert_changes_so_far 823.1 subgoal_updates 258.6 subgoal_felt 0.00 registered 202.0 merged 198.3 pruned 0.0 direct 0.4 by_low_reward 940.0
+ROUND 4 stretches 65 mean_eff 0.0809 best_mind 0.2142 seconds 6646 right_at_end 0.4394 harlow_trial2 0.0292
+RCUM 4 bandit 9440 548490 reversal 3353 548490 delay 640 185965 memory 640 229238 sequence 640 349035 nav 640 43016 forage 640 36554 cuereward 2776 548670 match 640 426658 gonogo 640 548510 pairs 118485 1645493
+RTRIAL2 4 pairs 0.5059 problems_so_far 118485
+RFAM 4 bandit 0.110 0.487 reversal 0.145 0.527 delay 0.000 0.502 memory 0.018 0.509 sequence 0.014 0.501 nav 0.000 0.051 forage 0.000 0.009 cuereward 0.113 0.472 match 0.066 0.553 gonogo 0.075 0.506 pairs 0.170 0.532
+GYMSLEEP stretch 66 sleeps 1428 sleeps_all 1428 press_left 1292 kinds 1595 keep 0
+RFEX 65 same_expert_as_this_family_last_time 0.562 of 128 experts 1.80 expert_changes_so_far 837.7 subgoal_updates 262.5 subgoal_felt 0.00 registered 205.3 merged 201.5 pruned 0.0 direct 0.5 by_low_reward 957.0
+GYMSLEEP stretch 67 sleeps 1434 sleeps_all 1434 press_left 1170 kinds 1413 keep 0
+RFEX 66 same_expert_as_this_family_last_time 0.539 of 128 experts 1.88 expert_changes_so_far 850.4 subgoal_updates 266.1 subgoal_felt 0.00 registered 208.4 merged 204.5 pruned 0.0 direct 0.5 by_low_reward 971.2
+GYMSLEEP stretch 68 sleeps 1366 sleeps_all 1366 press_left 1182 kinds 1490 keep 0
+RFEX 67 same_expert_as_this_family_last_time 0.562 of 128 experts 1.88 expert_changes_so_far 865.9 subgoal_updates 269.8 subgoal_felt 0.00 registered 212.0 merged 208.0 pruned 0.0 direct 0.5 by_low_reward 986.2
+GYMSLEEP stretch 69 sleeps 1433 sleeps_all 1433 press_left 1129 kinds 1435 keep 0
+RFEX 68 same_expert_as_this_family_last_time 0.523 of 128 experts 1.80 expert_changes_so_far 878.1 subgoal_updates 273.8 subgoal_felt 0.00 registered 215.1 merged 211.1 pruned 0.0 direct 0.5 by_low_reward 997.5
+GYMSLEEP stretch 70 sleeps 1410 sleeps_all 1410 press_left 1197 kinds 1374 keep 0
+RFEX 69 same_expert_as_this_family_last_time 0.555 of 128 experts 1.77 expert_changes_so_far 891.1 subgoal_updates 277.9 subgoal_felt 0.00 registered 218.2 merged 214.2 pruned 0.0 direct 0.5 by_low_reward 1011.1
+GYMSLEEP stretch 71 sleeps 1501 sleeps_all 1501 press_left 1137 kinds 1452 keep 0
+RFEX 70 same_expert_as_this_family_last_time 0.617 of 128 experts 1.70 expert_changes_so_far 902.9 subgoal_updates 282.0 subgoal_felt 0.00 registered 221.6 merged 217.6 pruned 0.0 direct 0.5 by_low_reward 1026.9
+GYMSLEEP stretch 72 sleeps 1530 sleeps_all 1530 press_left 1055 kinds 1403 keep 0
+RFEX 71 same_expert_as_this_family_last_time 0.500 of 128 experts 1.76 expert_changes_so_far 913.8 subgoal_updates 286.1 subgoal_felt 0.00 registered 224.7 merged 220.6 pruned 0.0 direct 0.6 by_low_reward 1040.2
+GYMSLEEP stretch 73 sleeps 1407 sleeps_all 1407 press_left 1255 kinds 1272 keep 0
+RFEX 72 same_expert_as_this_family_last_time 0.594 of 128 experts 1.73 expert_changes_so_far 926.5 subgoal_updates 290.0 subgoal_felt 0.00 registered 228.2 merged 224.0 pruned 0.0 direct 0.6 by_low_reward 1055.5
+GYMSLEEP stretch 74 sleeps 1529 sleeps_all 1529 press_left 1068 kinds 1423 keep 0
+RFEX 73 same_expert_as_this_family_last_time 0.492 of 128 experts 1.81 expert_changes_so_far 937.1 subgoal_updates 293.8 subgoal_felt 0.00 registered 231.2 merged 226.9 pruned 0.0 direct 0.6 by_low_reward 1068.1
+GYMSLEEP stretch 75 sleeps 1471 sleeps_all 1471 press_left 1074 kinds 1415 keep 0
+RFEX 74 same_expert_as_this_family_last_time 0.531 of 128 experts 1.77 expert_changes_so_far 949.4 subgoal_updates 297.6 subgoal_felt 0.00 registered 234.3 merged 230.0 pruned 0.0 direct 0.6 by_low_reward 1081.8
+GYMSLEEP stretch 76 sleeps 1457 sleeps_all 1457 press_left 1114 kinds 1456 keep 0
+RFEX 75 same_expert_as_this_family_last_time 0.578 of 128 experts 1.75 expert_changes_so_far 960.7 subgoal_updates 301.7 subgoal_felt 0.00 registered 237.0 merged 232.6 pruned 0.0 direct 0.6 by_low_reward 1097.7
+GYMSLEEP stretch 77 sleeps 1459 sleeps_all 1459 press_left 1180 kinds 1534 keep 0
+RFEX 76 same_expert_as_this_family_last_time 0.570 of 128 experts 1.83 expert_changes_so_far 971.8 subgoal_updates 306.0 subgoal_felt 0.00 registered 239.4 merged 234.9 pruned 0.0 direct 0.6 by_low_reward 1110.6
+GYMSLEEP stretch 78 sleeps 1443 sleeps_all 1443 press_left 1130 kinds 1402 keep 0
+RFEX 77 same_expert_as_this_family_last_time 0.641 of 128 experts 1.83 expert_changes_so_far 982.6 subgoal_updates 310.3 subgoal_felt 0.00 registered 242.1 merged 237.6 pruned 0.0 direct 0.6 by_low_reward 1122.0
+ROUND 5 stretches 78 mean_eff 0.1142 best_mind 0.2833 seconds 8011 right_at_end 0.4542 harlow_trial2 0.0291
+RCUM 5 bandit 11325 658206 reversal 4018 658203 delay 768 222103 memory 768 274921 sequence 768 418830 nav 768 54232 forage 768 44345 cuereward 3334 658392 match 768 512001 gonogo 768 658279 pairs 142146 1974738
+RTRIAL2 5 pairs 0.5050 problems_so_far 142146
+RFAM 5 bandit 0.121 0.495 reversal 0.125 0.520 delay 0.000 0.510 memory 0.007 0.495 sequence 0.000 0.494 nav 0.209 0.213 forage 0.000 0.028 cuereward 0.103 0.483 match 0.185 0.573 gonogo 0.095 0.504 pairs 0.213 0.530
+GYMSLEEP stretch 79 sleeps 1445 sleeps_all 1445 press_left 1085 kinds 1484 keep 0
+RFEX 78 same_expert_as_this_family_last_time 0.609 of 128 experts 1.85 expert_changes_so_far 997.2 subgoal_updates 314.6 subgoal_felt 0.00 registered 245.5 merged 240.9 pruned 0.0 direct 0.6 by_low_reward 1134.3
+GYMSLEEP stretch 80 sleeps 1407 sleeps_all 1407 press_left 1114 kinds 1342 keep 0
+RFEX 79 same_expert_as_this_family_last_time 0.500 of 128 experts 1.89 expert_changes_so_far 1009.3 subgoal_updates 318.9 subgoal_felt 0.00 registered 248.3 merged 243.6 pruned 0.0 direct 0.6 by_low_reward 1146.5
+GYMSLEEP stretch 81 sleeps 1468 sleeps_all 1468 press_left 1188 kinds 1366 keep 0
+RFEX 80 same_expert_as_this_family_last_time 0.547 of 128 experts 1.89 expert_changes_so_far 1020.1 subgoal_updates 323.1 subgoal_felt 0.00 registered 251.0 merged 246.3 pruned 0.0 direct 0.6 by_low_reward 1159.3
+GYMSLEEP stretch 82 sleeps 1503 sleeps_all 1503 press_left 1114 kinds 1396 keep 0
+RFEX 81 same_expert_as_this_family_last_time 0.562 of 128 experts 1.82 expert_changes_so_far 1031.3 subgoal_updates 327.2 subgoal_felt 0.00 registered 253.5 merged 248.8 pruned 0.0 direct 0.7 by_low_reward 1172.3
+GYMSLEEP stretch 83 sleeps 1563 sleeps_all 1563 press_left 1152 kinds 1477 keep 0
+RFEX 82 same_expert_as_this_family_last_time 0.633 of 128 experts 1.74 expert_changes_so_far 1041.2 subgoal_updates 331.3 subgoal_felt 0.00 registered 255.9 merged 251.3 pruned 0.0 direct 0.7 by_low_reward 1186.5
+GYMSLEEP stretch 84 sleeps 1457 sleeps_all 1457 press_left 1184 kinds 1261 keep 0
+RFEX 83 same_expert_as_this_family_last_time 0.500 of 128 experts 1.73 expert_changes_so_far 1051.6 subgoal_updates 335.6 subgoal_felt 0.00 registered 258.8 merged 254.1 pruned 0.0 direct 0.8 by_low_reward 1199.9
+GYMSLEEP stretch 85 sleeps 1620 sleeps_all 1620 press_left 1066 kinds 1524 keep 0
+RFEX 84 same_expert_as_this_family_last_time 0.516 of 128 experts 1.83 expert_changes_so_far 1062.2 subgoal_updates 339.4 subgoal_felt 0.00 registered 261.5 merged 256.7 pruned 0.0 direct 0.8 by_low_reward 1212.7
+GYMSLEEP stretch 86 sleeps 1461 sleeps_all 1461 press_left 1176 kinds 1488 keep 0
+RFEX 85 same_expert_as_this_family_last_time 0.586 of 128 experts 1.93 expert_changes_so_far 1073.9 subgoal_updates 343.6 subgoal_felt 0.00 registered 263.6 merged 258.8 pruned 0.0 direct 0.9 by_low_reward 1227.2
+GYMSLEEP stretch 87 sleeps 1597 sleeps_all 1597 press_left 1219 kinds 1532 keep 0
+RFEX 86 same_expert_as_this_family_last_time 0.477 of 128 experts 1.81 expert_changes_so_far 1084.3 subgoal_updates 347.9 subgoal_felt 0.00 registered 266.1 merged 261.3 pruned 0.0 direct 0.9 by_low_reward 1238.6
+GYMSLEEP stretch 88 sleeps 1518 sleeps_all 1518 press_left 1170 kinds 1434 keep 0
+RFEX 87 same_expert_as_this_family_last_time 0.508 of 128 experts 1.84 expert_changes_so_far 1095.5 subgoal_updates 352.1 subgoal_felt 0.00 registered 268.7 merged 263.8 pruned 0.0 direct 1.0 by_low_reward 1252.9
+GYMSLEEP stretch 89 sleeps 1403 sleeps_all 1403 press_left 1175 kinds 1300 keep 0
+RFEX 88 same_expert_as_this_family_last_time 0.531 of 128 experts 1.95 expert_changes_so_far 1106.0 subgoal_updates 355.9 subgoal_felt 0.00 registered 271.0 merged 266.1 pruned 0.0 direct 1.0 by_low_reward 1267.1
+GYMSLEEP stretch 90 sleeps 1525 sleeps_all 1525 press_left 1166 kinds 1539 keep 0
+RFEX 89 same_expert_as_this_family_last_time 0.555 of 128 experts 1.89 expert_changes_so_far 1115.7 subgoal_updates 360.3 subgoal_felt 0.00 registered 273.0 merged 268.1 pruned 0.0 direct 1.1 by_low_reward 1278.6
+GYMSLEEP stretch 91 sleeps 1525 sleeps_all 1525 press_left 1105 kinds 1411 keep 0
+RFEX 90 same_expert_as_this_family_last_time 0.492 of 128 experts 1.82 expert_changes_so_far 1125.9 subgoal_updates 364.6 subgoal_felt 0.00 registered 275.5 merged 270.6 pruned 0.0 direct 1.1 by_low_reward 1293.7
+ROUND 6 stretches 91 mean_eff 0.1492 best_mind 0.4346 seconds 9487 right_at_end 0.4748 harlow_trial2 0.0290
+RCUM 6 bandit 13213 767974 reversal 4689 767968 delay 896 258726 memory 896 322277 sequence 896 488656 nav 896 68410 forage 896 52556 cuereward 3888 768173 match 896 597329 gonogo 896 768017 pairs 165881 2303850
+RTRIAL2 6 pairs 0.5022 problems_so_far 165881
+RFAM 6 bandit 0.134 0.491 reversal 0.139 0.519 delay 0.000 0.513 memory 0.000 0.500 sequence 0.000 0.502 nav 0.344 0.421 forage 0.000 0.053 cuereward 0.111 0.486 match 0.187 0.577 gonogo 0.093 0.509 pairs 0.310 0.534
+GYMSLEEP stretch 92 sleeps 1585 sleeps_all 1585 press_left 1198 kinds 1483 keep 0
+RFEX 91 same_expert_as_this_family_last_time 0.578 of 128 experts 1.85 expert_changes_so_far 1135.8 subgoal_updates 369.0 subgoal_felt 0.00 registered 277.8 merged 272.9 pruned 0.0 direct 1.2 by_low_reward 1305.6
+GYMSLEEP stretch 93 sleeps 1457 sleeps_all 1457 press_left 1172 kinds 1424 keep 0
+RFEX 92 same_expert_as_this_family_last_time 0.539 of 128 experts 1.96 expert_changes_so_far 1147.7 subgoal_updates 373.0 subgoal_felt 0.00 registered 280.1 merged 275.1 pruned 0.0 direct 1.2 by_low_reward 1321.1
+GYMSLEEP stretch 94 sleeps 1546 sleeps_all 1546 press_left 1287 kinds 1494 keep 0
+RFEX 93 same_expert_as_this_family_last_time 0.531 of 128 experts 1.80 expert_changes_so_far 1158.0 subgoal_updates 377.2 subgoal_felt 0.00 registered 282.6 merged 277.7 pruned 0.0 direct 1.2 by_low_reward 1334.3
+GYMSLEEP stretch 95 sleeps 1536 sleeps_all 1536 press_left 1267 kinds 1488 keep 0
+RFEX 94 same_expert_as_this_family_last_time 0.484 of 128 experts 1.69 expert_changes_so_far 1169.1 subgoal_updates 381.9 subgoal_felt 0.00 registered 285.2 merged 280.4 pruned 0.0 direct 1.2 by_low_reward 1348.5
+GYMSLEEP stretch 96 sleeps 1563 sleeps_all 1563 press_left 1181 kinds 1581 keep 0
+RFEX 95 same_expert_as_this_family_last_time 0.531 of 128 experts 1.79 expert_changes_so_far 1179.4 subgoal_updates 385.9 subgoal_felt 0.00 registered 287.6 merged 282.7 pruned 0.0 direct 1.2 by_low_reward 1361.6
+GYMSLEEP stretch 97 sleeps 1516 sleeps_all 1516 press_left 1225 kinds 1417 keep 0
+RFEX 96 same_expert_as_this_family_last_time 0.578 of 128 experts 1.81 expert_changes_so_far 1189.7 subgoal_updates 390.3 subgoal_felt 0.00 registered 290.0 merged 285.0 pruned 0.0 direct 1.3 by_low_reward 1375.1
+GYMSLEEP stretch 98 sleeps 1478 sleeps_all 1478 press_left 1107 kinds 1399 keep 0
+RFEX 97 same_expert_as_this_family_last_time 0.492 of 128 experts 1.74 expert_changes_so_far 1200.6 subgoal_updates 394.6 subgoal_felt 0.00 registered 292.3 merged 287.4 pruned 0.0 direct 1.3 by_low_reward 1388.6
+GYMSLEEP stretch 99 sleeps 1468 sleeps_all 1468 press_left 1036 kinds 1412 keep 0
+RFEX 98 same_expert_as_this_family_last_time 0.633 of 128 experts 1.80 expert_changes_so_far 1214.4 subgoal_updates 398.6 subgoal_felt 0.00 registered 295.6 merged 290.5 pruned 0.0 direct 1.3 by_low_reward 1407.1
+GYMSLEEP stretch 100 sleeps 1475 sleeps_all 1475 press_left 1092 kinds 1437 keep 0
+RFEX 99 same_expert_as_this_family_last_time 0.586 of 128 experts 1.73 expert_changes_so_far 1226.1 subgoal_updates 402.8 subgoal_felt 0.00 registered 298.7 merged 293.6 pruned 0.0 direct 1.4 by_low_reward 1422.9
+GYMSLEEP stretch 101 sleeps 1413 sleeps_all 1413 press_left 1164 kinds 1354 keep 0
+RFEX 100 same_expert_as_this_family_last_time 0.664 of 128 experts 1.77 expert_changes_so_far 1238.3 subgoal_updates 406.8 subgoal_felt 0.00 registered 301.7 merged 296.5 pruned 0.0 direct 1.5 by_low_reward 1437.1
+GYMSLEEP stretch 102 sleeps 1481 sleeps_all 1481 press_left 1165 kinds 1384 keep 0
+RFEX 101 same_expert_as_this_family_last_time 0.539 of 128 experts 1.83 expert_changes_so_far 1249.6 subgoal_updates 411.1 subgoal_felt 0.00 registered 304.5 merged 299.2 pruned 0.0 direct 1.5 by_low_reward 1453.0
+GYMSLEEP stretch 103 sleeps 1338 sleeps_all 1338 press_left 1129 kinds 1337 keep 0
+RFEX 102 same_expert_as_this_family_last_time 0.523 of 128 experts 1.85 expert_changes_so_far 1262.1 subgoal_updates 415.1 subgoal_felt 0.00 registered 307.6 merged 302.2 pruned 0.0 direct 1.5 by_low_reward 1468.4
+GYMSLEEP stretch 104 sleeps 1516 sleeps_all 1516 press_left 1231 kinds 1481 keep 0
+RFEX 103 same_expert_as_this_family_last_time 0.547 of 128 experts 1.73 expert_changes_so_far 1273.3 subgoal_updates 419.4 subgoal_felt 0.00 registered 310.2 merged 304.9 pruned 0.0 direct 1.5 by_low_reward 1483.2
+ROUND 7 stretches 104 mean_eff 0.1962 best_mind 0.3251 seconds 10867 right_at_end 0.4690 harlow_trial2 0.0294
+RCUM 7 bandit 15100 877631 reversal 5372 877723 delay 1024 294373 memory 1024 367988 sequence 1024 558472 nav 1024 80862 forage 1024 60621 cuereward 4448 877968 match 1024 682601 gonogo 1024 877639 pairs 189597 2632987
+RTRIAL2 7 pairs 0.5101 problems_so_far 189597
+RFAM 7 bandit 0.146 0.492 reversal 0.157 0.514 delay 0.000 0.492 memory 0.000 0.505 sequence 0.005 0.502 nav 0.203 0.309 forage 0.000 0.032 cuereward 0.113 0.481 match 0.282 0.598 gonogo 0.052 0.513 pairs 0.531 0.553
+GYMSLEEP stretch 105 sleeps 1566 sleeps_all 1566 press_left 1229 kinds 1596 keep 0
+RFEX 104 same_expert_as_this_family_last_time 0.492 of 128 experts 1.80 expert_changes_so_far 1284.0 subgoal_updates 423.2 subgoal_felt 0.00 registered 312.8 merged 307.3 pruned 0.0 direct 1.5 by_low_reward 1496.8
+GYMSLEEP stretch 106 sleeps 1537 sleeps_all 1537 press_left 1183 kinds 1473 keep 0
+RFEX 105 same_expert_as_this_family_last_time 0.484 of 128 experts 1.75 expert_changes_so_far 1295.7 subgoal_updates 427.6 subgoal_felt 0.00 registered 315.4 merged 310.0 pruned 0.0 direct 1.5 by_low_reward 1509.3
+GYMSLEEP stretch 107 sleeps 1448 sleeps_all 1448 press_left 1124 kinds 1382 keep 0
+RFEX 106 same_expert_as_this_family_last_time 0.516 of 128 experts 1.73 expert_changes_so_far 1309.2 subgoal_updates 432.3 subgoal_felt 0.00 registered 319.2 merged 313.8 pruned 0.0 direct 1.6 by_low_reward 1520.4
+GYMSLEEP stretch 108 sleeps 1381 sleeps_all 1381 press_left 1148 kinds 1423 keep 0
+RFEX 107 same_expert_as_this_family_last_time 0.523 of 128 experts 1.80 expert_changes_so_far 1323.2 subgoal_updates 436.5 subgoal_felt 0.00 registered 322.6 merged 317.0 pruned 0.0 direct 1.6 by_low_reward 1535.8
+GYMSLEEP stretch 109 sleeps 1445 sleeps_all 1445 press_left 1327 kinds 1427 keep 0
+RFEX 108 same_expert_as_this_family_last_time 0.531 of 128 experts 1.74 expert_changes_so_far 1334.9 subgoal_updates 440.6 subgoal_felt 0.00 registered 325.3 merged 319.8 pruned 0.0 direct 1.6 by_low_reward 1553.6
+GYMSLEEP stretch 110 sleeps 1470 sleeps_all 1470 press_left 1156 kinds 1452 keep 0
+RFEX 109 same_expert_as_this_family_last_time 0.477 of 128 experts 1.92 expert_changes_so_far 1347.8 subgoal_updates 444.5 subgoal_felt 0.00 registered 328.2 merged 322.3 pruned 0.0 direct 1.7 by_low_reward 1569.1
+GYMSLEEP stretch 111 sleeps 1370 sleeps_all 1370 press_left 1113 kinds 1317 keep 0
+RFEX 110 same_expert_as_this_family_last_time 0.547 of 128 experts 1.81 expert_changes_so_far 1360.1 subgoal_updates 448.4 subgoal_felt 0.00 registered 330.8 merged 325.0 pruned 0.0 direct 1.7 by_low_reward 1583.5
+GYMSLEEP stretch 112 sleeps 1439 sleeps_all 1439 press_left 1226 kinds 1447 keep 0
+RFEX 111 same_expert_as_this_family_last_time 0.539 of 128 experts 1.76 expert_changes_so_far 1371.7 subgoal_updates 452.3 subgoal_felt 0.00 registered 333.8 merged 328.0 pruned 0.0 direct 1.7 by_low_reward 1599.1
+GYMSLEEP stretch 113 sleeps 1384 sleeps_all 1384 press_left 1188 kinds 1337 keep 0
+RFEX 112 same_expert_as_this_family_last_time 0.539 of 128 experts 1.83 expert_changes_so_far 1384.2 subgoal_updates 455.7 subgoal_felt 0.00 registered 337.0 merged 331.0 pruned 0.0 direct 1.7 by_low_reward 1618.0
+GYMSLEEP stretch 114 sleeps 1458 sleeps_all 1458 press_left 1176 kinds 1425 keep 0
+RFEX 113 same_expert_as_this_family_last_time 0.586 of 128 experts 1.76 expert_changes_so_far 1398.3 subgoal_updates 459.3 subgoal_felt 0.00 registered 340.7 merged 334.7 pruned 0.0 direct 1.8 by_low_reward 1634.5
+GYMSLEEP stretch 115 sleeps 1388 sleeps_all 1388 press_left 1188 kinds 1378 keep 0
+RFEX 114 same_expert_as_this_family_last_time 0.578 of 128 experts 1.88 expert_changes_so_far 1410.9 subgoal_updates 463.1 subgoal_felt 0.00 registered 343.7 merged 337.6 pruned 0.0 direct 1.8 by_low_reward 1655.3
+GYMSLEEP stretch 116 sleeps 1539 sleeps_all 1539 press_left 1178 kinds 1504 keep 0
+RFEX 115 same_expert_as_this_family_last_time 0.516 of 128 experts 1.86 expert_changes_so_far 1421.3 subgoal_updates 467.2 subgoal_felt 0.00 registered 346.3 merged 340.2 pruned 0.0 direct 1.8 by_low_reward 1671.9
+GYMSLEEP stretch 117 sleeps 1516 sleeps_all 1516 press_left 1127 kinds 1561 keep 0
+RFEX 116 same_expert_as_this_family_last_time 0.617 of 128 experts 1.77 expert_changes_so_far 1432.3 subgoal_updates 471.1 subgoal_felt 0.00 registered 348.7 merged 342.6 pruned 0.0 direct 1.8 by_low_reward 1689.0
+ROUND 8 stretches 117 mean_eff 0.2104 best_mind 0.3365 seconds 12258 right_at_end 0.4598 harlow_trial2 0.0300
+RCUM 8 bandit 17000 987452 reversal 6047 987414 delay 1152 331621 memory 1152 415424 sequence 1152 628260 nav 1152 90495 forage 1152 68184 cuereward 5000 987646 match 1152 767945 gonogo 1152 987318 pairs 213283 2962070
+RTRIAL2 8 pairs 0.5207 problems_so_far 213283
+RFAM 8 bandit 0.149 0.479 reversal 0.158 0.531 delay 0.005 0.510 memory 0.000 0.498 sequence 0.007 0.504 nav 0.050 0.142 forage 0.000 0.019 cuereward 0.090 0.472 match 0.337 0.619 gonogo 0.095 0.512 pairs 0.615 0.564
+GYMSLEEP stretch 118 sleeps 1422 sleeps_all 1422 press_left 1346 kinds 1368 keep 0
+RFEX 117 same_expert_as_this_family_last_time 0.617 of 128 experts 1.75 expert_changes_so_far 1444.2 subgoal_updates 475.4 subgoal_felt 0.00 registered 351.4 merged 345.3 pruned 0.0 direct 1.8 by_low_reward 1705.0
+GYMSLEEP stretch 119 sleeps 1500 sleeps_all 1500 press_left 1245 kinds 1517 keep 0
+RFEX 118 same_expert_as_this_family_last_time 0.539 of 128 experts 1.80 expert_changes_so_far 1456.4 subgoal_updates 479.3 subgoal_felt 0.00 registered 354.7 merged 348.4 pruned 0.0 direct 1.8 by_low_reward 1720.8
+GYMSLEEP stretch 120 sleeps 1490 sleeps_all 1490 press_left 1209 kinds 1430 keep 0
+RFEX 119 same_expert_as_this_family_last_time 0.578 of 128 experts 1.69 expert_changes_so_far 1468.0 subgoal_updates 483.2 subgoal_felt 0.00 registered 357.7 merged 351.6 pruned 0.0 direct 1.8 by_low_reward 1737.3
+GYMSLEEP stretch 121 sleeps 1504 sleeps_all 1504 press_left 1217 kinds 1490 keep 0
+RFEX 120 same_expert_as_this_family_last_time 0.586 of 128 experts 1.67 expert_changes_so_far 1481.1 subgoal_updates 486.6 subgoal_felt 0.00 registered 361.2 merged 355.0 pruned 0.0 direct 1.8 by_low_reward 1754.8
+GYMSLEEP stretch 122 sleeps 1444 sleeps_all 1444 press_left 1214 kinds 1525 keep 0
+RFEX 121 same_expert_as_this_family_last_time 0.594 of 128 experts 1.79 expert_changes_so_far 1495.3 subgoal_updates 490.4 subgoal_felt 0.00 registered 364.9 merged 358.5 pruned 0.0 direct 1.8 by_low_reward 1771.6
+GYMSLEEP stretch 123 sleeps 1419 sleeps_all 1419 press_left 1145 kinds 1476 keep 0
+RFEX 122 same_expert_as_this_family_last_time 0.531 of 128 experts 1.79 expert_changes_so_far 1507.9 subgoal_updates 494.3 subgoal_felt 0.00 registered 367.9 merged 361.5 pruned 0.0 direct 1.8 by_low_reward 1788.0
+GYMSLEEP stretch 124 sleeps 1430 sleeps_all 1430 press_left 1187 kinds 1392 keep 0
+RFEX 123 same_expert_as_this_family_last_time 0.555 of 128 experts 1.87 expert_changes_so_far 1519.8 subgoal_updates 498.1 subgoal_felt 0.00 registered 370.3 merged 363.7 pruned 0.0 direct 1.8 by_low_reward 1803.2
+GYMSLEEP stretch 125 sleeps 1429 sleeps_all 1429 press_left 1203 kinds 1451 keep 0
+RFEX 124 same_expert_as_this_family_last_time 0.602 of 128 experts 1.85 expert_changes_so_far 1532.2 subgoal_updates 502.2 subgoal_felt 0.00 registered 372.9 merged 366.2 pruned 0.0 direct 1.8 by_low_reward 1819.3
+GYMSLEEP stretch 126 sleeps 1468 sleeps_all 1468 press_left 1258 kinds 1453 keep 0
+RFEX 125 same_expert_as_this_family_last_time 0.523 of 128 experts 1.80 expert_changes_so_far 1544.1 subgoal_updates 505.9 subgoal_felt 0.00 registered 375.8 merged 369.2 pruned 0.0 direct 1.9 by_low_reward 1834.6
+GYMSLEEP stretch 127 sleeps 1399 sleeps_all 1399 press_left 1168 kinds 1262 keep 0
+RFEX 126 same_expert_as_this_family_last_time 0.539 of 128 experts 1.87 expert_changes_so_far 1554.2 subgoal_updates 509.4 subgoal_felt 0.00 registered 378.1 merged 371.4 pruned 0.0 direct 1.9 by_low_reward 1849.4
+GYMSLEEP stretch 128 sleeps 1495 sleeps_all 1495 press_left 1215 kinds 1471 keep 0
+RFEX 127 same_expert_as_this_family_last_time 0.602 of 128 experts 1.73 expert_changes_so_far 1564.9 subgoal_updates 513.5 subgoal_felt 0.00 registered 380.7 merged 374.1 pruned 0.0 direct 1.9 by_low_reward 1863.5
+GYMSLEEP stretch 129 sleeps 1548 sleeps_all 1548 press_left 1213 kinds 1490 keep 0
+RFEX 128 same_expert_as_this_family_last_time 0.609 of 128 experts 1.73 expert_changes_so_far 1574.7 subgoal_updates 517.6 subgoal_felt 0.00 registered 383.1 merged 376.5 pruned 0.0 direct 1.9 by_low_reward 1877.8
+GYMSLEEP stretch 130 sleeps 1546 sleeps_all 1546 press_left 1150 kinds 1391 keep 0
+RFEX 129 same_expert_as_this_family_last_time 0.516 of 128 experts 1.70 expert_changes_so_far 1585.0 subgoal_updates 522.0 subgoal_felt 0.00 registered 385.6 merged 379.0 pruned 0.0 direct 1.9 by_low_reward 1892.5
+ROUND 9 stretches 130 mean_eff 0.2641 best_mind 0.4483 seconds 13645 right_at_end 0.4752 harlow_trial2 0.0304
+RCUM 9 bandit 18890 1097144 reversal 6730 1097175 delay 1280 368275 memory 1280 461851 sequence 1280 698059 nav 1280 101403 forage 1280 76173 cuereward 5549 1097304 match 1280 853206 gonogo 1280 1097027 pairs 236935 3291283
+RTRIAL2 9 pairs 0.5274 problems_so_far 236935
+RFAM 9 bandit 0.146 0.485 reversal 0.172 0.527 delay 0.007 0.508 memory 0.000 0.493 sequence 0.000 0.500 nav 0.131 0.241 forage 0.000 0.041 cuereward 0.109 0.480 match 0.594 0.639 gonogo 0.139 0.528 pairs 0.712 0.578
+GYMSLEEP stretch 131 sleeps 1464 sleeps_all 1464 press_left 1149 kinds 1462 keep 0
+RFEX 130 same_expert_as_this_family_last_time 0.617 of 128 experts 1.74 expert_changes_so_far 1595.7 subgoal_updates 526.3 subgoal_felt 0.00 registered 387.5 merged 380.9 pruned 0.0 direct 1.9 by_low_reward 1908.5
+GYMSLEEP stretch 132 sleeps 1508 sleeps_all 1508 press_left 1211 kinds 1495 keep 0
+RFEX 131 same_expert_as_this_family_last_time 0.555 of 128 experts 1.79 expert_changes_so_far 1606.3 subgoal_updates 530.0 subgoal_felt 0.00 registered 390.0 merged 383.2 pruned 0.0 direct 1.9 by_low_reward 1924.5
+GYMSLEEP stretch 133 sleeps 1522 sleeps_all 1522 press_left 1137 kinds 1381 keep 0
+RFEX 132 same_expert_as_this_family_last_time 0.578 of 128 experts 1.77 expert_changes_so_far 1617.0 subgoal_updates 534.0 subgoal_felt 0.00 registered 392.3 merged 385.5 pruned 0.0 direct 1.9 by_low_reward 1942.4
+GYMSLEEP stretch 134 sleeps 1439 sleeps_all 1439 press_left 1304 kinds 1378 keep 0
+RFEX 133 same_expert_as_this_family_last_time 0.562 of 128 experts 1.80 expert_changes_so_far 1629.5 subgoal_updates 537.4 subgoal_felt 0.00 registered 395.1 merged 388.3 pruned 0.0 direct 1.9 by_low_reward 1958.8
+GYMSLEEP stretch 135 sleeps 1484 sleeps_all 1484 press_left 1312 kinds 1508 keep 0
+RFEX 134 same_expert_as_this_family_last_time 0.508 of 128 experts 1.80 expert_changes_so_far 1641.1 subgoal_updates 541.3 subgoal_felt 0.00 registered 397.7 merged 390.8 pruned 0.0 direct 1.9 by_low_reward 1972.6
+GYMSLEEP stretch 136 sleeps 1370 sleeps_all 1370 press_left 1198 kinds 1467 keep 0
+RFEX 135 same_expert_as_this_family_last_time 0.570 of 128 experts 1.88 expert_changes_so_far 1656.0 subgoal_updates 545.0 subgoal_felt 0.00 registered 401.1 merged 393.9 pruned 0.0 direct 1.9 by_low_reward 1989.5
+GYMSLEEP stretch 137 sleeps 1423 sleeps_all 1423 press_left 1124 kinds 1441 keep 0
+RFEX 136 same_expert_as_this_family_last_time 0.477 of 128 experts 1.90 expert_changes_so_far 1667.0 subgoal_updates 548.7 subgoal_felt 0.00 registered 403.5 merged 396.2 pruned 0.0 direct 1.9 by_low_reward 2005.3
+GYMSLEEP stretch 138 sleeps 1478 sleeps_all 1478 press_left 1191 kinds 1426 keep 0
+RFEX 137 same_expert_as_this_family_last_time 0.617 of 128 experts 1.87 expert_changes_so_far 1678.0 subgoal_updates 552.1 subgoal_felt 0.00 registered 405.8 merged 398.6 pruned 0.0 direct 1.9 by_low_reward 2021.0
+GYMSLEEP stretch 139 sleeps 1460 sleeps_all 1460 press_left 1186 kinds 1359 keep 0
+RFEX 138 same_expert_as_this_family_last_time 0.492 of 128 experts 1.79 expert_changes_so_far 1689.7 subgoal_updates 556.1 subgoal_felt 0.00 registered 408.4 merged 401.2 pruned 0.0 direct 1.9 by_low_reward 2037.6
+GYMSLEEP stretch 140 sleeps 1595 sleeps_all 1595 press_left 1086 kinds 1598 keep 0
+RFEX 139 same_expert_as_this_family_last_time 0.625 of 128 experts 1.75 expert_changes_so_far 1700.0 subgoal_updates 559.7 subgoal_felt 0.00 registered 410.7 merged 403.5 pruned 0.0 direct 1.9 by_low_reward 2050.8
+GYMSLEEP stretch 141 sleeps 1425 sleeps_all 1425 press_left 1314 kinds 1529 keep 0
+RFEX 140 same_expert_as_this_family_last_time 0.508 of 128 experts 1.84 expert_changes_so_far 1713.9 subgoal_updates 563.1 subgoal_felt 0.00 registered 413.5 merged 406.1 pruned 0.0 direct 1.9 by_low_reward 2069.6
+GYMSLEEP stretch 142 sleeps 1422 sleeps_all 1422 press_left 1215 kinds 1347 keep 0
+RFEX 141 same_expert_as_this_family_last_time 0.570 of 128 experts 1.84 expert_changes_so_far 1726.1 subgoal_updates 567.0 subgoal_felt 0.00 registered 416.1 merged 408.7 pruned 0.0 direct 1.9 by_low_reward 2085.4
+GYMSLEEP stretch 143 sleeps 1455 sleeps_all 1455 press_left 1260 kinds 1343 keep 0
+RFEX 142 same_expert_as_this_family_last_time 0.539 of 128 experts 1.73 expert_changes_so_far 1736.3 subgoal_updates 570.8 subgoal_felt 0.00 registered 418.4 merged 411.1 pruned 0.0 direct 1.9 by_low_reward 2096.5
+ROUND 10 stretches 143 mean_eff 0.2781 best_mind 0.4499 seconds 15020 right_at_end 0.4787 harlow_trial2 0.0311
+RCUM 10 bandit 20768 1206813 reversal 7431 1206883 delay 1408 406384 memory 1408 508130 sequence 1408 767905 nav 1408 111781 forage 1408 84137 cuereward 6102 1207024 match 1408 938528 gonogo 1408 1206750 pairs 260621 3620424
+RTRIAL2 10 pairs 0.5387 problems_so_far 260621
+RFAM 10 bandit 0.143 0.487 reversal 0.211 0.544 delay 0.000 0.504 memory 0.007 0.497 sequence 0.000 0.502 nav 0.105 0.202 forage 0.000 0.034 cuereward 0.096 0.468 match 0.604 0.664 gonogo 0.183 0.517 pairs 0.755 0.601
+GYMSLEEP stretch 144 sleeps 1530 sleeps_all 1530 press_left 1170 kinds 1547 keep 0
+RFEX 143 same_expert_as_this_family_last_time 0.633 of 128 experts 1.70 expert_changes_so_far 1748.4 subgoal_updates 574.6 subgoal_felt 0.00 registered 421.4 merged 414.1 pruned 0.0 direct 1.9 by_low_reward 2111.0
+GYMSLEEP stretch 145 sleeps 1577 sleeps_all 1577 press_left 1166 kinds 1528 keep 0
+RFEX 144 same_expert_as_this_family_last_time 0.617 of 128 experts 1.59 expert_changes_so_far 1759.8 subgoal_updates 578.2 subgoal_felt 0.00 registered 424.4 merged 417.2 pruned 0.0 direct 1.9 by_low_reward 2126.8
+GYMSLEEP stretch 146 sleeps 1540 sleeps_all 1540 press_left 1196 kinds 1544 keep 0
+RFEX 145 same_expert_as_this_family_last_time 0.617 of 128 experts 1.69 expert_changes_so_far 1771.9 subgoal_updates 581.5 subgoal_felt 0.00 registered 427.4 merged 420.0 pruned 0.0 direct 1.9 by_low_reward 2144.1
+GYMSLEEP stretch 147 sleeps 1476 sleeps_all 1476 press_left 1243 kinds 1435 keep 0
+RFEX 146 same_expert_as_this_family_last_time 0.570 of 128 experts 1.73 expert_changes_so_far 1783.6 subgoal_updates 585.2 subgoal_felt 0.00 registered 430.1 merged 422.6 pruned 0.0 direct 1.9 by_low_reward 2159.9
+GYMSLEEP stretch 148 sleeps 1447 sleeps_all 1447 press_left 1293 kinds 1455 keep 0
+RFEX 147 same_expert_as_this_family_last_time 0.453 of 128 experts 1.68 expert_changes_so_far 1794.6 subgoal_updates 588.7 subgoal_felt 0.00 registered 432.5 merged 425.1 pruned 0.0 direct 1.9 by_low_reward 2175.6
+GYMSLEEP stretch 149 sleeps 1399 sleeps_all 1399 press_left 1086 kinds 1275 keep 0
+RFEX 148 same_expert_as_this_family_last_time 0.531 of 128 experts 1.82 expert_changes_so_far 1806.4 subgoal_updates 592.5 subgoal_felt 0.00 registered 434.8 merged 427.2 pruned 0.0 direct 2.0 by_low_reward 2193.4
+GYMSLEEP stretch 150 sleeps 1436 sleeps_all 1436 press_left 1209 kinds 1427 keep 0
+RFEX 149 same_expert_as_this_family_last_time 0.656 of 128 experts 1.75 expert_changes_so_far 1819.6 subgoal_updates 596.3 subgoal_felt 0.00 registered 437.9 merged 430.3 pruned 0.0 direct 2.0 by_low_reward 2207.4
+GYMSLEEP stretch 151 sleeps 1443 sleeps_all 1443 press_left 1159 kinds 1453 keep 0
+RFEX 150 same_expert_as_this_family_last_time 0.516 of 128 experts 1.87 expert_changes_so_far 1831.3 subgoal_updates 600.2 subgoal_felt 0.00 registered 440.5 merged 432.8 pruned 0.0 direct 2.0 by_low_reward 2223.8
+GYMSLEEP stretch 152 sleeps 1470 sleeps_all 1470 press_left 1230 kinds 1291 keep 0
+RFEX 151 same_expert_as_this_family_last_time 0.617 of 128 experts 1.74 expert_changes_so_far 1841.8 subgoal_updates 603.7 subgoal_felt 0.00 registered 443.0 merged 435.3 pruned 0.0 direct 2.0 by_low_reward 2238.8
+GYMSLEEP stretch 153 sleeps 1495 sleeps_all 1495 press_left 1225 kinds 1455 keep 0
+RFEX 152 same_expert_as_this_family_last_time 0.555 of 128 experts 1.80 expert_changes_so_far 1852.1 subgoal_updates 607.2 subgoal_felt 0.00 registered 445.1 merged 437.4 pruned 0.0 direct 2.0 by_low_reward 2252.2
+GYMSLEEP stretch 154 sleeps 1456 sleeps_all 1456 press_left 1210 kinds 1412 keep 0
+RFEX 153 same_expert_as_this_family_last_time 0.570 of 128 experts 1.79 expert_changes_so_far 1863.1 subgoal_updates 610.6 subgoal_felt 0.00 registered 447.4 merged 439.6 pruned 0.0 direct 2.0 by_low_reward 2269.3
+GYMSLEEP stretch 155 sleeps 1508 sleeps_all 1508 press_left 1178 kinds 1421 keep 0
+RFEX 154 same_expert_as_this_family_last_time 0.578 of 128 experts 1.88 expert_changes_so_far 1873.5 subgoal_updates 613.8 subgoal_felt 0.00 registered 449.6 merged 441.7 pruned 0.0 direct 2.0 by_low_reward 2285.9
+GYMSLEEP stretch 156 sleeps 1558 sleeps_all 1558 press_left 1231 kinds 1405 keep 0
+RFEX 155 same_expert_as_this_family_last_time 0.562 of 128 experts 1.84 expert_changes_so_far 1883.3 subgoal_updates 616.9 subgoal_felt 0.00 registered 451.5 merged 443.6 pruned 0.0 direct 2.0 by_low_reward 2300.2
+ROUND 11 stretches 156 mean_eff 0.2952 best_mind 0.4319 seconds 16415 right_at_end 0.4943 harlow_trial2 0.0321
+RCUM 11 bandit 22661 1316484 reversal 8140 1316560 delay 1536 445049 memory 1536 555922 sequence 1536 837688 nav 1536 123040 forage 1536 92402 cuereward 6655 1316730 match 1536 1023864 gonogo 1536 1316469 pairs 284307 3949715
+RTRIAL2 11 pairs 0.5566 problems_so_far 284307
+RFAM 11 bandit 0.122 0.493 reversal 0.219 0.535 delay 0.007 0.505 memory 0.000 0.499 sequence 0.000 0.493 nav 0.180 0.269 forage 0.000 0.050 cuereward 0.067 0.484 match 0.702 0.695 gonogo 0.111 0.524 pairs 0.810 0.626
+GYMSLEEP stretch 157 sleeps 1570 sleeps_all 1570 press_left 1096 kinds 1548 keep 0
+RFEX 156 same_expert_as_this_family_last_time 0.641 of 128 experts 1.84 expert_changes_so_far 1893.3 subgoal_updates 620.5 subgoal_felt 0.00 registered 453.5 merged 445.6 pruned 0.0 direct 2.0 by_low_reward 2313.0
+GYMSLEEP stretch 158 sleeps 1514 sleeps_all 1514 press_left 1177 kinds 1413 keep 0
+RFEX 157 same_expert_as_this_family_last_time 0.602 of 128 experts 1.80 expert_changes_so_far 1903.0 subgoal_updates 623.9 subgoal_felt 0.00 registered 455.7 merged 447.8 pruned 0.0 direct 2.0 by_low_reward 2328.8
+GYMSLEEP stretch 159 sleeps 1400 sleeps_all 1400 press_left 1250 kinds 1240 keep 0
+RFEX 158 same_expert_as_this_family_last_time 0.703 of 128 experts 1.86 expert_changes_so_far 1915.3 subgoal_updates 627.4 subgoal_felt 0.00 registered 458.2 merged 449.9 pruned 0.0 direct 2.0 by_low_reward 2346.3
+GYMSLEEP stretch 160 sleeps 1563 sleeps_all 1563 press_left 1121 kinds 1598 keep 0
+RFEX 159 same_expert_as_this_family_last_time 0.547 of 128 experts 1.80 expert_changes_so_far 1927.3 subgoal_updates 631.2 subgoal_felt 0.00 registered 460.3 merged 452.0 pruned 0.0 direct 2.0 by_low_reward 2364.7
+GYMSLEEP stretch 161 sleeps 1483 sleeps_all 1483 press_left 1163 kinds 1516 keep 0
+RFEX 160 same_expert_as_this_family_last_time 0.602 of 128 experts 1.55 expert_changes_so_far 1939.8 subgoal_updates 635.0 subgoal_felt 0.00 registered 463.1 merged 455.0 pruned 0.0 direct 2.0 by_low_reward 2380.9
+GYMSLEEP stretch 162 sleeps 1503 sleeps_all 1503 press_left 1185 kinds 1319 keep 0
+RFEX 161 same_expert_as_this_family_last_time 0.531 of 128 experts 1.72 expert_changes_so_far 1951.0 subgoal_updates 639.1 subgoal_felt 0.00 registered 465.8 merged 457.5 pruned 0.0 direct 2.0 by_low_reward 2396.2
+GYMSLEEP stretch 163 sleeps 1462 sleeps_all 1462 press_left 1267 kinds 1511 keep 0
+RFEX 162 same_expert_as_this_family_last_time 0.594 of 128 experts 1.77 expert_changes_so_far 1963.2 subgoal_updates 642.9 subgoal_felt 0.00 registered 468.1 merged 459.7 pruned 0.0 direct 2.0 by_low_reward 2414.7
+GYMSLEEP stretch 164 sleeps 1394 sleeps_all 1394 press_left 1277 kinds 1349 keep 0
+RFEX 163 same_expert_as_this_family_last_time 0.625 of 128 experts 1.64 expert_changes_so_far 1973.3 subgoal_updates 646.6 subgoal_felt 0.00 registered 470.5 merged 462.3 pruned 0.0 direct 2.0 by_low_reward 2427.9
+GYMSLEEP stretch 165 sleeps 1368 sleeps_all 1368 press_left 1099 kinds 1397 keep 0
+RFEX 164 same_expert_as_this_family_last_time 0.570 of 128 experts 1.77 expert_changes_so_far 1987.4 subgoal_updates 650.4 subgoal_felt 0.00 registered 473.6 merged 465.2 pruned 0.0 direct 2.0 by_low_reward 2445.5
+GYMSLEEP stretch 166 sleeps 1555 sleeps_all 1555 press_left 1161 kinds 1453 keep 0
+RFEX 165 same_expert_as_this_family_last_time 0.539 of 128 experts 1.70 expert_changes_so_far 1997.3 subgoal_updates 653.7 subgoal_felt 0.00 registered 476.3 merged 467.9 pruned 0.0 direct 2.0 by_low_reward 2461.9
+GYMSLEEP stretch 167 sleeps 1501 sleeps_all 1501 press_left 1225 kinds 1510 keep 0
+RFEX 166 same_expert_as_this_family_last_time 0.625 of 128 experts 1.88 expert_changes_so_far 2009.9 subgoal_updates 656.9 subgoal_felt 0.00 registered 478.8 merged 470.2 pruned 0.0 direct 2.0 by_low_reward 2480.8
+GYMSLEEP stretch 168 sleeps 1415 sleeps_all 1415 press_left 1140 kinds 1447 keep 0
+RFEX 167 same_expert_as_this_family_last_time 0.586 of 128 experts 1.82 expert_changes_so_far 2022.2 subgoal_updates 661.1 subgoal_felt 0.00 registered 481.2 merged 472.7 pruned 0.0 direct 2.0 by_low_reward 2497.1
+GYMSLEEP stretch 169 sleeps 1470 sleeps_all 1470 press_left 1119 kinds 1537 keep 0
+RFEX 168 same_expert_as_this_family_last_time 0.570 of 128 experts 1.80 expert_changes_so_far 2035.0 subgoal_updates 664.2 subgoal_felt 0.00 registered 483.8 merged 475.1 pruned 0.0 direct 2.0 by_low_reward 2512.4
+ROUND 12 stretches 169 mean_eff 0.3107 best_mind 0.4600 seconds 17764 right_at_end 0.5032 harlow_trial2 0.0331
+RCUM 12 bandit 24566 1426247 reversal 8877 1426227 delay 1664 480282 memory 1664 602436 sequence 1664 907469 nav 1664 133696 forage 1664 100437 cuereward 7208 1426427 match 1664 1109218 gonogo 1664 1426191 pairs 307966 4278976
+RTRIAL2 12 pairs 0.5745 problems_so_far 307966
+RFAM 12 bandit 0.146 0.486 reversal 0.238 0.548 delay 0.000 0.508 memory 0.000 0.491 sequence 0.001 0.501 nav 0.108 0.229 forage 0.000 0.040 cuereward 0.065 0.476 match 0.752 0.701 gonogo 0.130 0.529 pairs 0.866 0.677
+GYMSLEEP stretch 170 sleeps 1408 sleeps_all 1408 press_left 1105 kinds 1305 keep 0
+RFEX 169 same_expert_as_this_family_last_time 0.539 of 128 experts 1.72 expert_changes_so_far 2048.3 subgoal_updates 667.8 subgoal_felt 0.00 registered 487.2 merged 478.6 pruned 0.0 direct 2.0 by_low_reward 2528.1
+GYMSLEEP stretch 171 sleeps 1403 sleeps_all 1403 press_left 1086 kinds 1344 keep 0
+RFEX 170 same_expert_as_this_family_last_time 0.617 of 128 experts 1.73 expert_changes_so_far 2059.6 subgoal_updates 671.1 subgoal_felt 0.00 registered 489.7 merged 481.1 pruned 0.0 direct 2.0 by_low_reward 2543.6
+GYMSLEEP stretch 172 sleeps 1441 sleeps_all 1441 press_left 1242 kinds 1404 keep 0
+RFEX 171 same_expert_as_this_family_last_time 0.648 of 128 experts 1.77 expert_changes_so_far 2071.2 subgoal_updates 674.7 subgoal_felt 0.00 registered 492.3 merged 483.5 pruned 0.0 direct 2.0 by_low_reward 2557.1
+GYMSLEEP stretch 173 sleeps 1435 sleeps_all 1435 press_left 1208 kinds 1499 keep 0
+RFEX 172 same_expert_as_this_family_last_time 0.570 of 128 experts 1.85 expert_changes_so_far 2085.0 subgoal_updates 678.2 subgoal_felt 0.00 registered 495.2 merged 486.3 pruned 0.0 direct 2.1 by_low_reward 2576.4
+GYMSLEEP stretch 174 sleeps 1503 sleeps_all 1503 press_left 1050 kinds 1542 keep 0
+RFEX 173 same_expert_as_this_family_last_time 0.586 of 128 experts 1.85 expert_changes_so_far 2096.4 subgoal_updates 681.8 subgoal_felt 0.00 registered 497.5 merged 488.6 pruned 0.0 direct 2.1 by_low_reward 2592.4
+GYMSLEEP stretch 175 sleeps 1431 sleeps_all 1431 press_left 1167 kinds 1581 keep 0
+RFEX 174 same_expert_as_this_family_last_time 0.586 of 128 experts 1.75 expert_changes_so_far 2109.2 subgoal_updates 685.6 subgoal_felt 0.00 registered 500.0 merged 491.1 pruned 0.0 direct 2.1 by_low_reward 2607.7
+GYMSLEEP stretch 176 sleeps 1455 sleeps_all 1455 press_left 1136 kinds 1419 keep 0
+RFEX 175 same_expert_as_this_family_last_time 0.602 of 128 experts 1.80 expert_changes_so_far 2121.6 subgoal_updates 689.5 subgoal_felt 0.00 registered 502.8 merged 493.9 pruned 0.0 direct 2.1 by_low_reward 2624.1
+GYMSLEEP stretch 177 sleeps 1469 sleeps_all 1469 press_left 1291 kinds 1424 keep 0
+RFEX 176 same_expert_as_this_family_last_time 0.648 of 128 experts 1.70 expert_changes_so_far 2131.1 subgoal_updates 692.9 subgoal_felt 0.00 registered 505.3 merged 496.4 pruned 0.0 direct 2.1 by_low_reward 2641.5
+GYMSLEEP stretch 178 sleeps 1413 sleeps_all 1413 press_left 1114 kinds 1373 keep 0
+RFEX 177 same_expert_as_this_family_last_time 0.594 of 128 experts 1.74 expert_changes_so_far 2144.6 subgoal_updates 695.9 subgoal_felt 0.00 registered 508.6 merged 499.5 pruned 0.0 direct 2.1 by_low_reward 2660.9
+GYMSLEEP stretch 179 sleeps 1532 sleeps_all 1532 press_left 1124 kinds 1599 keep 0
+RFEX 178 same_expert_as_this_family_last_time 0.609 of 128 experts 1.75 expert_changes_so_far 2155.8 subgoal_updates 699.1 subgoal_felt 0.00 registered 510.6 merged 501.5 pruned 0.0 direct 2.1 by_low_reward 2676.8
+GYMSLEEP stretch 180 sleeps 1562 sleeps_all 1562 press_left 1296 kinds 1661 keep 0
+RFEX 179 same_expert_as_this_family_last_time 0.617 of 128 experts 1.70 expert_changes_so_far 2165.9 subgoal_updates 702.7 subgoal_felt 0.00 registered 512.5 merged 503.4 pruned 0.0 direct 2.1 by_low_reward 2693.1
+GYMSLEEP stretch 181 sleeps 1547 sleeps_all 1547 press_left 1101 kinds 1501 keep 0
+RFEX 180 same_expert_as_this_family_last_time 0.594 of 128 experts 1.73 expert_changes_so_far 2176.4 subgoal_updates 706.2 subgoal_felt 0.00 registered 515.0 merged 505.8 pruned 0.0 direct 2.1 by_low_reward 2708.6
+GYMSLEEP stretch 182 sleeps 1423 sleeps_all 1423 press_left 1170 kinds 1371 keep 0
+RFEX 181 same_expert_as_this_family_last_time 0.539 of 128 experts 1.70 expert_changes_so_far 2188.6 subgoal_updates 709.5 subgoal_felt 0.00 registered 517.6 merged 508.4 pruned 0.0 direct 2.2 by_low_reward 2726.5
+ROUND 13 stretches 182 mean_eff 0.3144 best_mind 0.3995 seconds 19082 right_at_end 0.5048 harlow_trial2 0.0350
+RCUM 13 bandit 26454 1535886 reversal 9671 1536019 delay 1792 515924 memory 1792 649712 sequence 1792 977285 nav 1792 142818 forage 1792 108443 cuereward 7760 1536165 match 1792 1194504 gonogo 1792 1535849 pairs 331610 4608122
+RTRIAL2 13 pairs 0.6070 problems_so_far 331610
+RFAM 13 bandit 0.150 0.486 reversal 0.281 0.555 delay 0.005 0.505 memory 0.000 0.509 sequence 0.000 0.501 nav 0.022 0.115 forage 0.000 0.039 cuereward 0.060 0.470 match 0.785 0.714 gonogo 0.085 0.535 pairs 0.899 0.711
+GYMSLEEP stretch 183 sleeps 1561 sleeps_all 1561 press_left 1270 kinds 1609 keep 0
+RFEX 182 same_expert_as_this_family_last_time 0.555 of 128 experts 1.73 expert_changes_so_far 2199.9 subgoal_updates 713.2 subgoal_felt 0.00 registered 519.7 merged 510.5 pruned 0.0 direct 2.2 by_low_reward 2740.4
+GYMSLEEP stretch 184 sleeps 1514 sleeps_all 1514 press_left 1218 kinds 1550 keep 0
+RFEX 183 same_expert_as_this_family_last_time 0.656 of 128 experts 1.78 expert_changes_so_far 2210.9 subgoal_updates 716.0 subgoal_felt 0.00 registered 522.0 merged 512.7 pruned 0.0 direct 2.2 by_low_reward 2755.0
+GYMSLEEP stretch 185 sleeps 1373 sleeps_all 1373 press_left 1191 kinds 1446 keep 0
+RFEX 184 same_expert_as_this_family_last_time 0.547 of 128 experts 2.01 expert_changes_so_far 2224.9 subgoal_updates 719.9 subgoal_felt 0.00 registered 524.7 merged 515.0 pruned 0.0 direct 2.2 by_low_reward 2772.4
+GYMSLEEP stretch 186 sleeps 1416 sleeps_all 1416 press_left 1176 kinds 1340 keep 0
+RFEX 185 same_expert_as_this_family_last_time 0.734 of 128 experts 1.77 expert_changes_so_far 2236.4 subgoal_updates 723.6 subgoal_felt 0.00 registered 527.0 merged 517.5 pruned 0.0 direct 2.2 by_low_reward 2786.8
+GYMSLEEP stretch 187 sleeps 1479 sleeps_all 1479 press_left 1211 kinds 1497 keep 0
+RFEX 186 same_expert_as_this_family_last_time 0.617 of 128 experts 1.71 expert_changes_so_far 2248.8 subgoal_updates 727.0 subgoal_felt 0.00 registered 529.7 merged 520.2 pruned 0.0 direct 2.2 by_low_reward 2800.6
+GYMSLEEP stretch 188 sleeps 1512 sleeps_all 1512 press_left 1161 kinds 1403 keep 0
+RFEX 187 same_expert_as_this_family_last_time 0.617 of 128 experts 1.70 expert_changes_so_far 2258.9 subgoal_updates 730.3 subgoal_felt 0.00 registered 532.2 merged 522.8 pruned 0.0 direct 2.2 by_low_reward 2814.8
+GYMSLEEP stretch 189 sleeps 1438 sleeps_all 1438 press_left 1183 kinds 1380 keep 0
+RFEX 188 same_expert_as_this_family_last_time 0.617 of 128 experts 1.70 expert_changes_so_far 2270.6 subgoal_updates 733.5 subgoal_felt 0.00 registered 535.1 merged 525.5 pruned 0.0 direct 2.2 by_low_reward 2832.8
+GYMSLEEP stretch 190 sleeps 1537 sleeps_all 1537 press_left 1189 kinds 1511 keep 0
+RFEX 189 same_expert_as_this_family_last_time 0.594 of 128 experts 1.72 expert_changes_so_far 2281.3 subgoal_updates 737.0 subgoal_felt 0.00 registered 537.1 merged 527.5 pruned 0.0 direct 2.2 by_low_reward 2848.0
+GYMSLEEP stretch 191 sleeps 1474 sleeps_all 1474 press_left 1271 kinds 1336 keep 0
+RFEX 190 same_expert_as_this_family_last_time 0.531 of 128 experts 1.80 expert_changes_so_far 2293.1 subgoal_updates 740.9 subgoal_felt 0.00 registered 539.1 merged 529.4 pruned 0.0 direct 2.2 by_low_reward 2862.7
+GYMSLEEP stretch 192 sleeps 1537 sleeps_all 1537 press_left 1201 kinds 1431 keep 0
+RFEX 191 same_expert_as_this_family_last_time 0.578 of 128 experts 1.78 expert_changes_so_far 2303.2 subgoal_updates 744.2 subgoal_felt 0.00 registered 541.4 merged 531.6 pruned 0.0 direct 2.2 by_low_reward 2876.7
+GYMSLEEP stretch 193 sleeps 1481 sleeps_all 1481 press_left 1165 kinds 1551 keep 0
+RFEX 192 same_expert_as_this_family_last_time 0.586 of 128 experts 1.86 expert_changes_so_far 2315.4 subgoal_updates 747.5 subgoal_felt 0.00 registered 543.6 merged 533.7 pruned 0.0 direct 2.3 by_low_reward 2892.1
+GYMSLEEP stretch 194 sleeps 1486 sleeps_all 1486 press_left 1149 kinds 1547 keep 0
+RFEX 193 same_expert_as_this_family_last_time 0.586 of 128 experts 1.90 expert_changes_so_far 2327.2 subgoal_updates 750.6 subgoal_felt 0.00 registered 545.7 merged 535.7 pruned 0.0 direct 2.3 by_low_reward 2907.2
+GYMSLEEP stretch 195 sleeps 1412 sleeps_all 1412 press_left 1225 kinds 1487 keep 0
+RFEX 194 same_expert_as_this_family_last_time 0.570 of 128 experts 1.95 expert_changes_so_far 2341.1 subgoal_updates 754.5 subgoal_felt 0.00 registered 548.4 merged 538.2 pruned 0.0 direct 2.3 by_low_reward 2922.1
+ROUND 14 stretches 195 mean_eff 0.3310 best_mind 0.4291 seconds 20382 right_at_end 0.5241 harlow_trial2 0.0367
+RCUM 14 bandit 28359 1645568 reversal 10535 1645700 delay 1920 551868 memory 1920 696249 sequence 1920 1047091 nav 1920 152411 forage 1920 116759 cuereward 8312 1645912 match 1920 1279851 gonogo 1920 1645633 pairs 355353 4937212
+RTRIAL2 14 pairs 0.6364 problems_so_far 355353
+RFAM 14 bandit 0.127 0.526 reversal 0.342 0.584 delay 0.000 0.511 memory 0.000 0.503 sequence 0.004 0.504 nav 0.012 0.163 forage 0.000 0.048 cuereward 0.080 0.479 match 0.823 0.729 gonogo 0.166 0.547 pairs 0.916 0.740
+GYMSLEEP stretch 196 sleeps 1514 sleeps_all 1514 press_left 1148 kinds 1477 keep 0
+RFEX 195 same_expert_as_this_family_last_time 0.688 of 128 experts 1.76 expert_changes_so_far 2350.3 subgoal_updates 758.0 subgoal_felt 0.00 registered 550.2 merged 540.2 pruned 0.0 direct 2.3 by_low_reward 2935.3
+GYMSLEEP stretch 197 sleeps 1463 sleeps_all 1463 press_left 1209 kinds 1579 keep 0
+RFEX 196 same_expert_as_this_family_last_time 0.602 of 128 experts 1.90 expert_changes_so_far 2365.4 subgoal_updates 761.4 subgoal_felt 0.00 registered 553.3 merged 543.1 pruned 0.0 direct 2.3 by_low_reward 2952.1
+GYMSLEEP stretch 198 sleeps 1489 sleeps_all 1489 press_left 1263 kinds 1358 keep 0
+RFEX 197 same_expert_as_this_family_last_time 0.594 of 128 experts 1.70 expert_changes_so_far 2376.2 subgoal_updates 764.9 subgoal_felt 0.00 registered 555.7 merged 545.7 pruned 0.0 direct 2.3 by_low_reward 2965.6
+GYMSLEEP stretch 199 sleeps 1502 sleeps_all 1502 press_left 1119 kinds 1478 keep 0
+RFEX 198 same_expert_as_this_family_last_time 0.594 of 128 experts 1.70 expert_changes_so_far 2387.2 subgoal_updates 767.8 subgoal_felt 0.00 registered 558.3 merged 548.3 pruned 0.0 direct 2.3 by_low_reward 2980.7
+GYMSLEEP stretch 200 sleeps 1486 sleeps_all 1486 press_left 1285 kinds 1531 keep 0
+RFEX 199 same_expert_as_this_family_last_time 0.531 of 128 experts 1.81 expert_changes_so_far 2400.1 subgoal_updates 771.3 subgoal_felt 0.00 registered 560.7 merged 550.4 pruned 0.0 direct 2.3 by_low_reward 2995.3
+ROUND 15 stretches 200 mean_eff 0.3610 best_mind 0.7583 seconds 20925 right_at_end 0.5367 harlow_trial2 0.0403
+RCUM 15 bandit 28973 1680700 reversal 11036 1695391 delay 1963 563988 memory 1977 717649 sequence 1962 1070000 nav 1970 156335 forage 1972 120152 cuereward 8524 1687059 match 1965 1309824 gonogo 1966 1685038 pairs 365115 5072634
+RTRIAL2 15 pairs 0.6531 problems_so_far 365115
+RFAM 15 bandit 0.139 0.546 reversal 0.464 0.645 delay 0.034 0.509 memory 0.000 0.497 sequence 0.000 0.500 nav 0.083 0.176 forage 0.000 0.053 cuereward 0.054 0.473 match 0.842 0.729 gonogo 0.141 0.553 pairs 0.923 0.759
+GYM bandit 0 1961 735 80.0 64.7 3000 70.2 0.492 0.127 0.001
+GYM reversal 0 1978 1317 130.5 131.2 456 169.4 0.536 0.192 0.003
+GYM delay 0 1963 7 600.0 598.5 3000 -1.0 0.505 0.003 0.001
+GYM memory 0 1977 8 600.0 598.3 3000 -1.0 0.500 0.003 0.001
+GYM sequence 0 1962 10 600.0 598.6 3000 -1.0 0.500 0.002 0.001
+GYM nav 0 1970 261 300.0 269.1 3000 -1.0 0.183 0.103 0.006
+FAILREP nav fail_share 0.5386 0.6516 (0.0075) rebump_trial 0.5003 0.4590 (0.0029) rebump_life 0.8107 0.7753 (0.0022) bumps_a_trial 3.2626 3.9822 (0.0539) touch_a_bump 2.9860 2.8796 (0.0142) failend_repeat 0.3903 0.3426 (0.0038) jacc_fail_fail 0.2688 0.2489 (0.0021) jacc_ok_ok 0.1058 0.0975 (0.0014) ok_after_ok 0.7977 0.4644 (0.0086) ok_after_fail 0.1795 0.2616 (0.0061) reach_steps_a_trial 9.8778 7.8475 (0.1603)
+GYM forage 0 1972 0 300.0 300.0 3000 -1.0 0.029 0.000 0.000
+FAILREP forage fail_share 0.8464 0.8716 (0.0038) rebump_trial 0.5547 0.5328 (0.0029) rebump_life 0.8828 0.8744 (0.0011) bumps_a_trial 5.7003 5.9796 (0.0432) touch_a_bump 3.8184 3.8305 (0.0234) failend_repeat 0.5706 0.5616 (0.0037) jacc_fail_fail 0.3472 0.3418 (0.0026) jacc_ok_ok 0.0955 0.0975 (0.0022) ok_after_ok 0.4145 0.1939 (0.0056) ok_after_fail 0.1070 0.1216 (0.0036) reach_steps_a_trial 3.9641 3.3715 (0.0988)
+GYM cuereward 0 1968 736 300.0 240.2 3000 288.2 0.480 0.088 0.003
+GYM match 0 1965 1052 425.0 352.3 1905 -1.0 0.625 0.413 0.010
+GYM gonogo 0 1966 353 600.0 541.8 3000 -1.0 0.519 0.097 0.005
+GYM pairs 2 5918 4114 199.0 291.0 697 -1.0 0.589 0.515 0.005
+GYMSCORE train 0.1028 heldout -1.0000

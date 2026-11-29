@@ -1,0 +1,11 @@
+--- ../src/src/service/SocketStream.java	2026-11-18 03:51:54.545095311 +0500
++++ src/service/SocketStream.java	2026-11-18 04:05:12.655993889 +0500
+@@ -130,7 +130,7 @@
+ 		}
+ 		
+ 		if (this.screenDataFlag) {
+-			builder.setScreenData(this.screenData.toProto());
++			builder.setScreenData(GrpcUtil.convertScreenData(this.screenData, 96, 64, true)); // patch: the stream sends the screen as the old visual track gave it (96x64 grey), not 960x640 RGB
+ 		}
+ 		
+ 		try {

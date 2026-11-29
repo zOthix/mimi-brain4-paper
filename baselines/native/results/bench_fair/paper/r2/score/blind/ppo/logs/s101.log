@@ -1,0 +1,1 @@
+scored native/results/bench_fair/paper/r2/score/blind/ppo/final/score_ppo_c14_s101_77M.zip.json {'8710000': (0.0509, 0.0533), '8720000': (0.0526, 0.05), '8730000': (0.0506, 0.0522)}

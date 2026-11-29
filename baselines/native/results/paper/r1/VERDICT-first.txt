@@ -1,0 +1,27 @@
+== paper-r1 read: 120 of 120 model reads; missing 0
+BITS FAIL: det differs from the stored read in 1: e3-held/rppo/s101
+TABLE e4a-held ppo c14: n=10 det 0.0977 (se 0.0022) | sampled 0.0992 (se 0.0019) | sampled-det +0.0015 (se 0.0006) | entry 0.0992
+  FAMILIES e4a-held ppo det/sampled: harlow 0.014/0.014 maze 0.007/0.008 probreversal 0.431/0.431 distract 0.005/0.005 tool 0.000/0.000 detour 0.189/0.203 watermaze 0.068/0.063 observe 0.000/0.000 bandit4 0.212/0.217 context 0.052/0.051
+TABLE e4a-held rppo c14: n=10 det 0.0894 (se 0.0059) | sampled 0.0891 (se 0.0060) | sampled-det -0.0003 (se 0.0005) | entry 0.0894
+  FAMILIES e4a-held rppo det/sampled: harlow 0.216/0.214 maze 0.003/0.003 probreversal 0.349/0.349 distract 0.005/0.005 tool 0.000/0.000 detour 0.029/0.029 watermaze 0.000/0.000 observe 0.001/0.000 bandit4 0.220/0.220 context 0.072/0.070
+TABLE e4a-held rl2na c0: n=10 det 0.0938 (se 0.0058) | sampled 0.0931 (se 0.0057) | sampled-det -0.0007 (se 0.0004) | entry 0.0938
+  FAMILIES e4a-held rl2na det/sampled: harlow 0.239/0.237 maze 0.012/0.013 probreversal 0.354/0.352 distract 0.005/0.004 tool 0.000/0.000 detour 0.032/0.030 watermaze 0.003/0.004 observe 0.001/0.001 bandit4 0.202/0.200 context 0.091/0.090
+TABLE e4a-blind ppo c14: n=10 det 0.0569 (se 0.0031) | sampled 0.0559 (se 0.0030) | sampled-det -0.0010 (se 0.0004) | entry 0.0569
+  FAMILIES e4a-blind ppo det/sampled: bandit3 0.262/0.261 cuemap5 0.112/0.108 relevantfeature 0.034/0.033 delaymatch 0.000/0.000 hiddengoal 0.000/0.000 cuecorner 0.000/0.000 sequence4 0.009/0.008 linearrule 0.039/0.037
+TABLE e4a-blind rppo c14: n=10 det 0.0402 (se 0.0037) | sampled 0.0397 (se 0.0038) | sampled-det -0.0005 (se 0.0003) | entry 0.0402
+  FAMILIES e4a-blind rppo det/sampled: bandit3 0.198/0.194 cuemap5 0.075/0.075 relevantfeature 0.017/0.017 delaymatch 0.001/0.000 hiddengoal 0.000/0.000 cuecorner 0.000/0.000 sequence4 0.004/0.004 linearrule 0.026/0.027
+TABLE e4a-blind rl2na c0: n=10 det 0.0438 (se 0.0048) | sampled 0.0435 (se 0.0048) | sampled-det -0.0002 (se 0.0002) | entry 0.0438
+  FAMILIES e4a-blind rl2na det/sampled: bandit3 0.209/0.207 cuemap5 0.094/0.094 relevantfeature 0.012/0.013 delaymatch 0.003/0.002 hiddengoal 0.014/0.013 cuecorner 0.000/0.000 sequence4 0.004/0.004 linearrule 0.014/0.014
+TABLE e3-held ppo c14: n=10 det 0.2708 (se 0.0032) | sampled 0.2723 (se 0.0035) | sampled-det +0.0015 (se 0.0008) | entry 0.2723
+  FAMILIES e3-held ppo det/sampled: harlow 0.015/0.015 maze 0.950/0.950 probreversal 0.431/0.431 distract 0.000/0.000 tool 0.000/0.000 detour 0.392/0.399 watermaze 0.072/0.077 observe 0.000/0.000 bandit4 0.210/0.214 context 0.638/0.638
+TABLE e3-held rppo c14: n=10 det 0.2362 (se 0.0045) | sampled 0.2364 (se 0.0047) | sampled-det +0.0002 (se 0.0003) | entry 0.2364
+  FAMILIES e3-held rppo det/sampled: harlow 0.016/0.016 maze 0.944/0.942 probreversal 0.431/0.431 distract 0.000/0.001 tool 0.000/0.000 detour 0.129/0.132 watermaze 0.002/0.002 observe 0.000/0.000 bandit4 0.210/0.210 context 0.631/0.630
+TABLE e3-held rl2na c0: n=10 det 0.2254 (se 0.0035) | sampled 0.2245 (se 0.0032) | sampled-det -0.0010 (se 0.0004) | entry 0.2254
+  FAMILIES e3-held rl2na det/sampled: harlow 0.055/0.054 maze 0.938/0.928 probreversal 0.397/0.396 distract 0.001/0.002 tool 0.000/0.000 detour 0.019/0.020 watermaze 0.006/0.006 observe 0.000/0.000 bandit4 0.209/0.211 context 0.630/0.628
+TABLE e3-blind ppo c14: n=10 det 0.0797 (se 0.0057) | sampled 0.0717 (se 0.0064) | sampled-det -0.0080 (se 0.0031) | entry 0.0797
+  FAMILIES e3-blind ppo det/sampled: bandit3 0.079/0.048 cuemap5 0.239/0.236 relevantfeature 0.063/0.063 delaymatch 0.000/0.000 hiddengoal 0.121/0.111 cuecorner 0.031/0.027 sequence4 0.049/0.030 linearrule 0.057/0.058
+TABLE e3-blind rppo c14: n=10 det 0.0605 (se 0.0029) | sampled 0.0597 (se 0.0029) | sampled-det -0.0008 (se 0.0007) | entry 0.0605
+  FAMILIES e3-blind rppo det/sampled: bandit3 0.015/0.015 cuemap5 0.204/0.205 relevantfeature 0.046/0.046 delaymatch 0.003/0.002 hiddengoal 0.107/0.105 cuecorner 0.017/0.018 sequence4 0.064/0.060 linearrule 0.027/0.027
+TABLE e3-blind rl2na c0: n=10 det 0.0492 (se 0.0040) | sampled 0.0488 (se 0.0039) | sampled-det -0.0004 (se 0.0004) | entry 0.0492
+  FAMILIES e3-blind rl2na det/sampled: bandit3 0.044/0.043 cuemap5 0.215/0.213 relevantfeature 0.009/0.009 delaymatch 0.002/0.001 hiddengoal 0.083/0.081 cuecorner 0.008/0.010 sequence4 0.027/0.026 linearrule 0.007/0.007
+VERDICT INCONCLUSIVE paper-r1 (bits): det read differs from the stored read in 1 model reads; no further read

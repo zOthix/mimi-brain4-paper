@@ -1,0 +1,17 @@
+<aws-identity>
+sync ok: 3423 files, 168 units (2 new), uploaded 0.6 MB of units, manifest 0.10 MB, 5s
+BYTES_UPLOADED=580416
+uploaded (sync): 104K job files to <job-store>/
+== VM <vm-id> in us-east-2b type g4dn.xlarge gpu=t4 region us-east-2 price od job 1126-204004-paper-e9c-rl2-s2
+
+--- run.log from S3
+== host: aws-host-12 <vm-id> us-east-2b cpus=4 ram_mb=15788
+GPU 0: Tesla T4 (UUID: GPU-<uuid>)
+devices [cuda(id=0)]
+Num devices: 1, Num meta updates: 2
+Done in 39.36s.
+Done in 823.03s.
+EVAL {"transitions": 33554432, "eval/returns_mean": 2.8058884143829346, "eval/returns_se": 0.12063135951757431, "eval/returns_median": 1.868518590927124, "eval/returns_20percentile": 0.6177777647972107, "eval/lengths": 1773.34375, "eval/per_episode": [0.5280526876449585, 0.4649088680744171, 0.38142362236976624, 0.3113209009170532, 0.24537761509418488, 0.22350983321666718, 0.18933738768100739, 0.16397570073604584, 0.14970341324806213, 0.1482783555984497]}
+EVAL {"transitions": 67108864, "eval/returns_mean": 5.126302242279053, "eval/returns_se": 0.11113310605287552, "eval/returns_median": 5.292593002319336, "eval/returns_20percentile": 3.0903706550598145, "eval/lengths": 1241.4375, "eval/per_episode": [0.5320385098457336, 0.53177809715271, 0.5185257792472839, 0.5199363231658936, 0.5278863310813904, 0.5220775008201599, 0.5182509422302246, 0.5027199387550354, 0.49844473600387573, 0.454644113779068]}
+Final return:  5.126302242279053
+DONE paper-e9c-rl2-s

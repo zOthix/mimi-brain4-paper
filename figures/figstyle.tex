@@ -1,0 +1,72 @@
+% Shared style for the method figures (figs/FIGURE-SPEC.md, section 0). \input by every fig_*.tex.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,patterns.meta,positioning,decorations.pathreplacing,
+  decorations.markings,shapes.geometric,shapes.misc,backgrounds,fit}
+
+% ---- type sizes ---------------------------------------------------------------------------------
+\newcommand{\fl}{\fontsize{8}{9.4}\selectfont}          % labels 8 pt
+\newcommand{\fd}{\fontsize{7}{8.2}\selectfont}          % dimension annotations 7 pt
+\newcommand{\fs}{\fontsize{6}{7}\selectfont}            % tags, tiny notes
+\newcommand{\fp}{\fontsize{9}{10.5}\selectfont\bfseries}% panel letters / titles 9 pt bold
+
+% ---- colour code (identical in every figure) -----------------------------------------------------
+% frozen  : gradient-trained, frozen at deployment (suite)       grey   black!12, black outline
+% plastic : gradient-trained, plastic at deployment               orange orange!35, orange!80!black
+% memory  : non-parametric memory (no gradient)                   blue   blue!12, blue!70!black
+% rule    : non-gradient adaptive statistic / rule                white, dotted black outline
+% Greyscale safety: the three fills are close in luminance, so each class also has a shape cue:
+% plastic is darker (orange!55) with a 1.0 pt outline, memory stores have a double left edge, rules a dotted outline,
+% memory reads are 0.9 pt (activations 0.6 pt), learning signals dashed.
+\colorlet{cFrz}{black!12}
+\colorlet{cPla}{orange!55}% spec: orange!35; darkened so it stays distinct from black!12 in greyscale
+\colorlet{cPlaD}{orange!80!black}
+\colorlet{cMem}{blue!12}
+\colorlet{cMemD}{blue!70!black}
+\colorlet{cGrad}{red!70!black}
+\colorlet{cHeld}{green!25}
+\colorlet{cTag}{black!75}
+
+\tikzset{
+  >={Stealth[length=1.8mm]},
+  every picture/.style={x=1mm,y=1mm,font=\fl\sffamily},
+  box/.style={draw,line width=.5pt,rounded corners=1.5pt,minimum height=8mm,align=center,inner sep=1.2pt},
+  frz/.style={box,fill=cFrz,draw=black},
+  frzl/.style={box,fill=black!6,draw=black,line width=.4pt},
+  pla/.style={box,fill=cPla,draw=cPlaD,line width=1pt},
+  mem/.style={box,rounded corners=0pt,fill=cMem,draw=cMemD,
+    path picture={\draw[cMemD,line width=.5pt]
+      ([xshift=.8mm]path picture bounding box.north west) -- ([xshift=.8mm]path picture bounding box.south west);}},
+  rule/.style={box,fill=white,draw=black,dotted},
+  opt/.style={dashed},
+  op/.style={circle,draw,line width=.5pt,fill=white,minimum size=5mm,inner sep=0pt},
+  lab/.style={inner sep=1pt,align=center},
+  dim/.style={font=\fd\sffamily,inner sep=1pt,align=center,text=black!80},
+  note/.style={font=\fd\sffamily,inner sep=1pt,align=left,text=black!80},
+  % arrows
+  act/.style={->,line width=.6pt},
+  actl/.style={->,line width=.4pt,draw=black!55},          % thin grey (auxiliary paths)
+  thin/.style={->,line width=.4pt},
+  grad/.style={->,line width=.6pt,dashed,draw=cGrad,dash pattern=on 2pt off 1.2pt},
+  write/.style={->,line width=.6pt,dotted},
+  read/.style={->,line width=.9pt,draw=cMemD},          % thicker than act: distinct in greyscale
+  inhib/.style={-{Bar[width=2.2mm]},line width=.6pt},
+  boundary/.style={draw=black!60,line width=.8pt,rounded corners=4pt},
+  junc/.style={circle,fill,inner sep=0pt,minimum size=1.1mm},
+  tagc/.style={circle,fill=cTag,text=white,inner sep=0pt,minimum size=3.5mm,font=\fs\sffamily\bfseries},
+  bridge/.style={draw=white,line width=2.2pt},
+  panel/.style={font=\fp\sffamily,anchor=north west,inner sep=0pt},
+}
+% \tagon{node}{letter}: experiment tag at a box's top-right corner
+\newcommand{\tagon}[2]{\node[tagc] at (#1.north east) {#2};}
+% a red cross on a struck-through arrow, at coordinate #1
+\newcommand{\redx}[1]{\draw[cGrad,line width=.8pt] ($(#1)+(-1.2,-1.2)$)--($(#1)+(1.2,1.2)$) ($(#1)+(-1.2,1.2)$)--($(#1)+(1.2,-1.2)$);}
+
+% ---- legend items ----------------------------------------------------------------------------------
+% \legbox{x}{y}{style}{text}
+\newcommand{\legbox}[4]{\node[#3,minimum width=6mm,minimum height=3.5mm,anchor=west] (lb) at (#1,#2) {};
+  \node[note,anchor=west] at ($(lb.east)+(0.8,0)$) {#4};}
+% \legarrow{x}{y}{style}{text}
+\newcommand{\legarrow}[4]{\draw[#3] (#1,#2) -- ++(7,0); \node[note,anchor=west] at (#1+7.8,#2) {#4};}

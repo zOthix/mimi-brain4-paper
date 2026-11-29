@@ -1,0 +1,5 @@
+make: Leaving directory '<job-dir>/native/build/m9'
+== raised e15sc (seed0 460000)
+ROUND 15 stretches 200 mean_eff 0.5278 best_mind 0.9157 seconds 1236 right_at_end 0.6881 harlow_trial2 0.0505
+128 lives x 600000 thoughts in 1236 s (gpu)
+saved mind 30 (efficiency 0.916 over its last round) to native/results/meta5/hold/e15sc.b4.tmp

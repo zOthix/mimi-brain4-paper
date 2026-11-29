@@ -1,0 +1,1052 @@
+diff --git a/native/fight/fice.py b/native/fight/fice.py
+index ae783a67..4d17e614 100755
+--- a/native/fight/fice.py
++++ b/native/fight/fice.py
+@@ -106,7 +106,6 @@ class B4:
+             c.b4s_count.restype = ctypes.c_long; c.b4s_count.argtypes = [P, ctypes.c_int]
+             c.b4s_describe.argtypes = [P, ctypes.c_char_p, ctypes.c_int]
+             if hasattr(c, "b4s_save"): c.b4s_save.restype = ctypes.c_int; c.b4s_save.argtypes = [P, ctypes.c_char_p]; c.b4s_load.restype = P; c.b4s_load.argtypes = [ctypes.c_char_p]
+-            if hasattr(c, "b4s_sleep"): c.b4s_sleep.restype = ctypes.c_int; c.b4s_sleep.argtypes = [P, P]
+             if hasattr(c, "b4s_saw"): c.b4s_saw.restype = None; c.b4s_saw.argtypes = [P, F, ctypes.c_int, ctypes.c_float]; c.b4s_other.restype = None; c.b4s_other.argtypes = [P, ctypes.c_int]
+         self.h = None; self.sk = None
+ 
+@@ -166,7 +165,6 @@ class B4:
+ 
+     def skill_counts(self):
+         names = ("use", "try", "free", "driven", "switches", "crowned", "demoted", "returned", "formed", "doubted", "retired", "thoughts", "kinds", "cut", "seen", "seen_kept", "seen_runs")
+-        if hasattr(self.c, "b4s_sleep"): names = names + ("w17", "w18", "w19", "w20", "w21", "w22", "w23", "sleeps", "dreams", "press")
+         return {n: int(self.c.b4s_count(self.sk, i)) for i, n in enumerate(names)}
+ 
+     def skill_champions(self):
+@@ -216,11 +214,9 @@ def start_game(port, rounds, frames, rundir, hp=400, light=False, extra=()):
+         dst = os.path.join(rundir, name)
+         if not os.path.lexists(dst): os.symlink(os.path.join(GAME, name), dst)
+     cp = PATCH + ":FightingICE.jar:./lib/*:./lib/lwjgl/*:./lib/lwjgl/natives/linux/amd64/*"  # the patch first: its one class shadows the jar's
+-    rt = bool(os.environ.get("FICE_REALTIME"))   # the real-time control (23.10): the game's own clock (no --input-sync) and each player's time per frame counted (rt-p1.json, rt-p2.json in the run directory)
+-    if rt: cp = os.path.join(HOME, "patch", "rt", "classes") + ":" + cp
+     if os.environ.get("FICE_CP"): cp += ":" + os.environ["FICE_CP"]   # (a bot's own libraries, as ERHEA_PI's: run_bots.sh)
+     cmd = [JAVA, "-Xmx" + os.environ.get("FICE_MEM", "1g"), "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=4", "-cp", cp, "Main", "--limithp", str(hp), str(hp), "--grey-bg",
+-           "--lightweight-mode" if light else "--headless-mode", *([] if rt else ["--input-sync"]), "--mute", "--pyftg-mode", "--port", str(port),
++           "--lightweight-mode" if light else "--headless-mode", "--input-sync", "--mute", "--pyftg-mode", "--port", str(port),
+            "-r", str(rounds), "-f", str(frames)] + list(extra)
+     env = dict(os.environ); env.pop("DISPLAY", None); env.pop("WAYLAND_DISPLAY", None)
+     env["ALSOFT_DRIVERS"] = "null"; env["JAVA_TOOL_OPTIONS"] = "-Djava.awt.headless=true"
+@@ -317,7 +313,6 @@ def main():
+                     "(b4s_saw: learning from another through the senses); other: only its last act (for the library's ok=1, skills as answers to its acts)")
+     ap.add_argument("--keep-mind", default=None, help="a fresh brain begins with this mind of an earlier life (--save), not as a newborn")
+     ap.add_argument("--keep-skill", default=None, help="the skill library of an earlier life (--skill-save) beside the brain, in place of a new one (--skill is then not read)")
+-    ap.add_argument("--sleep-end", action="store_true", help="with --skill slpN=..: one sleep (b4s_sleep) after the life's last round, before the mind is saved")
+     ap.add_argument("--skill-save", default=None, help="save the skill library here after the life")
+     ap.add_argument("--moves", default="16", choices=["16", "wide"], help="a fresh brain's choice: the 16 moves, or wide: every command of the game (31), so that all another is seen to do is an act of my own")
+     ap.add_argument("--rscale", type=float, default=40.0, help="health points to one unit of reward")
+@@ -528,8 +523,6 @@ def main():
+             print("LIFE agent %s obs %s opp %s seed %d rounds %d win %.3f diff %.1f  second-half win %.3f diff %.1f" % (a.agent, a.obs, a.opp, a.seed, n, w, d, w2, d2), flush=True)
+         if a.collect and frames_col:
+             np.savez_compressed(a.collect, frames=np.stack(frames_col), labels=np.array(lab_col, dtype=np.int32)); print("collected", len(frames_col), "frames")
+-        if a.sleep_end and brain and brain.sk: print("SLEEP at the fight's end: dreams", brain.c.b4s_sleep(brain.sk, brain.h), flush=True)   # (brain_v4_stack.md: the arm that sleeps between fights only)
+-        if brain and brain.sk and hasattr(brain.c, "b4s_sleep"): print("SLEEPS %d dreams %d kinds %d splits %d merges %d leaves %d" % tuple(int(brain.c.b4s_count(brain.sk, i)) for i in (24, 25, 12, 27, 28, 29)), flush=True)
+         if a.save and brain: brain.save(a.save)
+         if a.skill_save and brain and brain.sk: brain.skill_save(a.skill_save)
+     finally:
+diff --git a/native/fight/fice_continue_verdict.py b/native/fight/fice_continue_verdict.py
+deleted file mode 100644
+index 31872a91..00000000
+--- a/native/fight/fice_continue_verdict.py
++++ /dev/null
+@@ -1,20 +0,0 @@
+-#!/usr/bin/env python3
+-# The rule skill-fight-continue (native/findings/brain_v4_skill.md, 23.9). usage: fice_continue_verdict.py DIR BOT SEEDS (comma list; life 2 is seed + 100)
+-import sys, json, os
+-d, bot, seeds = sys.argv[1], sys.argv[2], [int(x) for x in sys.argv[3].split(",")]
+-def load(tag, s):
+-    p = os.path.join(d, "fresh-a-%s-%s-s%d.jsonl" % (tag, bot, s)); return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
+-def thirds(r):
+-    n = len(r); k = n // 3; out = []
+-    for a, b in ((0, k), (k, 2 * k), (2 * k, n)):
+-        x = r[a:b]; out.append((sum(q["diff"] for q in x) / max(len(x), 1), sum(q["win"] for q in x), len(x)))
+-    return out
+-print("| seed | life | rounds | won | health a round: 1st third | middle | last | won in first third |\n|---|---|---|---|---|---|---|---|")
+-res = []
+-for s in seeds:
+-    for tag, sd in (("kept", s), ("cont", s + 100), ("newb", s + 100)):
+-        r = load(tag, sd)
+-        if not r: print("| %d | %s | missing |" % (s, tag)); continue
+-        t = thirds(r); print("| %d | %s | %d | %d | %+.1f | %+.1f | %+.1f | %d of %d |" % (s, tag, len(r), sum(q["win"] for q in r), t[0][0], t[1][0], t[2][0], t[0][1], t[0][2]))
+-        if tag == "cont": res.append(t[0][0] > 0 and t[0][1] * 2 >= t[0][2])
+-n = sum(res); print("VERDICT %s skill-fight-continue against %s: first third ahead (health a round over 0 and half its rounds won) in %d of %d seeds (WINS needs 2 of 3)" % ("WINS" if n >= 2 else "NOT-WON", bot, n, len(res)))
+diff --git a/native/fight/fice_realtime_verdict.py b/native/fight/fice_realtime_verdict.py
+deleted file mode 100644
+index e948f854..00000000
+--- a/native/fight/fice_realtime_verdict.py
++++ /dev/null
+@@ -1,26 +0,0 @@
+-#!/usr/bin/env python3
+-# The rule skill-fight-realtime (native/findings/brain_v4_skill.md, 23.10). usage: fice_realtime_verdict.py DIR BOT SEEDS (comma list; second is seed + 100)
+-import sys, json, os
+-d, bot, seeds = sys.argv[1], sys.argv[2], [int(x) for x in sys.argv[3].split(",")]
+-def rounds(tag, s):
+-    p = os.path.join(d, "fresh-a-%s-%s-s%d.jsonl" % (tag, bot, s)); return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
+-def rt(tag, s, p):
+-    f = os.path.join(d, "rt-%s-s%d-p%d.json" % (tag, s, p))
+-    if not os.path.exists(f): return None
+-    j = json.load(open(f)); return j["late"] / max(j["calls"], 1), j
+-print("| seed | life | rounds won | last third: health a round | won | last 3 rounds: health a round | won | late rate ours | bot's | bot's max ms |\n|---|---|---|---|---|---|---|---|---|---|")
+-res = {"newborn": [], "second": []}
+-for s in seeds:
+-    for tag, sd in (("newborn", s), ("second", s + 100)):
+-        r = rounds(tag, sd)
+-        if not r: print("| %d | %s | missing |" % (s, tag)); continue
+-        n = len(r); k = n - max(n // 3, 1); l3 = r[k:]; e3 = r[-3:]
+-        d3 = sum(q["diff"] for q in l3) / len(l3); w3 = sum(q["win"] for q in l3)
+-        a = rt(tag, sd, 1); b = rt(tag, sd, 2)
+-        ok = a is not None and b is not None and a[0] <= 0.01 and b[0] <= 0.01
+-        print("| %d | %s | %d of %d | %+.1f | %d of %d | %+.1f | %d of 3 | %s | %s | %s |" % (s, tag, sum(q["win"] for q in r), n, d3, w3, len(l3), sum(q["diff"] for q in e3) / 3, sum(q["win"] for q in e3),
+-              "%.2f%%" % (100 * a[0]) if a else "none", "%.2f%%" % (100 * b[0]) if b else "none", "%.0f" % b[1]["max_ms"] if b else "-"))
+-        res[tag].append((d3 > 0 and w3 * 2 >= len(l3), ok))
+-for tag, v in res.items():
+-    won = sum(1 for x, ok in v if x and ok); ahead = sum(1 for x, ok in v if x); fair = sum(1 for x, ok in v if ok)
+-    print("VERDICT %s skill-fight-realtime %s against %s: last third ahead and half won in %d of %d seeds; of those, with both late rates at or under 1%%: %d (WINS needs 2 of 3 with the rates in); seeds with both rates in: %d" % ("WINS" if won >= 2 else "NOT-WON", tag, bot, ahead, len(v), won, fair))
+diff --git a/native/fight/fice_sleep_verdict.py b/native/fight/fice_sleep_verdict.py
+deleted file mode 100755
+index a464f374..00000000
+--- a/native/fight/fice_sleep_verdict.py
++++ /dev/null
+@@ -1,26 +0,0 @@
+-#!/usr/bin/env python3
+-"""The rule skill-fight-sleep (native/findings/brain_v4_stack.md). usage: fice_sleep_verdict.py DIR OPP LIVES SEED[,SEED..] [BASE ARM]
+-(BASE ARM: stackW sleepW; with stackW needW it is the rule skill-fight-need.) Pair: ARM less BASE (sleepW less stackW), health a round. BETTER (WORSE) against a bot: over fights 2 to LIVES the pair is over 0 (under 0) in every seed given
+-and its mean over the seeds is at least 20 health a round. CONSOLIDATED: the same on the mind-alone fight after the last one (alone_ARM)."""
+-import json, os, re, sys
+-D, opp, L = sys.argv[1], sys.argv[2], int(sys.argv[3]); seeds = [int(x) for x in sys.argv[4].split(",")]; BASE, ARM = (sys.argv[5], sys.argv[6]) if len(sys.argv) > 6 else ("stackW", "sleepW"); RULE = "skill-fight-sleep" if ARM == "sleepW" else "skill-fight-need" if ARM == "needW" else "pair-" + ARM
+-m = lambda q: sum(v["diff"] for v in q) / max(1, len(q))
+-def life(a, s):
+-    p = f"{D}/fresh-a-{a}-{opp}-s{s}.jsonl"; return [json.loads(x) for x in open(p)] if os.path.exists(p) else []
+-def word(d):
+-    if len(d) < len(seeds) or not d: return "NOT-READ (lives missing)"
+-    mean = sum(d) / len(d); return "BETTER" if all(x > 0 for x in d) and mean >= 20 else "WORSE" if all(x < 0 for x in d) and mean <= -20 else "NO-DIFFERENCE-SHOWN"
+-pair, alone = [], []
+-for S in seeds:
+-    R = {a: [life(a, S + 100 * l) for l in range(L)] for a in (BASE, ARM)}
+-    if not all(all(R[a]) for a in R): print(f"{opp} s{S}: lives missing"); continue
+-    byf = [m(R[ARM][l]) - m(R[BASE][l]) for l in range(L)]; d = sum(byf[1:]) / (L - 1); pair.append(d)
+-    f3 = [m(R[ARM][l][:len(R[ARM][l]) // 3]) - m(R[BASE][l][:len(R[BASE][l]) // 3]) for l in range(1, L)]
+-    sl = []
+-    for l in range(L):
+-        t = open(f"{D}/fresh-a-{ARM}-{opp}-s{S + 100 * l}.log").read() if os.path.exists(f"{D}/fresh-a-{ARM}-{opp}-s{S + 100 * l}.log") else ""; q = re.findall(r"SLEEPS (\d+) dreams (\d+)(?: kinds \d+ splits (\d+) merges (\d+) leaves (\d+))?", t); sl.append(tuple(x for x in q[-1] if x != "") if q else ("?",))
+-    print(f"{opp} s{S}: each arm's health a round by fight: {BASE} {' '.join('%+.0f' % m(r) for r in R[BASE])} | {ARM} {' '.join('%+.0f' % m(r) for r in R[ARM])}")
+-    print(f"{opp} s{S}: pair {ARM} less {BASE} by fight {' '.join('%+.0f' % x for x in byf)}; fights 2 to {L}: {d:+.0f}; on the first third of fights 2 to {L}: {sum(f3) / len(f3):+.0f}; sleeps, dreams (splits, merges, kinds in use) so far at each fight's end: {' '.join(','.join(x) for x in sl)}")
+-    A = {a: life("alone_" + a, S + 900) for a in R}
+-    if all(A.values()): alone.append(m(A[ARM]) - m(A[BASE])); print(f"{opp} s{S}: the mind alone after fight {L} ({len(A[ARM])} rounds): {BASE} {m(A[BASE]):+.0f} won {sum(v['win'] > 0 for v in A[BASE])}, {ARM} {m(A[ARM]):+.0f} won {sum(v['win'] > 0 for v in A[ARM])}; pair {alone[-1]:+.0f}")
+-print(f"{RULE} {opp}: with the library {word(pair)} ({' '.join('%+.0f' % x for x in pair)}); the mind alone {word(alone).replace('BETTER', 'CONSOLIDATED')} ({' '.join('%+.0f' % x for x in alone)})")
+diff --git a/native/fight/fice_stack_verdict.py b/native/fight/fice_stack_verdict.py
+deleted file mode 100644
+index b6210221..00000000
+--- a/native/fight/fice_stack_verdict.py
++++ /dev/null
+@@ -1,20 +0,0 @@
+-#!/usr/bin/env python3
+-"""The rule skill-fight-stack (native/findings/brain_v4_stack.md). usage: fice_stack_verdict.py DIR OPP LIVES SEED[,SEED..] ARMS...
+-An arm STACKS against a bot if, in 2 of 3 seeds (every seed given, if fewer), the least-squares slope of rounds won over the lives is over 0
+-AND the mean first third (health a round) of the last two lives is over the first life's first third."""
+-import json, os, sys
+-D, opp, L = sys.argv[1], sys.argv[2], int(sys.argv[3]); seeds = [int(x) for x in sys.argv[4].split(",")]; arms = sys.argv[5:]
+-m = lambda q: sum(v["diff"] for v in q) / max(1, len(q))
+-for a in arms:
+-    ok = 0; n = 0
+-    for S in seeds:
+-        R = []
+-        for l in range(L):
+-            p = f"{D}/fresh-a-{a}-{opp}-s{S + 100 * l}.jsonl"; R.append([json.loads(x) for x in open(p)] if os.path.exists(p) else [])
+-        if not all(R): print(f"{opp} {a} s{S}: lives missing {[l + 1 for l in range(L) if not R[l]]}"); continue
+-        won = [sum(v["win"] > 0 for v in r) for r in R]; f3 = [m(r[:len(r) // 3]) for r in R]; l3 = [m(r[-(len(r) // 3):]) for r in R]
+-        xb = (L - 1) / 2; slope = sum((i - xb) * (w - sum(won) / L) for i, w in enumerate(won)) / sum((i - xb) ** 2 for i in range(L))
+-        late = (f3[-1] + f3[-2]) / 2; drop = sum(f3[l] - l3[l - 1] for l in range(1, L)) / (L - 1); good = slope > 0 and late > f3[0]; ok += good; n += 1
+-        print(f"{opp} {a} s{S}: won {won} slope {slope:+.2f}; first thirds {' '.join('%+.0f' % x for x in f3)}; last two lives' first third {late:+.0f} against life 1's {f3[0]:+.0f}; "
+-              f"mean step at a fight's start (first third less the fight before's last third) {drop:+.0f}: {'yes' if good else 'no'}")
+-    if n: print(f"skill-fight-stack {opp} {a}: {'STACKS' if ok >= min(2, n) and n >= min(3, len(seeds)) else 'NOT-SHOWN'} ({ok} of {n} seeds)")
+diff --git a/native/fight/paper_e6_machine.sh b/native/fight/paper_e6_machine.sh
+deleted file mode 100755
+index b613a2dd..00000000
+--- a/native/fight/paper_e6_machine.sh
++++ /dev/null
+@@ -1,10 +0,0 @@
+-#!/bin/bash
+-# Rule paper-e6 (native/findings/paper_e6.md on branch paper-e6): the machine a job ran on, for the record (ERHEA_PI thinks by the wall clock,
+-# so its strength depends on the machine). usage: paper_e6_machine.sh OUTFILE   writes type= (AWS instance type, or the host name), cpus=, model=
+-O="$1"; mkdir -p "$(dirname "$O")"
+-TOK=$(curl -s -m 2 -X PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 60" 2>/dev/null)
+-T=$(curl -s -m 2 -H "X-aws-ec2-metadata-token: $TOK" http://169.254.169.254/latest/meta-data/instance-type 2>/dev/null)
+-L=$(curl -s -m 2 -H "X-aws-ec2-metadata-token: $TOK" http://169.254.169.254/latest/meta-data/instance-life-cycle 2>/dev/null)
+-case "$T" in *.*) ;; *) T="host-$(hostname -s)"; L=local;; esac
+-{ echo "type=$T"; echo "lifecycle=$L"; echo "cpus=$(nproc)"; echo "model=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ //')"; echo "date=$(date -u +%FT%TZ)"; echo "commit=${PAPER_COMMIT:-?}"; } > "$O"
+-sed 's/^/paper_e6_machine: /' "$O"
+diff --git a/native/fight/paper_e6_reset.sh b/native/fight/paper_e6_reset.sh
+deleted file mode 100755
+index c2485cf7..00000000
+--- a/native/fight/paper_e6_reset.sh
++++ /dev/null
+@@ -1,11 +0,0 @@
+-#!/bin/bash
+-# Rule paper-e6, cell c (native/findings/paper_e6.md): the reset-library arm tsW (mind kept, library new each fight) over 8 fights of 100 rounds
+-# against ERHEA_PI on seeds 31-33, alone on the machine as stackW's seeds 31-33 were (jobs 1403-1405), on their core 04aa8bb3: run_stack.sh
+-# unchanged with the one arm tsW. usage: paper_e6_reset.sh SEED LIVES ROUNDS BATCH
+-HERE="$(cd "$(dirname "$0")" && pwd)"; S=$1; L=$2; R=$3; B=$4; N="$HERE/.."; OUT="$N/results/fight/$B"; mkdir -p "$OUT"
+-bash "$HERE/paper_e6_machine.sh" "$OUT/machine-s$S.txt"
+-cmake -S "$N" -B "$N/build" -DCMAKE_BUILD_TYPE=Release > /dev/null && cmake --build "$N/build" --target brain4_shared -j "${THREADS:-4}" | tail -1
+-[ -f "$N/build/libbrain4.so" ] || { echo "paper_e6_reset: libbrain4.so was not built"; exit 2; }
+-bash "$HERE/run_stack.sh" $S $L $R $B ERHEA_PI tsW; e=$?
+-for l in $(seq 1 $L); do s=$((S + 100 * (l - 1))); echo "paper_e6_reset: fight $l $(wc -l < "$OUT/fresh-a-tsW-ERHEA_PI-s$s.jsonl" 2>/dev/null || echo 0) rounds"; done
+-exit $e
+diff --git a/native/fight/paper_e6_verdict.py b/native/fight/paper_e6_verdict.py
+deleted file mode 100644
+index 87fa4ecd..00000000
+--- a/native/fight/paper_e6_verdict.py
++++ /dev/null
+@@ -1,160 +0,0 @@
+-#!/usr/bin/env python3
+-"""Rule paper-e6 (libbrain4 paper, item E6: FightingICE seeds, ablations and machine control). Written 2026-11-26 before any life of it.
+-The rule in full is native/findings/paper_e6.md on branch paper-e6; this docstring is its verdict part, verbatim.
+-
+-Every fight: 100 rounds, ZEN v ZEN, DareFightingICE 7.1, the game waiting for both players (input-sync), except cell d (the game's clock).
+-Per fight: LAST THIRD = rounds 2*(n//3)+1 .. n (rounds 67-100 of 100, 34 rounds; the paper's definition and Table 3's "of 34").
+-  W = rounds won in the last third (win == 1; a draw, win 0.5, is not won: bug B5), H = mean health difference a round in the last third.
+-Per comparison: the paired difference over seeds of W (primary) and of H (secondary), mean and 95% t interval (t_{n-1}, n seeds).
+-  PASS if the interval of W is above 0, FAIL if below 0, INCONCLUSIVE otherwise or if any planned seed is missing. H gets its own word,
+-  printed beside it (a secondary read; a disagreement with W is said, never used to change the word).
+-Comparisons (primary verdict lines):
+-  A-kept-BOT    kept - newborn, seeds 36-40 (game seed S), BOT in ERHEA_PI, PyThunder, EmcmAi  (cell a)
+-  A-second-BOT  second - newborn2, game seed S+100 (Table 3's "second" against a newborn on the same seed)  (cell a)
+-  B-BOT         library on - off, newborn, seeds 41-45, BOT in ERHEA_PI, TeraThunder  (cell b)
+-  C             stack - reset over fights 2-8 (per seed the mean of W over fights 2-8), seeds 31-33; stack = stackW of rule
+-                skill-fight-stack 31-33 (jobs 1403-1405), reset = tsW lived now  (cell c)
+-  D             second - newborn on the game's clock against ERHEA_PI, seeds 46-50  (cell d)
+-  E1, E2        PORT - PORT0 in life 1 (seed S) and life 2 (seed S+100, mind and library kept), seeds 91-95  (cell e)
+-Per cell (beside the comparisons): mean W and H with their t intervals; AHEAD if H's interval is above 0, BEHIND if below, LEVEL otherwise.
+-Also printed, no verdict: whole-fight rounds won; cell c's least-squares slope of rounds won over the 8 fights and the published pair
+-(first third of fights 2-8, health a round); cell d's late rates, the bot's mean and slowest frame, and each seed's machine type;
+-(f) 3-round matches cut from every fight (rounds 1-3, 4-6, ..., 97-99; a match is won with 2 or more of its 3 rounds won): the first match
+-and the share of the 11 matches inside the last third (rounds 67-99) won, per cell: a secondary read only.
+-usage: paper_e6_verdict.py [--a DIR] [--b DIR] [--c DIR --cref DIR] [--d DIR] [--e DIR] [--rounds N] [--seeds-a 36,..] ...
+-"""
+-import argparse, json, math, os, glob
+-
+-T975 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228, 11: 2.201, 12: 2.179}
+-ap = argparse.ArgumentParser()
+-for k in "a b c cref d e".split(): ap.add_argument("--" + k)
+-ap.add_argument("--rounds", type=int, default=100)
+-ap.add_argument("--seeds-a", default="36,37,38,39,40"); ap.add_argument("--seeds-b", default="41,42,43,44,45")
+-ap.add_argument("--seeds-c", default="31,32,33"); ap.add_argument("--seeds-d", default="46,47,48,49,50")
+-ap.add_argument("--seeds-e", default="91,92,93,94,95")
+-A = ap.parse_args(); R = A.rounds
+-sl = lambda s: [int(x) for x in s.split(",")]
+-
+-def load(p):
+-    if not p or not os.path.exists(p): return None
+-    r = [json.loads(x) for x in open(p) if x.strip()]; r = [v for v in r if "diff" in v]
+-    return r if len(r) == R else None          # a fight counts only whole
+-
+-def third(r):
+-    k = 2 * (len(r) // 3); L = r[k:]
+-    return dict(W=sum(v["win"] >= 1 for v in L), H=sum(v["diff"] for v in L) / len(L), nl=len(L), won=sum(v["win"] >= 1 for v in r),
+-                F=sum(v["diff"] for v in r[:max(len(r) // 3, 1)]) / max(len(r) // 3, 1), r=r)
+-
+-def ci(x):
+-    n = len(x)
+-    if n < 2: return (float("nan"),) * 3
+-    m = sum(x) / n; sd = math.sqrt(sum((v - m) ** 2 for v in x) / (n - 1)); h = T975.get(n - 1, 1.96) * sd / math.sqrt(n)
+-    return m, m - h, m + h
+-
+-def word(x, n_planned):
+-    if len(x) < n_planned: return "INCONCLUSIVE"
+-    m, lo, hi = ci(x)
+-    return "PASS" if lo > 0 else "FAIL" if hi < 0 else "INCONCLUSIVE"
+-
+-def fmt(x):
+-    m, lo, hi = ci(x); return f"mean {m:+.2f} [{lo:+.2f}, {hi:+.2f}]" if len(x) > 1 else "n<2"
+-
+-CELLS = {}   # name -> list of third() dicts, per seed (None when missing)
+-def cell(name, lives): CELLS[name] = lives
+-
+-def compare(name, on, off, n_planned, what):
+-    pairs = [(a, b) for a, b in zip(on, off) if a and b]
+-    dW = [a["W"] - b["W"] for a, b in pairs]; dH = [a["H"] - b["H"] for a, b in pairs]
+-    wW, wH = word(dW, n_planned), word(dH, n_planned)
+-    miss = "" if len(pairs) == n_planned else f"; seeds missing: {n_planned - len(pairs)} of {n_planned}"
+-    print(f"  per seed dW: {' '.join(f'{v:+.1f}' for v in dW)}   dH: {' '.join(f'{v:+.1f}' for v in dH)}")
+-    print(f"VERDICT {wW} paper-e6 {name} ({what}): last-third rounds won {fmt(dW)}; secondary health a round {fmt(dH)} -> {wH}"
+-          + (" (H disagrees with W)" if wH != wW and "INCONCLUSIVE" not in (wH, wW) else "") + miss)
+-
+-def matches(r):
+-    m = [sum(v["win"] >= 1 for v in r[i:i + 3]) >= 2 for i in range(0, 99, 3)]
+-    return m[0], sum(m[22:33]) / 11.0                                    # match 23 = rounds 67-69 ... match 33 = rounds 97-99
+-
+-def table(rows):
+-    print("| cell | seed | rounds won | last third won (of 34) | last third health a round | first third health | first 3-round match | last-third matches won |")
+-    print("|---|---|---|---|---|---|---|---|")
+-    for name, s, v in rows:
+-        if v is None: print(f"| {name} | {s} | missing |"); continue
+-        f0, fl = matches(v["r"])
+-        print(f"| {name} | {s} | {v['won']} | {v['W']} | {v['H']:+.1f} | {v['F']:+.1f} | {'won' if f0 else 'lost'} | {fl:.2f} |")
+-
+-def cellreads(names):
+-    for n in names:
+-        L = [v for v in CELLS[n] if v]; W = [v["W"] for v in L]; H = [v["H"] for v in L]
+-        m, lo, hi = ci(H); w = "AHEAD" if lo > 0 else "BEHIND" if hi < 0 else "LEVEL"
+-        fm = [matches(v["r"]) for v in L]
+-        print(f"CELL {n}: {len(L)} of {len(CELLS[n])} seeds; last-third won {fmt(W)} of 34; health {fmt(H)} -> {w}; "
+-              f"(f) first match won {sum(a for a, b in fm)} of {len(fm)}, last-third matches won {sum(b for a, b in fm) / max(len(fm), 1):.2f}")
+-
+-def machine(d, tag):
+-    p = os.path.join(d, f"machine-{tag}.txt")
+-    if not os.path.exists(p): return "?"
+-    t = dict(l.strip().split("=", 1) for l in open(p) if "=" in l); return t.get("type", "?")
+-
+-if A.a:
+-    S = sl(A.seeds_a); print(f"\n## cell a: Table 3 cells on fresh seeds {S} (dir {A.a})")
+-    for bot in ("ERHEA_PI", "PyThunder", "EmcmAi"):
+-        lives = {t: [third(x) if (x := load(f"{A.a}/fresh-a-{t}-{bot}-s{s + (100 if t in ('second', 'newborn2') else 0)}.jsonl")) else None for s in S]
+-                 for t in ("newborn", "kept", "second", "newborn2")}
+-        for t, L in lives.items(): cell(f"a {bot} {t}", L)
+-        table([(f"{bot} {t}", s + (100 if t in ("second", "newborn2") else 0), v) for t in lives for s, v in zip(S, lives[t])])
+-        print("  machines: " + " ".join(f"s{s}:{machine(A.a, f's{s}')}" for s in S))
+-        compare(f"A-kept-{bot}", lives["kept"], lives["newborn"], len(S), "kept - newborn, game seed S")
+-        compare(f"A-second-{bot}", lives["second"], lives["newborn2"], len(S), "second - newborn2, game seed S+100")
+-        cellreads([f"a {bot} {t}" for t in lives])
+-if A.b:
+-    S = sl(A.seeds_b); print(f"\n## cell b: library on / off, newborn, seeds {S} (dir {A.b})")
+-    for bot in ("ERHEA_PI", "TeraThunder"):
+-        lives = {t: [third(x) if (x := load(f"{A.b}/fresh-a-{t}-{bot}-s{s}.jsonl")) else None for s in S] for t in ("libon", "liboff")}
+-        for t, L in lives.items(): cell(f"b {bot} {t}", L)
+-        table([(f"{bot} {t}", s, v) for t in lives for s, v in zip(S, lives[t])])
+-        print("  machines: " + " ".join(f"s{s}:{machine(A.b, f's{s}')}" for s in S))
+-        compare(f"B-{bot}", lives["libon"], lives["liboff"], len(S), "library on - off")
+-        cellreads([f"b {bot} {t}" for t in lives])
+-if A.c:
+-    S = sl(A.seeds_c); print(f"\n## cell c: reset library (tsW, dir {A.c}) against stackW (dir {A.cref}), 8 fights, seeds {S}")
+-    agg = {"stackW": [], "tsW": []}
+-    for arm, d in (("stackW", A.cref), ("tsW", A.c)):
+-        for s in S:
+-            f = [load(f"{d}/fresh-a-{arm}-ERHEA_PI-s{s + 100 * l}.jsonl") for l in range(8)]
+-            if not all(f): print(f"| {arm} | {s} | fights missing: {sum(x is None for x in f)} |"); agg[arm].append(None); continue
+-            t = [third(x) for x in f]; won = [v["won"] for v in t]; xm = 4.5
+-            slope = sum((i + 1 - xm) * (w - sum(won) / 8) for i, w in enumerate(won)) / sum((i + 1 - xm) ** 2 for i in range(8))
+-            agg[arm].append(dict(W=sum(v["W"] for v in t[1:]) / 7, H=sum(v["H"] for v in t[1:]) / 7, F=sum(v["F"] for v in t[1:]) / 7, won=won, slope=slope))
+-            print(f"| {arm} | {s} | rounds won fights 1-8: {' '.join(map(str, won))} | slope {slope:+.2f} | fights 2-8 mean last third won {agg[arm][-1]['W']:.1f} of 34, health {agg[arm][-1]['H']:+.1f}, first third {agg[arm][-1]['F']:+.1f} |")
+-    compare("C", agg["stackW"], agg["tsW"], len(S), "stack - reset, mean over fights 2-8")
+-    pr = [a["F"] - b["F"] for a, b in zip(agg["stackW"], agg["tsW"]) if a and b]
+-    print(f"  (published pair, no verdict) first third of fights 2-8, stack - reset: {' '.join(f'{v:+.1f}' for v in pr)}")
+-if A.d:
+-    S = sl(A.seeds_d); print(f"\n## cell d: ERHEA_PI on the game's clock, seeds {S} (dir {A.d})")
+-    lives = {t: [third(x) if (x := load(f"{A.d}/fresh-a-{t}-ERHEA_PI-s{s + (100 if t == 'second' else 0)}.jsonl")) else None for s in S] for t in ("newborn", "second")}
+-    for t, L in lives.items(): cell(f"d {t}", L)
+-    table([(f"rt {t}", s + (100 if t == "second" else 0), v) for t in lives for s, v in zip(S, lives[t])])
+-    print("| seed | life | machine | late ours | late bot | bot mean ms a frame | bot slowest ms |\n|---|---|---|---|---|---|---|")
+-    for s in S:
+-        for t, sd in (("newborn", s), ("second", s + 100)):
+-            q = {}
+-            for p in (1, 2):
+-                f = os.path.join(A.d, f"rt-{t}-s{sd}-p{p}.json"); q[p] = json.load(open(f)) if os.path.exists(f) else None
+-            lr = lambda j: f"{100 * j['late'] / max(j['calls'], 1):.2f}%" if j else "none"
+-            print(f"| {s} | {t} | {machine(A.d, f's{s}')} | {lr(q[1])} | {lr(q[2])} | {q[2]['mean_ms']:.2f} | {q[2]['max_ms']:.0f} |" if q[2] else f"| {s} | {t} | {machine(A.d, f's{s}')} | {lr(q[1])} | none | - | - |")
+-    compare("D", lives["second"], lives["newborn"], len(S), "second - newborn, the game's clock")
+-    ok = [i for i, s in enumerate(S) if machine(A.d, f"s{s}") == "c6a.2xlarge"]
+-    if len(ok) < len(S):
+-        print(f"  seeds not on c6a.2xlarge: {[S[i] for i in range(len(S)) if i not in ok]}; the same read on c6a.2xlarge seeds only:")
+-        compare("D-c6a-only", [lives['second'][i] for i in ok], [lives['newborn'][i] for i in ok], len(ok), "second - newborn, c6a.2xlarge seeds only")
+-    cellreads(["d newborn", "d second"])
+-if A.e:
+-    S = sl(A.seeds_e); print(f"\n## cell e: PORT against PORT0, two lives, seeds {S} (dir {A.e})")
+-    lives = {(a, l): [third(x) if (x := load(f"{A.e}/port{a}-ERHEA_PI-s{s + 100 * (l - 1)}.jsonl")) else None for s in S] for a in ("PORT", "PORT0") for l in (1, 2)}
+-    for (a, l), L in lives.items(): cell(f"e {a} life{l}", L)
+-    table([(f"{a} life {l}", s + 100 * (l - 1), v) for (a, l) in lives for s, v in zip(S, lives[(a, l)])])
+-    print("  machines: " + " ".join(f"s{s}:{machine(A.e, f's{s}')}" for s in S))
+-    compare("E1", lives[("PORT", 1)], lives[("PORT0", 1)], len(S), "PORT - PORT0, life 1")
+-    compare("E2", lives[("PORT", 2)], lives[("PORT0", 2)], len(S), "PORT - PORT0, life 2 (mind and library kept)")
+-    cellreads([f"e {a} life{l}" for (a, l) in lives])
+diff --git a/native/fight/paper_e6c_pair.sh b/native/fight/paper_e6c_pair.sh
+deleted file mode 100755
+index 07f8559b..00000000
+--- a/native/fight/paper_e6c_pair.sh
++++ /dev/null
+@@ -1,14 +0,0 @@
+-#!/bin/bash
+-# Paper advised run R3 (rule paper-e6c, paper-e34 native/findings/paper_advised_runs.md; paper worker #11, 2026-11-28, written before any life):
+-# stack (stackW: mind AND library go on from fight to fight) vs reset (tsW: mind kept, library new each fight), BOTH arms lived fresh NOW,
+-# side by side on ONE machine and the same game seeds (run_stack.sh unchanged, its own design: "arms side by side on one machine"),
+-# 8 fights of 100 rounds against ERHEA_PI, on stackW 31-33's core 04aa8bb3 (this worktree, paper-e6-stack). Fight l has game seed S + 100 (l - 1).
+-# Ask 16 threads (c6a.4xlarge): each arm then has about the 8 vCPU it had alone in E6 (cell c, c6a.2xlarge); ERHEA_PI thinks by the wall clock.
+-# usage: paper_e6c_pair.sh SEED LIVES ROUNDS BATCH
+-HERE="$(cd "$(dirname "$0")" && pwd)"; S=$1; L=$2; R=$3; B=$4; N="$HERE/.."; OUT="$N/results/fight/$B"; mkdir -p "$OUT"
+-bash "$HERE/paper_e6_machine.sh" "$OUT/machine-s$S.txt"
+-cmake -S "$N" -B "$N/build" -DCMAKE_BUILD_TYPE=Release > /dev/null && cmake --build "$N/build" --target brain4_shared -j "${THREADS:-4}" | tail -1
+-[ -f "$N/build/libbrain4.so" ] || { echo "paper_e6c_pair: libbrain4.so was not built"; exit 2; }
+-bash "$HERE/run_stack.sh" $S $L $R $B ERHEA_PI tsW stackW; e=$?
+-for a in tsW stackW; do for l in $(seq 1 $L); do s=$((S + 100 * (l - 1))); echo "paper_e6c_pair: $a fight $l $(wc -l < "$OUT/fresh-a-$a-ERHEA_PI-s$s.jsonl" 2>/dev/null || echo 0) rounds"; done; done
+-exit $e
+diff --git a/native/fight/probe_grow.py b/native/fight/probe_grow.py
+deleted file mode 100644
+index e5437121..00000000
+--- a/native/fight/probe_grow.py
++++ /dev/null
+@@ -1,38 +0,0 @@
+-#!/usr/bin/env python3
+-"""Unit probe of a skill library that grows by need (brain4_skill): a bandit of NC situations (24: more than the 16 coarse kinds), 31 acts, a
+-different best act in each situation. A life of STEPS thoughts with the library; the score is how often the best act was made, whole life and
+-last third. Arms: the fixed 16 kinds, and each setting given.
+-  python3 probe_grow.py LIB.so SEEDS "name=settings" ["name=settings" ...]      e.g. "grow=fine=48"
+-PASS for an arm (written before the run): its last-third score is over the fixed 16 kinds' in at least 3 of 4 seeds (in proportion with more)
+-and by 0.05 or more in the mean, and its whole-life score is not lower by more than 0.02 in the mean."""
+-import ctypes, random, sys, os
+-L = sys.argv[1]; SEEDS = [int(x) for x in sys.argv[2].split(",")]; ARMS = [("16 kinds", "")] + [tuple(a.split("=", 1)) for a in sys.argv[3:]]
+-STEPS = int(os.environ.get("STEPS", "6000")); NM = 31; NC = int(os.environ.get("NC", "24")); NI = 4 + NC + 2
+-c = ctypes.CDLL(L); P = ctypes.c_void_p; F = ctypes.POINTER(ctypes.c_float)
+-class Spec(ctypes.Structure): _fields_ = [("obs_dim", ctypes.c_int), ("n_cont", ctypes.c_int), ("n_disc", ctypes.c_int), ("disc", ctypes.POINTER(ctypes.c_int))]
+-c.b4_create_spec.restype = P; c.b4_create_spec.argtypes = [ctypes.POINTER(Spec), ctypes.c_char_p, ctypes.c_uint32]
+-c.b4s_create.restype = P; c.b4s_create.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_uint32]
+-c.b4s_step.restype = F; c.b4s_step.argtypes = [P, P, F, ctypes.c_float, ctypes.c_int]
+-c.b4_act_choice.argtypes = [P, ctypes.c_int]; c.b4_set_explore.argtypes = [P, ctypes.c_float]; c.b4s_count.restype = ctypes.c_long; c.b4s_count.argtypes = [P, ctypes.c_int]
+-def life(st, seed, best):
+-    sz = (ctypes.c_int * 1)(NM); sp = Spec(NI, 0, 1, ctypes.cast(sz, ctypes.POINTER(ctypes.c_int)))
+-    h = c.b4_create_spec(ctypes.byref(sp), b"cat=1,catX=2", seed); c.b4_set_explore(h, 0.25); sk = c.b4s_create(NI, ("sel=1,skip=2:3" + ("," + st if st else "")).encode(), seed)
+-    if not sk: raise SystemExit("a setting was not known: " + st)
+-    r = random.Random(seed); o = (ctypes.c_float * NI)(); rew = 0.0; cx = 0; tot = 0; late = 0
+-    for t in range(STEPS):
+-        done = (t % 100 == 99)
+-        if t % 5 == 0: cx = r.randrange(NC)
+-        for i in range(NI): o[i] = r.gauss(0, 0.05)
+-        o[0] = 1; o[4 + cx] = 1.0; c.b4s_step(sk, h, o, rew, int(done))
+-        if done: rew = 0.0; continue
+-        ch = c.b4_act_choice(h, 0); hit = ch == best[cx]; rew = (1.0 if hit else 0.0) + r.gauss(0, 0.3); tot += hit; late += hit and t >= STEPS * 2 // 3
+-    return tot / STEPS, late / (STEPS - STEPS * 2 // 3), c.b4s_count(sk, 12)
+-res = {n: [] for n, _ in ARMS}
+-for seed in SEEDS:
+-    best = random.Random(100 + seed).sample(range(NM), NC)
+-    for n, st in ARMS: res[n].append(life(st, seed, best))
+-    print(f"seed {seed}: " + " | ".join(f"{n}: whole {res[n][-1][0]:.2f} last third {res[n][-1][1]:.2f} kinds {res[n][-1][2]}" for n, _ in ARMS), flush=True)
+-m = lambda n, i: sum(x[i] for x in res[n]) / len(res[n]); b = "16 kinds"
+-for n, _ in ARMS[1:]:
+-    w = sum(x[1] > y[1] for x, y in zip(res[n], res[b])); ok = w >= (3 * len(SEEDS) + 3) // 4 and m(n, 1) - m(b, 1) >= 0.05 and m(n, 0) >= m(b, 0) - 0.02
+-    print(f"MEAN {b}: whole {m(b, 0):.3f} last third {m(b, 1):.3f} | {n}: whole {m(n, 0):.3f} last third {m(n, 1):.3f} (better in {w} of {len(SEEDS)} seeds, kinds {m(n, 2):.0f}) | {'PASS' if ok else 'FAIL'}")
+diff --git a/native/fight/probe_sleep.py b/native/fight/probe_sleep.py
+deleted file mode 100644
+index 83509d15..00000000
+--- a/native/fight/probe_sleep.py
++++ /dev/null
+@@ -1,52 +0,0 @@
+-#!/usr/bin/env python3
+-"""Unit probe of sleep by pressure (brain4_skill b4s_sleep, b4_imitate): a bandit of NC situations, NM acts, one best act each (a different
+-one in each situation). A life of STEPS thoughts with the skill library; then how often the MIND ALONE (a copy, no library) picks the best act.
+-Arms: no sleep; sleep by pressure in life; and each of those with one more sleep at the end (by hand).
+-  python3 probe_sleep.py LIB.so [seeds, e.g. 5,6,7,8] [extra skill settings for the sleep arm, e.g. slpC=1]
+-PASS (written before the run): in every seed the mind alone picks the best act more with pressure sleep than without, the mean over seeds at
+-least 0.2 higher, and the waking score (with the library) is not lower by more than 0.03 in the mean.
+-SLP: the pressure at which it sleeps (20). The sleeps by thirds of the life show whether the pressure is one of NEW experience (they thin out)."""
+-import ctypes, random, sys, os, tempfile
+-L = sys.argv[1]; SEEDS = [int(x) for x in (sys.argv[2] if len(sys.argv) > 2 else "5,6,7,8").split(",")]; EXTRA = ("," + sys.argv[3]) if len(sys.argv) > 3 else ""
+-STEPS = int(os.environ.get("STEPS", "3000")); NI = 12; NM = 31; NC = int(os.environ.get("NC", "6"))
+-c = ctypes.CDLL(L); P = ctypes.c_void_p; F = ctypes.POINTER(ctypes.c_float)
+-class Spec(ctypes.Structure): _fields_ = [("obs_dim", ctypes.c_int), ("n_cont", ctypes.c_int), ("n_disc", ctypes.c_int), ("disc", ctypes.POINTER(ctypes.c_int))]
+-c.b4_create_spec.restype = P; c.b4_create_spec.argtypes = [ctypes.POINTER(Spec), ctypes.c_char_p, ctypes.c_uint32]
+-c.b4s_create.restype = P; c.b4s_create.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_uint32]
+-c.b4s_step.restype = F; c.b4s_step.argtypes = [P, P, F, ctypes.c_float, ctypes.c_int]
+-c.b4_step.restype = F; c.b4_step.argtypes = [P, F, ctypes.c_float, ctypes.c_int]
+-c.b4_load_path.restype = P; c.b4_load_path.argtypes = [ctypes.c_char_p]; c.b4_save_path.argtypes = [P, ctypes.c_char_p]
+-c.b4_act_choice.argtypes = [P, ctypes.c_int]; c.b4_set_explore.argtypes = [P, ctypes.c_float]; c.b4s_sleep.argtypes = [P, P]
+-c.b4s_count.restype = ctypes.c_long; c.b4s_count.argtypes = [P, ctypes.c_int]; c.b4_free.argtypes = [P]
+-TMP = os.path.join(tempfile.mkdtemp(), "m.b4").encode()
+-def ctxobs(r, cx, o):
+-    for i in range(NI): o[i] = r.gauss(0, 0.05)
+-    o[0] = 1; o[4 + cx] = 1.0
+-def life(sk_set, seed, best):
+-    sz = (ctypes.c_int * 1)(NM); sp = Spec(NI, 0, 1, ctypes.cast(sz, ctypes.POINTER(ctypes.c_int)))
+-    h = c.b4_create_spec(ctypes.byref(sp), b"cat=1,catX=2", seed); c.b4_set_explore(h, 0.25); sk = c.b4s_create(NI, sk_set.encode(), seed)
+-    r = random.Random(seed); o = (ctypes.c_float * NI)(); rew = 0.0; cx = 0; tot = 0; th = []
+-    for t in range(STEPS):
+-        done = (t % 100 == 99)
+-        if t % 5 == 0: cx = r.randrange(NC)
+-        ctxobs(r, cx, o); c.b4s_step(sk, h, o, rew, int(done))
+-        if (t + 1) % (STEPS // 3) == 0: th.append(c.b4s_count(sk, 24) - sum(th))
+-        if done: rew = 0.0; continue
+-        ch = c.b4_act_choice(h, 0); rew = (1.0 if ch == best[cx] else 0.0) + r.gauss(0, 0.3); tot += ch == best[cx]
+-    return h, sk, tot / STEPS, th
+-def alone(h, best):  # a copy of the mind, no library: how often its own choice is the best act of the situation
+-    c.b4_save_path(h, TMP); g = c.b4_load_path(TMP); c.b4_set_explore(g, 0.25); r = random.Random(9); o = (ctypes.c_float * NI)(); hit = 0
+-    for t in range(480):
+-        cx = (t // 5) % NC; ctxobs(r, cx, o); c.b4_step(g, o, 0.0, 0); hit += c.b4_act_choice(g, 0) == best[cx]
+-    c.b4_free(g); return hit / 480
+-rows = {}
+-for seed in SEEDS:
+-    rb = random.Random(100 + seed); best = rb.sample(range(NM), NC)
+-    for name, st in (("no sleep", "sel=1,skip=2:3,slpN=256" + EXTRA), ("pressure sleep", "sel=1,skip=2:3,slpN=256,slp=" + os.environ.get("SLP", "20") + EXTRA)):
+-        h, sk, sc, th = life(st, seed, best); a0 = alone(h, best); sl, dr = c.b4s_count(sk, 24), c.b4s_count(sk, 25); c.b4s_sleep(sk, h); a1 = alone(h, best)
+-        rows.setdefault(name, []).append((sc, a0, a1))
+-        print(f"seed {seed} {name}: with the library {sc:.2f}; the mind alone {a0:.2f}; after one more sleep {a1:.2f}; kinds {c.b4s_count(sk, 12)} sleeps in life {sl} (by thirds {th}) dreams {dr}")
+-m = lambda n, i: sum(x[i] for x in rows[n]) / len(rows[n])
+-d = [b[1] - a[1] for a, b in zip(rows["no sleep"], rows["pressure sleep"])]
+-ok = all(x > 0 for x in d) and sum(d) / len(d) >= 0.2 and m("pressure sleep", 0) >= m("no sleep", 0) - 0.03
+-print(f"MEAN no sleep: library {m('no sleep', 0):.2f} alone {m('no sleep', 1):.2f} (+1 sleep {m('no sleep', 2):.2f}) | pressure sleep: library {m('pressure sleep', 0):.2f} alone {m('pressure sleep', 1):.2f} (+1 sleep {m('pressure sleep', 2):.2f}) | {'PASS' if ok else 'FAIL'}")
+diff --git a/native/fight/rt_patch.py b/native/fight/rt_patch.py
+deleted file mode 100644
+index 5ea46e55..00000000
+--- a/native/fight/rt_patch.py
++++ /dev/null
+@@ -1,25 +0,0 @@
+-#!/usr/bin/env python3
+-# The real-time control's timing patch (native/findings/brain_v4_skill.md, 23.10): aiinterface/AIController.java with each player's processing time
+-# per frame counted (late past 16.67 ms), written to rt-p1.json / rt-p2.json in the game's directory at each round's end. usage: rt_patch.py FILE
+-import sys
+-p = sys.argv[1]; s = open(p).read()
+-a = "    	        this.ai.processing();\n"
+-assert a in s
+-s = s.replace(a, "    	        long rt0 = System.nanoTime(); this.ai.processing(); rtNote(System.nanoTime() - rt0);\n")
+-java = r'''    private long rtCalls, rtLate, rtMax, rtSum; private long[] rtHist = new long[8];   // patch (23.10): processing time per frame: under 4, 8, 12, 16.67, 25, 33, 50 ms, over
+-    private void rtNote(long ns) {
+-        double ms = ns / 1e6; rtCalls++; rtSum += ns; if (ns > rtMax) rtMax = ns; if (ms > 16.67) rtLate++;
+-        rtHist[ms < 4 ? 0 : ms < 8 ? 1 : ms < 12 ? 2 : ms < 16.67 ? 3 : ms < 25 ? 4 : ms < 33.3 ? 5 : ms < 50 ? 6 : 7]++;
+-    }
+-    private void rtWrite() {
+-        try (java.io.FileWriter w = new java.io.FileWriter("rt-" + (this.playerNumber ? "p1" : "p2") + ".json")) {
+-            w.write("{\"calls\": " + rtCalls + ", \"late\": " + rtLate + ", \"max_ms\": " + rtMax / 1e6 + ", \"mean_ms\": " + (rtCalls > 0 ? rtSum / 1e6 / rtCalls : 0) + ", \"hist\": " + java.util.Arrays.toString(rtHist) + "}\n");
+-        } catch (java.io.IOException e) { }
+-    }
+-    public Key input() {'''
+-assert "    public Key input() {" in s
+-s = s.replace("    public Key input() {", java, 1)
+-b = "            \tthis.ai.roundEnd(roundResult);"
+-assert b in s
+-s = s.replace(b, b + " rtWrite();", 1)
+-open(p, 'w').write(s)
+diff --git a/native/fight/run_continue.sh b/native/fight/run_continue.sh
+deleted file mode 100755
+index f65c9041..00000000
+--- a/native/fight/run_continue.sh
++++ /dev/null
+@@ -1,22 +0,0 @@
+-#!/bin/bash
+-# native/findings/brain_v4_skill.md, section 23.9, the rule skill-fight-continue: the kept mind lives one fight against a bot, its END state
+-# (mind and skill library, all of it) is saved, and a NEW fight (game seed + 100) begins from that exact state; side by side the control: a newborn.
+-# usage: run_continue.sh SEED ROUNDS BATCH MIND0 OPP
+-HERE="$(cd "$(dirname "$0")" && pwd)"; S=$1; R=$2; B=$3; M0=$4; OPP=$5; N="$HERE/.."; OUT="$N/results/fight/$B"; mkdir -p "$OUT"; S2=$((S + 100))
+-[ -s "$M0" ] || { echo "missing input $M0"; exit 66; }
+-cmake -S "$N" -B "$N/build" -DCMAKE_BUILD_TYPE=Release > /dev/null && cmake --build "$N/build" --target brain4_shared -j "${THREADS:-4}" | tail -1
+-if [ ! -x "${FICE_HOME:-$HOME/fightingice}/venv/bin/python" ] && [ "$(id -u)" = 0 ] && command -v apt-get > /dev/null; then DEBIAN_FRONTEND=noninteractive apt-get install -y -q python3-venv python3-pip curl unzip > /dev/null 2>&1; fi # (a fresh cloud machine: what the setup needs)
+-bash "$HERE/setup_fice.sh" > /tmp/setup_fice.log 2>&1 || { echo "run_continue: the game's setup failed:"; tail -5 /tmp/setup_fice.log; exit 3; }
+-bash "$HERE/setup_bots.sh"; G="${FICE_HOME:-$HOME/fightingice}/game/FightingICE7.1"
+-[ -f "$N/build/libbrain4.so" ] || { echo "run_continue: libbrain4.so was not built"; exit 2; }
+-[ -f "$G/data/ai/$OPP.jar" ] || [ -f "${FICE_HOME:-$HOME/fightingice}/bots/py/$OPP.py" ] || { echo "missing input the bot $OPP"; exit 66; }
+-[ $OPP = ERHEA_PI ] && export FICE_CP='data/ai/erhea_lib/*' FICE_MEM=3g
+-W="--set cat=1,catX=2 --moves wide --skill sel=1"; E1="$OUT/end-s$S.b4"; L1="$OUT/end-s$S.lib"
+-# life 1: the kept mind (as in 23.5), its end state saved; the same fight's game seed as the rule skill-fight-winner
+-FICE_ARGS="$W --keep-mind $M0 --save $E1 --skill-save $L1" FICE_TAG=kept bash "$HERE/run_batch.sh" $B $OPP $S $R fresh:a > /dev/null 2>&1
+-[ -s "$E1" ] && [ -s "$L1" ] || { echo "run_continue: life 1 left no end state"; exit 3; }
+-# life 2 (game seed + 100): from that exact state (cont) beside a newborn (the control)
+-FICE_ARGS="$W --keep-mind $E1 --keep-skill $L1" FICE_TAG=cont bash "$HERE/run_batch.sh" $B $OPP $S2 $R fresh:a > /dev/null 2>&1 & sleep 5
+-FICE_ARGS="$W" FICE_TAG=newb bash "$HERE/run_batch.sh" $B $OPP $S2 $R fresh:a > /dev/null 2>&1 & wait
+-for t in kept-$OPP-s$S cont-$OPP-s$S2 newb-$OPP-s$S2; do [ -s "$OUT/fresh-a-$t.jsonl" ] || { echo "run_continue: the life $t left no rounds"; exit 3; }; done
+-python3 "$HERE/fice_continue_verdict.py" "$OUT" $OPP $S
+diff --git a/native/fight/run_realtime.sh b/native/fight/run_realtime.sh
+deleted file mode 100755
+index d45f7693..00000000
+--- a/native/fight/run_realtime.sh
++++ /dev/null
+@@ -1,22 +0,0 @@
+-#!/bin/bash
+-# native/findings/brain_v4_skill.md, section 23.10, the rule skill-fight-realtime: the fight on the game's own clock (no --input-sync, 16.67 ms a frame),
+-# both players' time per frame counted (rt-p1.json ours, rt-p2.json the bot's; late = over 16.67 ms), 100 rounds a fight.
+-# Life 1 `newborn` (seed S) and then life 2 `second` (seed S + 100) from life 1's end mind AND library (all learned state carried), one after the other, one game at a time.
+-# usage: run_realtime.sh SEED ROUNDS BATCH OPP
+-HERE="$(cd "$(dirname "$0")" && pwd)"; S=$1; R=$2; B=$3; OPP=$4; N="$HERE/.."; OUT="$N/results/fight/$B"; mkdir -p "$OUT"; S2=$((S + 100)); H="${FICE_HOME:-$HOME/fightingice}"
+-cmake -S "$N" -B "$N/build" -DCMAKE_BUILD_TYPE=Release > /dev/null && cmake --build "$N/build" --target brain4_shared -j "${THREADS:-4}" | tail -1
+-if [ ! -x "${FICE_HOME:-$HOME/fightingice}/venv/bin/python" ] && [ "$(id -u)" = 0 ] && command -v apt-get > /dev/null; then DEBIAN_FRONTEND=noninteractive apt-get install -y -q python3-venv python3-pip curl unzip > /dev/null 2>&1; fi # (a fresh cloud machine: what the setup needs)
+-bash "$HERE/setup_fice.sh" > /tmp/setup_fice.log 2>&1 || { echo "run_realtime: the game's setup failed:"; tail -5 /tmp/setup_fice.log; exit 3; }
+-bash "$HERE/setup_bots.sh"; G="$H/game/FightingICE7.1"
+-[ -f "$N/build/libbrain4.so" ] || { echo "run_realtime: libbrain4.so was not built"; exit 2; }
+-[ -f "$G/data/ai/$OPP.jar" ] || [ -f "$H/bots/py/$OPP.py" ] || { echo "missing input the bot $OPP"; exit 66; }
+-[ $OPP = ERHEA_PI ] && export FICE_CP='data/ai/erhea_lib/*' FICE_MEM=3g
+-export FICE_REALTIME=1; W="--set cat=1,catX=2 --moves wide --skill sel=1"; E1="$OUT/end-s$S.b4"; L1="$OUT/end-s$S.lib"
+-nproc | sed 's/^/run_realtime: cores /'
+-FICE_ARGS="$W --save $E1 --skill-save $L1" FICE_TAG=newborn bash "$HERE/run_batch.sh" $B $OPP $S $R fresh:a > /dev/null 2>&1
+-cp "$H"/run/$B-fresh-a-newborn-$OPP-s$S/rt-p*.json "$OUT/" 2>/dev/null; for p in 1 2; do mv "$OUT/rt-p$p.json" "$OUT/rt-newborn-s$S-p$p.json" 2>/dev/null; done
+-[ -s "$E1" ] && [ -s "$L1" ] || { echo "run_realtime: life 1 left no end state"; exit 3; }
+-FICE_ARGS="$W --keep-mind $E1 --keep-skill $L1" FICE_TAG=second bash "$HERE/run_batch.sh" $B $OPP $S2 $R fresh:a > /dev/null 2>&1
+-cp "$H"/run/$B-fresh-a-second-$OPP-s$S2/rt-p*.json "$OUT/" 2>/dev/null; for p in 1 2; do mv "$OUT/rt-p$p.json" "$OUT/rt-second-s$S2-p$p.json" 2>/dev/null; done
+-for t in newborn-$OPP-s$S second-$OPP-s$S2; do [ -s "$OUT/fresh-a-$t.jsonl" ] || { echo "run_realtime: the life $t left no rounds"; exit 3; }; done
+-python3 "$HERE/fice_realtime_verdict.py" "$OUT" $OPP $S
+diff --git a/native/fight/run_series.sh b/native/fight/run_series.sh
+deleted file mode 100755
+index 58eba5e6..00000000
+--- a/native/fight/run_series.sh
++++ /dev/null
+@@ -1,27 +0,0 @@
+-#!/bin/bash
+-# native/findings/brain_v4_skill.md, section 23.6: a series of lives against one bot with the mind kept from life to life (KEEP of run_skill.sh; the
+-# library new each life), the arms side by side on one machine: tsW (the generic rule) and tsoW (the same, and the other fighter's acts and what
+-# they brought it told to the library: learning from the other, section 15). Life l has game seed SEED + 100 (l - 1).
+-# usage: run_series.sh SEED LIVES ROUNDS BATCH OPP [ARMS...]
+-HERE="$(cd "$(dirname "$0")" && pwd)"; S=$1; L=$2; R=$3; B=$4; OPP=$5; shift 5; ARMS="${*:-tsW tsoW}"; OUT="$HERE/../results/fight/$B"; mkdir -p "$OUT"
+-if [ ! -x "${FICE_HOME:-$HOME/fightingice}/venv/bin/python" ] && [ "$(id -u)" = 0 ] && command -v apt-get > /dev/null; then DEBIAN_FRONTEND=noninteractive apt-get install -y -q python3-venv python3-pip curl unzip > /dev/null 2>&1; fi
+-bash "$HERE/setup_fice.sh" > /tmp/setup_fice.log 2>&1 || { echo "run_series: the game's setup failed:"; tail -5 /tmp/setup_fice.log; exit 3; }
+-bash "$HERE/setup_bots.sh"; [ $OPP = ERHEA_PI ] && export FICE_CP='data/ai/erhea_lib/*' FICE_MEM=3g
+-for l in $(seq 1 $L); do s=$((S + 100 * (l - 1)))
+-  [ -s "$OUT/life$l-s$S.done" ] || { KEEP="$OUT/keep-s$S" bash "$HERE/run_skill.sh" $s $R $B $OPP $ARMS > "$OUT/life$l-s$S.out" 2>&1 
+-    for a in $ARMS; do for try in 1 2; do [ -s "$OUT/fresh-a-$a-$OPP-s$s.jsonl" ] && break; echo "run_series: life $l of $a did not start (the game did not answer); lived again alone"; KEEP="$OUT/keep-s$S" bash "$HERE/run_skill.sh" $s $R $B $OPP $a >> "$OUT/life$l-s$S.out" 2>&1; done
+-      [ -s "$OUT/fresh-a-$a-$OPP-s$s.jsonl" ] || { echo "run_series: life $l of $a left no rounds"; exit 3; }; done
+-    date > "$OUT/life$l-s$S.done"; }
+-done
+-python3 - "$OUT" $OPP $S $L $ARMS <<'PY'
+-import json, os, sys
+-D, opp, S, L = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); arms = sys.argv[5:]
+-print("| seed | arm | " + " | ".join("life %d" % l for l in range(1, L + 1)) + " |   (rounds won of the life's rounds, health a round)")
+-for a in arms:
+-    c = []
+-    for l in range(1, L + 1):
+-        p = f"{D}/fresh-a-{a}-{opp}-s{S + 100 * (l - 1)}.jsonl"
+-        r = [json.loads(x) for x in open(p)] if os.path.exists(p) else []
+-        c.append("%d of %d, %+.0f" % (sum(v["win"] > 0 for v in r), len(r), sum(v["diff"] for v in r) / len(r)) if r else "missing")
+-    print(f"| {S} | {a} | " + " | ".join(c) + " |")
+-PY
+diff --git a/native/fight/run_skill.sh b/native/fight/run_skill.sh
+index 03bbb77c..b0a08751 100755
+--- a/native/fight/run_skill.sh
++++ b/native/fight/run_skill.sh
+@@ -12,11 +12,7 @@ bash "$HERE/setup_fice.sh" > /tmp/setup_fice.log 2>&1 || { echo "run_skill: the
+ [ -f "$N/build/libbrain4.so" ] || { echo "run_skill: libbrain4.so was not built"; exit 2; }
+ for arm in $ARMS; do case $arm in cat) sk=;; sk1) sk="--skill kinds=1";; sk) sk="--skill 1";; ts1) sk="--skill sel=1,kinds=1";; ts) sk="--skill sel=1";;
+   catW) sk="--moves wide";; tsW) sk="--moves wide --skill sel=1";; tsoW) sk="--moves wide --skill sel=1 --watch saw";; tscW) sk="--moves wide --skill sel=1,ok=1,kinds=32 --watch other";; tsocW) sk="--moves wide --skill sel=1,ok=1,kinds=32 --watch saw";; # (section 17: every command of the game as the choice; the other fighter seen)
+-  stackW) sk="--moves wide --skill sel=1";; sleepW) sk="--moves wide --skill sel=1,slpN=256,slp=${SLP:-20}";; # (sleepW: stackW that sleeps by pressure: when enough that is NEW has gathered it consolidates the library into the mind at the next round's end; rule skill-fight-sleep)
+-  needW) sk="--moves wide --skill sel=1,need=1,kinds=${KINDS:-64}";; # (needW: stackW whose library grows by need: 16 coarse kinds, a kind split in two where the same act brings different things in its two parts, the pair worth least merged back when the room is full; rule skill-fight-need)
+-  growW) sk="--moves wide --skill sel=1,kinds=256,inh=8";; # (brain_v4_stack.md: tsW's settings under another name, and the library that grows; with KEEPLIB naming them, their library is kept from fight to fight too)
+   tso) sk="--skill sel=1 --watch saw";; tsoc) sk="--skill sel=1,ok=1,kinds=17 --watch saw";; *) sk="--skill $arm";; esac
+-  [ -n "$KEEP" ] && { [ -s "$KEEP.$arm.b4" ] && sk="$sk --keep-mind $KEEP.$arm.b4"; sk="$sk --save $KEEP.$arm.b4"; }
+-  [ -n "$KEEP" ] && case " $KEEPLIB " in *" $arm "*) [ -s "$KEEP.$arm.lib" ] && sk="$sk --keep-skill $KEEP.$arm.lib"; sk="$sk --skill-save $KEEP.$arm.lib";; esac # (KEEPLIB="arm arm": those arms' library carries as the mind does: nothing of the brain is reset between fights) # (the rule skill-fight-keep: the mind carries from fight to fight, the library begins anew)
++  [ -n "$KEEP" ] && { [ -s "$KEEP.$arm.b4" ] && sk="$sk --keep-mind $KEEP.$arm.b4"; sk="$sk --save $KEEP.$arm.b4"; } # (the rule skill-fight-keep: the mind carries from fight to fight, the library begins anew)
+   FICE_ARGS="--set cat=1,catX=2 $sk" FICE_TAG=$(echo $arm | tr -c 'A-Za-z0-9\n' '_') bash "$HERE/run_batch.sh" $B $OPP $S $R fresh:a > /dev/null 2>&1 & sleep 5; done; wait
+ grep -h LIFE "$HERE/../results/fight/$B"/*-${OPP}-s$S.log || { echo "run_skill: no life was lived (is the game set up on this machine? setup_fice.sh)"; exit 3; }
+diff --git a/native/fight/run_sleep.sh b/native/fight/run_sleep.sh
+deleted file mode 100755
+index d41aa0f6..00000000
+--- a/native/fight/run_sleep.sh
++++ /dev/null
+@@ -1,13 +0,0 @@
+-#!/bin/bash
+-# native/findings/brain_v4_stack.md, the rule skill-fight-sleep: LIVES fights of ROUNDS rounds against one bot, nothing of the brain reset between
+-# fights, two arms side by side on one machine: stackW (no sleep) and sleepW (the same, sleeping by pressure: slpN=256, slp=20). After the last
+-# fight each arm's MIND ALONE (its kept mind, no library) fights ALONE_ROUNDS rounds more (game seed SEED + 900): what of the library the sleep
+-# wrote into the weights. EXTRA arms (as needW, the rule skill-fight-need) fight beside them, each read as a pair against stackW.
+-# usage: run_sleep.sh SEED LIVES ROUNDS BATCH OPP [ALONE_ROUNDS] [EXTRA ARMS...]
+-HERE="$(cd "$(dirname "$0")" && pwd)"; S=$1; L=$2; R=$3; B=$4; OPP=$5; AR=${6:-30}; shift 6 2>/dev/null || shift $#; EXTRA="$*"; OUT="$HERE/../results/fight/$B"
+-bash "$HERE/run_stack.sh" $S $L $R $B $OPP stackW sleepW $EXTRA || exit $?
+-[ $OPP = ERHEA_PI ] && export FICE_CP='data/ai/erhea_lib/*' FICE_MEM=3g
+-for a in stackW sleepW; do cp "$OUT/keep-s$S.$a.b4" "$OUT/alone-s$S.$a.b4" || exit 3
+-  FICE_ARGS="--set cat=1,catX=2 --moves wide --keep-mind $OUT/alone-s$S.$a.b4" FICE_TAG=alone_$a bash "$HERE/run_batch.sh" $B $OPP $((S + 900)) $AR fresh:a > /dev/null 2>&1 & sleep 5; done; wait
+-python3 "$HERE/fice_sleep_verdict.py" "$OUT" $OPP $L $S
+-for a in $EXTRA; do python3 "$HERE/fice_sleep_verdict.py" "$OUT" $OPP $L $S stackW $a; done
+diff --git a/native/fight/run_stack.sh b/native/fight/run_stack.sh
+deleted file mode 100755
+index ca66665b..00000000
+--- a/native/fight/run_stack.sh
++++ /dev/null
+@@ -1,11 +0,0 @@
+-#!/bin/bash
+-# native/findings/brain_v4_stack.md, the rule skill-fight-stack: LIVES lives of ROUNDS rounds against one bot, arms side by side on one machine:
+-#   tsW     the version before (the mind kept from fight to fight, the library new each fight: run_series.sh as in 23.6)
+-#   stackW  nothing reset between fights: the mind and the library both go on from the fight's end
+-#   sleepW  stackW that sleeps by pressure (slpN=256, slp=20: b4s_sleep, imitation of the sure skills into the mind's weights; rule skill-fight-sleep)
+-#   needW   stackW whose library grows by need (need=1, kinds=64; rule skill-fight-need)
+-#   growW   stackW with a library that grows by need (kinds=256, a new kind inheriting the nearest's records: inh=8)
+-# usage: run_stack.sh SEED LIVES ROUNDS BATCH OPP [ARMS...]
+-HERE="$(cd "$(dirname "$0")" && pwd)"; S=$1; L=$2; R=$3; B=$4; OPP=$5; shift 5; ARMS="${*:-tsW stackW growW}"
+-KEEPLIB="stackW growW sleepW needW" bash "$HERE/run_series.sh" $S $L $R $B $OPP $ARMS || exit $?
+-python3 "$HERE/fice_stack_verdict.py" "$HERE/../results/fight/$B" $OPP $L $S $ARMS
+diff --git a/native/fight/run_stackprobe.sh b/native/fight/run_stackprobe.sh
+deleted file mode 100755
+index be5c4f75..00000000
+--- a/native/fight/run_stackprobe.sh
++++ /dev/null
+@@ -1,16 +0,0 @@
+-#!/bin/bash
+-# native/findings/brain_v4_stack.md, probe 2: what of a fight's end state carries. From one saved end (mind END.b4, library END.lib) the next fight
+-# against the same bot begins four ways, one game at a time (a small laptop): both (mind and library), mind (a new library), lib (a newborn mind,
+-# the old library), newb (nothing). usage: run_stackprobe.sh END_PREFIX SEED ROUNDS BATCH OPP [ARMS...]
+-HERE="$(cd "$(dirname "$0")" && pwd)"; E=$1; S=$2; R=$3; B=$4; OPP=$5; shift 5; ARMS="${*:-both mind lib newb}"
+-W="--set cat=1,catX=2 --moves wide"
+-for a in $ARMS; do case $a in both) x="--keep-mind $E.b4 --keep-skill $E.lib";; mind) x="--keep-mind $E.b4 --skill sel=1";; lib) x="--keep-skill $E.lib";; newb) x="--skill sel=1";; esac
+-  FICE_ARGS="$W $x" FICE_TAG=$a bash "$HERE/run_batch.sh" $B $OPP $S $R fresh:a > /dev/null 2>&1; done
+-python3 - "$HERE/../results/fight/$B" $OPP $S $ARMS <<'PY'
+-import json, os, sys
+-D, opp, S = sys.argv[1:4]
+-for a in sys.argv[4:]:
+-    p = f"{D}/fresh-a-{a}-{opp}-s{S}.jsonl"; r = [json.loads(x) for x in open(p)] if os.path.exists(p) else []
+-    m = lambda q: sum(v["diff"] for v in q) / max(1, len(q))
+-    print(f"STACKPROBE {opp} s{S} {a}: rounds {len(r)} first10 {m(r[:10]):+.0f} all {m(r):+.0f} won {sum(v['win'] > 0 for v in r)}")
+-PY
+diff --git a/native/fight/setup_fice.sh b/native/fight/setup_fice.sh
+index b483c176..f3637a9b 100755
+--- a/native/fight/setup_fice.sh
++++ b/native/fight/setup_fice.sh
+@@ -29,12 +29,6 @@ if [ ! -f "$H/patch/classes/service/SocketStream.class" ]; then
+   grep -q "patch: the stream" "$H/patch/src/service/SocketStream.java" || { echo "setup_fice: the patch did not apply"; exit 1; }
+   "$H/jdk/bin/javac" -nowarn -cp "$G/FightingICE.jar:$G/lib/*" -d "$H/patch/classes" "$H/patch/src/service/SocketStream.java"
+ fi
+-if [ ! -f "$H/patch/rt/classes/aiinterface/AIController.class" ]; then  # the real-time control (section 23.10): each player's processing time per frame, counted late past 16.67 ms (rt-p1.json, rt-p2.json in the game's directory); used only when FICE_REALTIME is set
+-  echo "setup_fice: the timing patch"; mkdir -p "$H/patch/rt/src/aiinterface" "$H/patch/rt/classes"
+-  curl -fsSL -o "$H/patch/rt/src/aiinterface/AIController.java" "https://raw.githubusercontent.com/TeamFightingICE/FightingICE/188fca0c13151b559ec3a4ca60b90a9b7efb6cc3/src/aiinterface/AIController.java"
+-  python3 "$(dirname "$0")/rt_patch.py" "$H/patch/rt/src/aiinterface/AIController.java"
+-  grep -q rtNote "$H/patch/rt/src/aiinterface/AIController.java" && "$H/jdk/bin/javac" -nowarn -cp "$G/FightingICE.jar:$G/lib/*" -d "$H/patch/rt/classes" "$H/patch/rt/src/aiinterface/AIController.java" || { echo "setup_fice: the timing patch failed"; exit 1; }
+-fi
+ if [ ! -f "$G/data/ai/MctsAi23i.jar" ]; then  # the 2023 competition's baseline bot: source only; one stale @Override (an old interface's stub) taken out so that it compiles against 7.1
+   echo "setup_fice: MctsAi23i"; rm -rf "$H/mcts23i"; mkdir -p "$H/mcts23i/src" "$H/mcts23i/out"; B="https://raw.githubusercontent.com/TeamFightingICE/MctsAi23i/b05afc13f6b0815ff154d19ca7e76c99c172799b/src"
+   curl -fsSL -o "$H/mcts23i/src/MctsAi23i.java" "$B/MctsAi23i.java"; curl -fsSL -o "$H/mcts23i/src/Node.java" "$B/Node.java"
+diff --git a/native/src/brain4.c b/native/src/brain4.c
+index 6d194956..5fca99b0 100644
+--- a/native/src/brain4.c
++++ b/native/src/brain4.c
+@@ -121,13 +121,6 @@ void b4_set_genes(B4 *b, const float *g) { b->set = b4_genes_learn(b->base, g);
+ const float *b4_step(B4 *b, const float *obs, float reward, int done) {
+   b4_feed(b, obs, (double)reward, done != 0, done != 0, (double)b->explore, &b->rng, 0, NULL); b4_run(b); return done ? NULL : b->k.out;
+ }
+-// Imitation (brain4_kern.h, mode 2): what it is fed for a thought is put back after, so its life goes on as if nothing had been asked.
+-void b4_imitate(B4 *b, const float *x, uint32_t mask, const double *val, const float *prevAct, double weight) {
+-  b4_host(b); const B4K *k = &b->k; float *in = b->k.in; const int nx = b->set.tr > 0 ? b->set.nx : B4_NI; float *keep = malloc(sizeof(float) * (size_t)B4I_N); if (!keep) return; memcpy(keep, in, sizeof(float) * (size_t)B4I_N);
+-  memcpy(in + B4I_X, x, sizeof(float) * (size_t)nx);
+-  for (int o = 0; o < B4_NO; o++) { const int drv = val && o < 32 && (mask >> o & 1u); in[B4I_XI + o] = prevAct ? prevAct[o] : 0.f; in[B4I_DRV_ON + o] = drv ? 1.f : 0.f; in[B4I_DRV + o] = drv ? (float)val[o] : 0.f; }
+-  in[B4I_SEED] = 0; in[B4I_R] = (float)weight; in[B4I_SIG] = b->explore * b->set.noise; in[B4I_TERM] = mask == 0 ? 1.f : 0.f; in[B4I_MODE] = 2.f;
+-  b4_run(b); memcpy(in, keep, sizeof(float) * (size_t)B4I_N); free(keep); }
+ int b4_credit(B4 *b, int back, float r) { b4_host(b); const B4K *k = &b->k; const int fill = (int)k->hdr[B4H_FILL]; if (back < 1 || back >= fill) return 0; k->win[b4k_entry(k, fill - 1 - back, fill) * k->WS + B4W_R] += r; return 1; }
+ int b4_choice(const B4 *b, int first, int n) { int best = first; for (int o = first + 1; o < first + n && o < b->set.no; o++) if (b->k.out[o] > b->k.out[best]) best = o; return best - first; }
+ int b4_obs_dim(const B4 *b) { return b->set.tr > 0 ? b->set.nx : b->set.ni; }
+diff --git a/native/src/brain4.h b/native/src/brain4.h
+index 82a3b8e2..200f379a 100644
+--- a/native/src/brain4.h
++++ b/native/src/brain4.h
+@@ -59,11 +59,6 @@ int b4_obs_dim(const B4 *b); int b4_act_dim(const B4 *b);
+ // the last; the last act's own outcome is b4_step's reward). It is put where that act's outcome is kept in the window it learns
+ // over, so every learning step from now on credits that act directly. 0 if that thought has left the window (B4Set T) or back < 1.
+ int b4_credit(B4 *b, int back, float r);
+-// Imitation: on the senses x, make the act given (driveMask, driveVal, as b4_feed's) likelier by a direct step of the policy, times weight
+-// (in the advantage's units, 5 at most; under 0, down to -1: less likely). prevAct: what it did before (b4_act_dim floats; NULL: nothing).
+-// driveMask 0: no act; every choice is drawn toward even chances on x instead (what is not known there stays open).
+-// Not a thought of its life: its window, state, value and models are untouched. For a sleep that writes stored acts into the weights.
+-void b4_imitate(B4 *b, const float *x, uint32_t driveMask, const double *driveVal, const float *prevAct, double weight);
+ float b4_value(const B4 *b);                   // what it expects to feel from here on, against what it usually feels
+ float b4_surprise(const B4 *b);                // its last error predicting its senses
+ void b4_set_explore(B4 *b, float sigma);       // how widely b4_step's acts are drawn round what it means to do (0.25 at first; 0: none)
+diff --git a/native/src/brain4_kern.h b/native/src/brain4_kern.h
+index 711f38b9..f53cea13 100644
+--- a/native/src/brain4_kern.h
++++ b/native/src/brain4_kern.h
+@@ -338,7 +338,6 @@ typedef struct B4K { // one brain's memory, as the kernel sees it
+   float *silS, *silB; // self-imitation (B4Set sil; both kept): each kept stretch's score (0: an empty place), then thoughts since a window was last scored, stretches lived again, and the place the window goes to now (working); the stretches, each a window and where its ring stood
+   float *sgain; // each sense's gain on its links into the core, as a logarithm (B4Set gainK; NI; kept)
+   float *fgS, *sdmuF; // each expert's gate (B4_FGS; kept, the last of what a mind keeps), and learning's working: the policy gradient at the fast links (none in a thought they did not act in)
+-  float *imW; // an imitation step's one thought (mode 2), laid out as a window's row; working
+   float *sPc; // choices as draws (B4Set cat), working: each window thought's chances of every option (rows T to T + 2: the draw it makes, and an imagined draw and its chances), then each thought's ratio of the chance of what it chose now to then, then how far each thought's own outcome fell short of what was expected there (in the usual spreads; 0 where it did not)
+   int E; float *exS, *sdmuE, *wEx, *zqA;            // experts: how many it has room for; each one's own numbers (B4_EXS; kept); learning's working: each thought's policy gradient laid out by expert, and which expert made each thought
+ } B4K;
+@@ -363,7 +362,7 @@ B4_FN int b4_layout(B4K *k, B4Set s, float *blk) {
+   B4_TAKE(nzI, B4_DI) B4_TAKE(nzV, B4_DI) B4_TAKE(nzN, 4) B4_TAKE(perr, B4_NI) B4_TAKE(pl, B4_NI + 4) B4_TAKE(ak, B4_NO) B4_TAKE(lanes, B4_LANES)
+   B4_TAKE(imX, B4_NI) B4_TAKE(imA, B4_NO) B4_TAKE(imBase, B4_NI) B4_TAKE(imSc, B4_PLAN_MAX + 4) B4_TAKE(imM, B4_PLAN_MAX * B4_NO) B4_TAKE(zz, s.Z) B4_TAKE(dza, s.Z) B4_TAKE(epD, s.ep + 1) B4_TAKE(epWt, s.ep + 1) B4_TAKE(sAdv, T + 2) B4_TAKE(imU, B4_PLAN_MAX)
+   B4_TAKE(wU, (T + 1) * B4_DI) B4_TAKE(wGX, (T + 1) * 3 * H) B4_TAKE(wSm, (T + 1) * B4_NO) B4_TAKE(wSv, T + 1) B4_TAKE(sh, (T + 2) * H) B4_TAKE(wA, T * B4_NO) B4_TAKE(zzA, T * s.Z) B4_TAKE(dzaA, T * s.Z) B4_TAKE(perrA, T * B4_NI) B4_TAKE(pqA, T * B4_NI)
+-  B4_TAKE(geR, T + 1) B4_TAKE(gU, T + 1) B4_TAKE(dgxA, T * 3 * H) B4_TAKE(dghA, T * 3 * H) B4_TAKE(d0, T * H) B4_TAKE(sLp, T + 1) B4_TAKE(sCf, T + 1) B4_TAKE(sOp, T + 1) B4_TAKE(one, 1) B4_TAKE(wPre, B4_DI) B4_TAKE(lanes2, B4_LANES) B4_TAKE(lanes3, B4_LANES) B4_TAKE(ng, 4) B4_TAKE(uo, H) B4_TAKE(sdmuE, E > 1 ? T * E * B4_NO : T * B4_NO) B4_TAKE(wEx, T + 2) B4_TAKE(zqA, T * s.Z) B4_TAKE(sdmuF, E > 1 ? T * E * B4_NO : 0) B4_TAKE(sPc, s.cat > 0 ? (T + 3) * B4_NO + 2 * (T + 2) : 0) B4_TAKE(imW, k->WS)
++  B4_TAKE(geR, T + 1) B4_TAKE(gU, T + 1) B4_TAKE(dgxA, T * 3 * H) B4_TAKE(dghA, T * 3 * H) B4_TAKE(d0, T * H) B4_TAKE(sLp, T + 1) B4_TAKE(sCf, T + 1) B4_TAKE(sOp, T + 1) B4_TAKE(one, 1) B4_TAKE(wPre, B4_DI) B4_TAKE(lanes2, B4_LANES) B4_TAKE(lanes3, B4_LANES) B4_TAKE(ng, 4) B4_TAKE(uo, H) B4_TAKE(sdmuE, E > 1 ? T * E * B4_NO : T * B4_NO) B4_TAKE(wEx, T + 2) B4_TAKE(zqA, T * s.Z) B4_TAKE(sdmuF, E > 1 ? T * E * B4_NO : 0) B4_TAKE(sPc, s.cat > 0 ? (T + 3) * B4_NO + 2 * (T + 2) : 0)
+ #undef B4_TAKE
+   return q;
+ }
+@@ -556,7 +555,7 @@ B4_FN void b4k_prune(const B4K *k, int off, int R, int C, const float *preR, con
+ // one pass and written once (b4k_mm), not added to at every thought.
+ B4_FN void b4k_learn(const B4K *k, float *win, int pos, int n, const float *xNow, int rp) {
+   const int H = k->s.H, H3 = 3 * H, WS = k->WS, P = k->P, Z = k->s.Z, HA = H + B4_NO; const float *th = k->th; float *g = k->g;
+-  if (n < 2 && rp != 3) return;
++  if (n < 2) return;
+   float *U = k->wU, *SH = k->sh, *AC = k->wA; const float inv = 1.f / (float)n; const int E = k->E, EN = E * B4_NO; const float *SE = E > 1 ? k->sdmuE : k->sdmu;
+   // the window laid out in rows: what the core was fed at each thought (row n: now), the acts, and the state it starts from
+   B4_PAR(i, P) g[i] = 0;
+@@ -607,8 +606,6 @@ B4_FN void b4k_learn(const B4K *k, float *win, int pos, int n, const float *xNow
+     if (rp == 2) { float R = 0; // self-imitation (B4Set sil): the return that really followed each thought inside the stretch, against what it expects there now
+       for (int j = n - 1; j >= 0; j--) { const float *e = win + b4k_at(k, pos, j, n) * WS; R = (e[B4W_R] - rbar) + (e[B4W_TERM] != 0 ? 0.f : gam * R); float gp = R - k->sV[j]; if (gp < 0) gp = 0;
+         float an = gp * scale; if (an > 5.f) an = 5.f; k->sdV[j] = -k->s.cVal * k->s.silV * gp * inv; k->sAdv[j] = an; k->sOp[j] = 0; k->sCf[j] = -k->s.silW * an; } }
+-    if (rp == 3) { // imitation (b4k_step's mode 2): the act given is made likelier on the senses given, by the weight given (in the advantage's units; under 0: less likely); nothing else learns from it
+-      for (int j = 0; j < n; j++) { float w = win[b4k_at(k, pos, j, n) * WS + B4W_R]; w = w > 5.f ? 5.f : w < -1.f ? -1.f : w; k->sdV[j] = 0; k->sAdv[j] = w; k->sOp[j] = 0; k->sCf[j] = -w; } }
+     // episodes: a thought about to leave the window whose outcome was far from expected is kept whole (over the oldest kept)
+     if (k->s.ep > 0 && n == k->s.T && !rp) for (int j = 0; j < (k->s.every > 0 ? k->s.every : 1) && j < n; j++) { const float an = k->sAdv[j]; if ((an < 0 ? -an : an) < k->s.epSal) continue;
+       const float *e = win + b4k_at(k, pos, j, n) * WS; const int at = (int)k->hdr[B4H_EPPOS]; float *q = k->ep + at * B4_EPW;
+@@ -622,28 +619,28 @@ B4_FN void b4k_learn(const B4K *k, float *win, int pos, int n, const float *xNow
+   const int nS = (int)k->pl[B4_NI];
+   B4_PAR(e, n * B4_NO) { const int j = e / B4_NO, o = e - j * B4_NO; const float *w = win + b4k_at(k, pos, j, n) * WS; const float mu = k->smu[e]; float s2 = w[B4W_SIG] * w[B4W_SIG]; if (s2 < 1e-4f) s2 = 1e-4f;
+     if (b4k_cat(k, o)) { const float sc = (w[B4W_M + o] - k->sPc[e]) / b4k_tau(k, w[B4W_SIG], b4k_cat_n(k, o)); // a choice's option: the slope of the logarithm of the chance of what it chose
+-      k->sdmu[e] = !rp ? (k->sCf[j] * sc + k->s.cMu * mu + 2.f * k->s.ent * (k->s.catO * ((1.f + k->s.ext * (k->sAdv[j] < 0 ? -k->sAdv[j] : 0.f)) + k->s.disO * k->hdr[B4H_AROUSAL]) + (w[B4W_M + o] > 0.5f ? k->s.catX * k->s.ext * k->sPc[(k->s.T + 3) * B4_NO + k->s.T + 2 + j] : 0.f)) * b4k_cat_open(k, o, k->sPc[e])) * inv : rp == 2 || (rp == 3 && w[B4W_MU + o] != 0) ? k->sCf[j] * sc * inv : 0.f; }
++      k->sdmu[e] = !rp ? (k->sCf[j] * sc + k->s.cMu * mu + 2.f * k->s.ent * (k->s.catO * ((1.f + k->s.ext * (k->sAdv[j] < 0 ? -k->sAdv[j] : 0.f)) + k->s.disO * k->hdr[B4H_AROUSAL]) + (w[B4W_M + o] > 0.5f ? k->s.catX * k->s.ext * k->sPc[(k->s.T + 3) * B4_NO + k->s.T + 2 + j] : 0.f)) * b4k_cat_open(k, o, k->sPc[e])) * inv : rp == 2 ? k->sCf[j] * sc * inv : 0.f; }
+     else
+-    k->sdmu[e] = k->on[o] != 0 && !rp ? (k->sCf[j] * (w[B4W_M + o] - mu) / s2 + k->s.cMu * mu + k->sOp[j] * b4_tanh(mu)) * inv : k->on[o] != 0 && (rp == 2 || (rp == 3 && w[B4W_MU + o] != 0)) ? k->sCf[j] * (w[B4W_M + o] - mu) / s2 * inv : 0.f; }
++    k->sdmu[e] = k->on[o] != 0 && !rp ? (k->sCf[j] * (w[B4W_M + o] - mu) / s2 + k->s.cMu * mu + k->sOp[j] * b4_tanh(mu)) * inv : k->on[o] != 0 && rp == 2 ? k->sCf[j] * (w[B4W_M + o] - mu) / s2 * inv : 0.f; }
+   // what it predicted at each thought, from the state after it and the act: the imagination layer's units, then what the act brought
+   // (felt at the next thought) and how each sense changed by the next thought; each error, in units of the sense's usual change
+   B4_PAR(e, n * Z) { const int j = e / Z, i = e - j * Z; const float *w = th + k->oWz + i * HA, *a = AC + j * B4_NO; float acc = th[k->oBz + i] + b4_dot(w, SH + (j + 1) * H, H); for (int o = 0; o < B4_NO; o++) if (k->on[o] != 0) acc += w[H + o] * a[o]; k->zzA[e] = b4_tanh(acc); }
+   B4_SYNC;
+   B4_PAR(j, n) { const float *wr = th + k->oWr, *a = AC + j * B4_NO; float p = th[k->oBr] + b4_dot(wr, SH + (j + 1) * H, H); for (int o = 0; o < B4_NO; o++) if (k->on[o] != 0) p += wr[H + o] * a[o]; p += b4_dot(th + k->oWrz, k->zzA + j * Z, Z);
+-    const float er = p - (k->s.qT ? k->sAdv[j] : win[b4k_at(k, pos, j, n) * WS + B4W_R]); k->geR[j] = rp >= 2 ? 0.f : k->s.cRew * er * inv; if (j == n - 1 && !rp) { k->out[B4O_RERR] = er;
++    const float er = p - (k->s.qT ? k->sAdv[j] : win[b4k_at(k, pos, j, n) * WS + B4W_R]); k->geR[j] = rp == 2 ? 0.f : k->s.cRew * er * inv; if (j == n - 1 && !rp) { k->out[B4O_RERR] = er;
+       if (k->s.qT && k->hdr[B4H_ENDED] == 0) { const float an = k->sAdv[j]; // its trust in the model: has what it predicted of the act just made (never yet learned from) gone with how it turned out?
+         k->hdr[B4H_CAD] += 0.02f * (p * an - k->hdr[B4H_CAD]); k->hdr[B4H_CAA] += 0.02f * (p * p - k->hdr[B4H_CAA]); k->hdr[B4H_CDD] += 0.02f * (an * an - k->hdr[B4H_CDD]);
+         float tr = k->hdr[B4H_CAD] / sqrtf(k->hdr[B4H_CAA] * k->hdr[B4H_CDD] + 1e-12f); tr = tr < 0 ? 0.f : tr > 1.f ? 1.f : tr; k->hdr[B4H_TRUST] = tr; } } }
+   B4_PAR(e, n * nS) { const int j = e / nS, s = (int)k->pl[e - j * nS]; const float *w = th + k->oWp + s * HA, *a = AC + j * B4_NO; float p = th[k->oBp + s] + b4_dot(w, SH + (j + 1) * H, H); for (int o = 0; o < B4_NO; o++) if (k->on[o] != 0) p += w[H + o] * a[o]; p += b4_dot(th + k->oWpz + s * Z, k->zzA + j * Z, Z);
+-    const float df = p - (U[(j + 1) * B4_DI + s] - U[j * B4_DI + s]), err = win[b4k_at(k, pos, j, n) * WS + B4W_PAD] != 0 ? 0.f : df / (k->sdv[s] + 0.01f); k->perrA[j * B4_NI + s] = rp >= 2 ? 0.f : k->s.cPred * err / (float)(nS * n); k->pqA[j * B4_NI + s] = err * df; }
++    const float df = p - (U[(j + 1) * B4_DI + s] - U[j * B4_DI + s]), err = win[b4k_at(k, pos, j, n) * WS + B4W_PAD] != 0 ? 0.f : df / (k->sdv[s] + 0.01f); k->perrA[j * B4_NI + s] = rp == 2 ? 0.f : k->s.cPred * err / (float)(nS * n); k->pqA[j * B4_NI + s] = err * df; }
+   B4_SYNC;
+-  if (k->s.qT && k->s.qA != 0 && (!rp || k->s.qR) && rp < 2) { // each act's mean, moved up the slope of what the model says the act is worth there (at the act it would usually make)
++  if (k->s.qT && k->s.qA != 0 && (!rp || k->s.qR) && rp != 2) { // each act's mean, moved up the slope of what the model says the act is worth there (at the act it would usually make)
+     B4_PAR(e, n * Z) { const int j = e / Z, i = e - j * Z; const float *w = th + k->oWz + i * HA; float acc = th[k->oBz + i] + b4_dot(w, SH + (j + 1) * H, H); for (int o = 0; o < B4_NO; o++) if (k->on[o] != 0) acc += w[H + o] * b4_tanh(k->smu[j * B4_NO + o]); const float zq = b4_tanh(acc); k->zqA[e] = th[k->oWrz + i] * (1.f - zq * zq); }
+     B4_SYNC;
+     B4_PAR(e, n * B4_NO) { const int j = e / B4_NO, o = e - j * B4_NO; if (k->on[o] != 0 && !b4k_cat(k, o)) { float d = th[k->oWr + H + o]; for (int i = 0; i < Z; i++) d += k->zqA[j * Z + i] * th[k->oWz + i * HA + H + o]; k->sdmu[e] -= (k->s.qA * k->hdr[B4H_TRUST]) * d * inv; } }
+     B4_SYNC; }
+   B4_PAR(j, n) { float pe = 0; for (int q = 0; q < nS; q++) pe += k->pqA[j * B4_NI + (int)k->pl[q]]; pe = nS ? pe / (float)nS : 0.f; if (j == n - 1 && !rp) k->out[B4O_PERR] = pe; if (pe > 10.f) pe = 10.f; // its doubt: it learns to predict its own error predicting the senses (from the imagination layer as it stands: this teaches only the doubt's own weights)
+-    k->gU[j] = rp >= 2 ? 0.f : k->s.cUnc * ((th[k->oBu] + b4_dot(th + k->oWu, k->zzA + j * Z, Z)) - pe) * inv; }
++    k->gU[j] = rp == 2 ? 0.f : k->s.cUnc * ((th[k->oBu] + b4_dot(th + k->oWu, k->zzA + j * Z, Z)) - pe) * inv; }
+   // back: first what reaches each thought's imagination units and its state from that thought's own heads (for every thought at once),
+   // then through the core, from the last thought to the first
+   b4k_mm(k->dzaA, Z, n, Z, k->perrA, 1, B4_NI, th + k->oWpz, Z, B4_NI, 0, (const float *)0);
+@@ -950,25 +947,6 @@ B4_FN void b4k_experts(const B4K *k) {
+ // One thought: take in what the last act brought, learn, then act on what it senses now.
+ B4_FN void b4k_step(const B4K *k) {
+   const int H = k->s.H, T = k->s.T, WS = k->WS; const int fill = (int)k->hdr[B4H_FILL], mode = (int)k->in[B4I_MODE], ended = k->hdr[B4H_ENDED] != 0; const float *th = k->th;
+-  // Imitation (mode 2; brain4.h b4_imitate): not a thought of its life. On the senses given, in the state it is in, the act given (as a
+-  // drive) is made likelier by a direct step of the policy (for a choice: the slope of the logarithm of that option's chance, so the
+-  // other options fall as it rises), times the weight given in the reward's place. The window, its state, its value and its models
+-  // are left as they are. What it did before (for the core's input) is given in the noise's place.
+-  // With no act given and the end's flag set, every choice is drawn toward even chances instead (what is not known stays open).
+-  if (mode == 2) { float *e = k->imW;
+-    B4_PAR(i, WS) e[i] = i < B4_NI ? k->in[B4I_X + i] : i >= B4W_HIN ? k->h[i - B4W_HIN] : 0.f;
+-    B4_SYNC;
+-    B4_SEQ { for (int o = 0; o < B4_NO; o++) { const int on = k->in[B4I_DRV_ON + o] != 0; float m = 0, a = 0, d = 0;
+-        if (b4k_cat(k, o)) { int lo = o, hi = o, take = -1; while (lo > 0 && k->on[lo - 1] == k->on[o]) lo--; while (hi + 1 < B4_NO && k->on[hi + 1] == k->on[o]) hi++;
+-          for (int q = lo; q <= hi; q++) if (k->in[B4I_DRV_ON + q] != 0 && (take < 0 || k->in[B4I_DRV + q] > k->in[B4I_DRV + take])) take = q;
+-          d = take >= 0 ? 1.f : 0.f; m = take == o ? 1.f : 0.f; a = take < 0 ? 0.f : m > 0.5f ? 1.f : -1.f;
+-          if (take < 0 && k->in[B4I_TERM] != 0) { d = 1.f; m = 1.f / (float)(hi - lo + 1); } } // (no act given, and asked to keep open: the choice is drawn toward even chances)
+-        else if (k->on[o] != 0 && on) { a = k->in[B4I_DRV + o]; a = a > 0.999f ? 0.999f : a < -0.999f ? -0.999f : a; m = 0.5f * logf((1.f + a) / (1.f - a)); d = 1.f; }
+-        e[B4W_M + o] = m; e[B4W_MU + o] = d; /* (in this row: whether the output was given) */ e[B4W_A + o] = a; e[B4W_AP + o] = k->in[B4I_XI + o]; }
+-      e[B4W_R] = k->in[B4I_R]; e[B4W_SIG] = k->in[B4I_SIG]; e[B4W_TERM] = 1.f; e[B4W_PAD] = 1.f; e[B4W_EX] = k->E > 1 ? k->hdr[B4H_EXCUR] + (k->s.fg > 0 && !b4k_fg_on(k, (int)k->hdr[B4H_EXCUR]) ? 0.5f : 0.f) : k->s.fg > 0 ? k->hdr[B4H_FG] : 0.f; }
+-    B4_SYNC;
+-    b4k_learn(k, e, 1, 1, k->in + B4I_X, 3);
+-    return; }
+   // After an end, a new episode: the thought before this one keeps the outcome and the end it was given, and is marked (B4W_PAD) so
+   // that the senses that follow it, which are another episode's, are not what it should have predicted.
+   B4_SEQ { if (fill > 0 && ended) { k->win[b4k_entry(k, fill - 1, fill) * WS + B4W_PAD] = 1.f; }
+diff --git a/native/src/brain4_skill.c b/native/src/brain4_skill.c
+index 89bae99a..2410bf57 100644
+--- a/native/src/brain4_skill.c
++++ b/native/src/brain4_skill.c
+@@ -5,35 +5,32 @@
+ #include <stdlib.h>
+ #include <string.h>
+ 
+-B4SSet b4s_set_default(void) { B4SSet s = {16, 8, 2, 3, 8, 32, 64, 0.5f, 0.5f, 2.f, 0.1f, 0.3f, 0.2f, 3.f, 0.5f, 0.9f, 128.f, 0, 0, 0.1f}; s.obsw = 0.5f; s.obsn = 8; s.ok = 0; s.fp = 0; s.snap = 128; s.fpz = 3.f; s.slpW = 1.f; s.slpZ = 3.f; s.slpC = 1; s.base = 16; s.needZ = 5.f; return s; }
++B4SSet b4s_set_default(void) { B4SSet s = {16, 8, 2, 3, 8, 32, 64, 0.5f, 0.5f, 2.f, 0.1f, 0.3f, 0.2f, 3.f, 0.5f, 0.9f, 128.f, 0, 0, 0.1f}; s.obsw = 0.5f; s.obsn = 8; s.ok = 0; s.fp = 0; s.snap = 128; s.fpz = 3.f; return s; }
+ int b4s_set_parse(B4SSet *s, const char *t) {
+   while (t && *t) { const char *eq = strchr(t, '='); if (!eq) return 0; char nm[16] = {0}; if (eq - t > 15) return 0; memcpy(nm, t, (size_t)(eq - t)); const char *v = eq + 1;
+     if (!strcmp(nm, "kinds")) s->kinds = atoi(v); else if (!strcmp(nm, "slots")) s->slots = atoi(v); else if (!strcmp(nm, "len")) s->len = atoi(v); else if (!strcmp(nm, "hz")) s->hz = atoi(v);
+     else if (!strcmp(nm, "tries")) s->tries = atoi(v); else if (!strcmp(nm, "win")) s->win = atoi(v); else if (!strcmp(nm, "warm")) s->warm = atoi(v); else if (!strcmp(nm, "rad")) s->rad = (float)atof(v);
+     else if (!strcmp(nm, "gam")) s->gam = (float)atof(v); else if (!strcmp(nm, "z")) s->z = (float)atof(v); else if (!strcmp(nm, "marg")) s->marg = (float)atof(v); else if (!strcmp(nm, "use")) s->use = (float)atof(v);
+-    else if (!strcmp(nm, "tryp")) s->tryp = (float)atof(v); else if (!strcmp(nm, "zd")) s->zd = (float)atof(v); else if (!strcmp(nm, "adm")) s->adm = (float)atof(v); else if (!strcmp(nm, "sure")) s->sure = (float)atof(v); else if (!strcmp(nm, "hold")) s->hold = (float)atof(v); else if (!strcmp(nm, "sel")) s->sel = atoi(v); else if (!strcmp(nm, "floor")) s->floor = (float)atof(v); else if (!strcmp(nm, "obsw")) s->obsw = (float)atof(v); else if (!strcmp(nm, "obsn")) s->obsn = atoi(v); else if (!strcmp(nm, "ok")) s->ok = atoi(v); else if (!strcmp(nm, "fp")) s->fp = atoi(v); else if (!strcmp(nm, "snap")) s->snap = atoi(v); else if (!strcmp(nm, "fpz")) s->fpz = (float)atof(v); else if (!strcmp(nm, "fpp")) s->fpp = atoi(v); else if (!strcmp(nm, "lead")) s->lead = (float)atof(v); else if (!strcmp(nm, "inh")) s->inh = atoi(v); else if (!strcmp(nm, "slp")) s->slp = (float)atof(v); else if (!strcmp(nm, "slpN")) s->slpN = atoi(v); else if (!strcmp(nm, "need")) s->need = atoi(v); else if (!strcmp(nm, "base")) s->base = atoi(v); else if (!strcmp(nm, "needZ")) s->needZ = (float)atof(v); else if (!strcmp(nm, "slpW")) s->slpW = (float)atof(v); else if (!strcmp(nm, "slpZ")) s->slpZ = (float)atof(v); else if (!strcmp(nm, "slpC")) s->slpC = atoi(v); else if (!strcmp(nm, "grow")) s->grow = atoi(v); else if (!strcmp(nm, "abs")) s->abs = atoi(v); else if (!strcmp(nm, "hyp")) s->hyp = (float)atof(v);
++    else if (!strcmp(nm, "tryp")) s->tryp = (float)atof(v); else if (!strcmp(nm, "zd")) s->zd = (float)atof(v); else if (!strcmp(nm, "adm")) s->adm = (float)atof(v); else if (!strcmp(nm, "sure")) s->sure = (float)atof(v); else if (!strcmp(nm, "hold")) s->hold = (float)atof(v); else if (!strcmp(nm, "sel")) s->sel = atoi(v); else if (!strcmp(nm, "floor")) s->floor = (float)atof(v); else if (!strcmp(nm, "obsw")) s->obsw = (float)atof(v); else if (!strcmp(nm, "obsn")) s->obsn = atoi(v); else if (!strcmp(nm, "ok")) s->ok = atoi(v); else if (!strcmp(nm, "fp")) s->fp = atoi(v); else if (!strcmp(nm, "snap")) s->snap = atoi(v); else if (!strcmp(nm, "fpz")) s->fpz = (float)atof(v); else if (!strcmp(nm, "fpp")) s->fpp = atoi(v); else if (!strcmp(nm, "lead")) s->lead = (float)atof(v); else if (!strcmp(nm, "grow")) s->grow = atoi(v); else if (!strcmp(nm, "abs")) s->abs = atoi(v); else if (!strcmp(nm, "hyp")) s->hyp = (float)atof(v);
+     else if (!strcmp(nm, "skip")) { s->skip = 0; const char *p = v; while (*p && *p != ',') { s->skip |= 1u << atoi(p); while (*p && *p != ':' && *p != ',') p++; if (*p == ':') p++; } } // skip=2:3
+     else return 0; t = strchr(v, ','); if (t) t++; }
+   return 1; }
+-#define B4S_GT 64                                       // (need) a kind's split sums are kept for each first act apart (the act's token, folded into this many rows)
+-#define B4S_GS(ni) ((size_t)B4S_GT * (3 * (size_t)(ni) + 3))
+ static void b4s_fix(B4SSet *s) { if (s->kinds < 1) s->kinds = 1; if (s->kinds > 1024) s->kinds = 1024; if (s->slots < 3) s->slots = 3; if (s->slots > 64) s->slots = 64; if (s->len < 1) s->len = 1; if (s->len > B4S_LMAX) s->len = B4S_LMAX;
+-  if (s->hz < 0) s->hz = 0; if (s->hz > B4S_PEND - 2 - B4S_LMAX) s->hz = B4S_PEND - 2 - B4S_LMAX; if (s->tries < 2) s->tries = 2; if (s->win < s->tries) s->win = s->tries; if (s->use > 0.98f) s->use = 0.98f; if (s->use < 0) s->use = 0; if (s->tryp < 0) s->tryp = 0; if (s->fp < 0 || s->slots > B4S_FPS || !s->sel) s->fp = 0; if (s->fp > 8) s->fp = 8; if (s->snap < 8) s->snap = 8; if (s->need && (s->ok || s->fp)) s->need = 0; if (s->need && s->base > s->kinds - 2) s->base = s->kinds > 2 ? s->kinds - 2 : 1; if (s->base < 1) s->base = 1; }
++  if (s->hz < 0) s->hz = 0; if (s->hz > B4S_PEND - 2 - B4S_LMAX) s->hz = B4S_PEND - 2 - B4S_LMAX; if (s->tries < 2) s->tries = 2; if (s->win < s->tries) s->win = s->tries; if (s->use > 0.98f) s->use = 0.98f; if (s->use < 0) s->use = 0; if (s->tryp < 0) s->tryp = 0; if (s->fp < 0 || s->slots > B4S_FPS || !s->sel) s->fp = 0; if (s->fp > 8) s->fp = 8; if (s->snap < 8) s->snap = 8; }
+ void b4s_reset(B4S *s) { const size_t K = (size_t)s->s.kinds; s->nK = 0; s->t = 0; s->cur = -1; memset(s->mu, 0, sizeof(float) * (size_t)s->ni); memset(s->var, 0, sizeof(float) * (size_t)s->ni); memset(s->cen, 0, sizeof(float) * K * (size_t)s->ni);
+-  memset(s->kn, 0, sizeof(long) * K); memset(s->fm, 0, sizeof(float) * K); memset(s->fv, 0, sizeof(float) * K); memset(s->fn, 0, sizeof(long) * K); memset(s->ep, 0, sizeof(int) * K); memset(s->cal, 0, sizeof(int) * K); memset(s->sk, 0, sizeof(B4SSkill) * K * (size_t)s->s.slots); memset(s->pend, 0, sizeof s->pend); memset(s->open, 0, sizeof s->open); s->kNow = 0; s->otok = s->mytok = -1; s->nSaw = s->nSawFormed = s->nSawRuns = 0; s->nKept = s->nBack = s->nBackOther = 0; if (s->s.fp) { const size_t W = K * (size_t)s->s.fp; memset(s->wd, 0, sizeof(B4SWorld) * W); memset(s->fE, 0, sizeof(float) * K * W); memset(s->fV, 0, sizeof(float) * K * W); memset(s->fC, 0, sizeof(int) * K * W); memset(s->fcool, 0, sizeof(int) * K); memset(s->fpn, 0, sizeof(long) * K); for (size_t q = 0; q < K; q++) s->fEl[q] = 1.f; memset(s->pm, 0, sizeof(float) * K * B4S_FPT); memset(s->pn, 0, sizeof(int) * K * B4S_FPT); for (size_t q = 0; q < K; q++) s->cw[q] = -1; memset(s->lC, 0, sizeof(int) * K); memset(s->lE, 0, sizeof(float) * K); memset(s->lV, 0, sizeof(float) * K); } s->nGen = 0; s->nJoin = s->nGenOff = s->nHyp = 0; for (size_t q = 0; q < K; q++) s->par[q] = -1; memset(s->kid, 0, sizeof(int) * K); memset(s->gs, 0, sizeof(float) * K * B4S_GS(s->ni)); memset(s->gx, 0, sizeof(float) * B4S_PEND * (size_t)s->ni); s->nRoot = 0; s->nSplit = s->nMerge = 0; s->press = 0; s->nSleep = s->nDream = 0;
++  memset(s->kn, 0, sizeof(long) * K); memset(s->fm, 0, sizeof(float) * K); memset(s->fv, 0, sizeof(float) * K); memset(s->fn, 0, sizeof(long) * K); memset(s->ep, 0, sizeof(int) * K); memset(s->cal, 0, sizeof(int) * K); memset(s->sk, 0, sizeof(B4SSkill) * K * (size_t)s->s.slots); memset(s->pend, 0, sizeof s->pend); memset(s->open, 0, sizeof s->open); s->kNow = 0; s->otok = s->mytok = -1; s->nSaw = s->nSawFormed = s->nSawRuns = 0; s->nKept = s->nBack = s->nBackOther = 0; if (s->s.fp) { const size_t W = K * (size_t)s->s.fp; memset(s->wd, 0, sizeof(B4SWorld) * W); memset(s->fE, 0, sizeof(float) * K * W); memset(s->fV, 0, sizeof(float) * K * W); memset(s->fC, 0, sizeof(int) * K * W); memset(s->fcool, 0, sizeof(int) * K); memset(s->fpn, 0, sizeof(long) * K); for (size_t q = 0; q < K; q++) s->fEl[q] = 1.f; memset(s->pm, 0, sizeof(float) * K * B4S_FPT); memset(s->pn, 0, sizeof(int) * K * B4S_FPT); for (size_t q = 0; q < K; q++) s->cw[q] = -1; memset(s->lC, 0, sizeof(int) * K); memset(s->lE, 0, sizeof(float) * K); memset(s->lV, 0, sizeof(float) * K); } s->nGen = 0; s->nJoin = s->nGenOff = s->nHyp = 0;
+   s->nCut = s->nUse = s->nTry = s->nFree = s->nDriven = s->nSwitch = s->nCrown = s->nDemote = s->nReturn = s->nFormed = s->nDoubt = s->nRetired = 0; }
+ B4S *b4s_new(int ni, B4SSet set, uint32_t seed) { B4S *s = calloc(1, sizeof *s); if (!s || ni < 1) { free(s); return NULL; } b4s_fix(&set); s->s = set; s->ni = ni; s->r.s = seed * 2654435761u + 77u; const size_t K = (size_t)set.kinds;
+   s->mu = malloc(sizeof(float) * (size_t)ni); s->var = malloc(sizeof(float) * (size_t)ni); s->cen = malloc(sizeof(float) * K * (size_t)ni); s->kn = malloc(sizeof(long) * K); s->fm = malloc(sizeof(float) * K); s->fv = malloc(sizeof(float) * K); s->fn = malloc(sizeof(long) * K); s->ep = malloc(sizeof(int) * K); s->cal = malloc(sizeof(int) * K);
+-  s->par = malloc(sizeof(int) * K); s->kid = malloc(sizeof(int) * K); s->gs = malloc(sizeof(float) * K * B4S_GS(ni)); s->gx = malloc(sizeof(float) * B4S_PEND * (size_t)ni); if (!s->par || !s->kid || !s->gs || !s->gx) abort();
+   s->trace = getenv("B4S_TRACE") != NULL; s->sk = malloc(sizeof(B4SSkill) * K * (size_t)set.slots); if (!s->mu || !s->var || !s->cen || !s->kn || !s->fm || !s->fv || !s->fn || !s->sk) abort(); if (set.fp) { const size_t W = K * (size_t)set.fp; s->wd = malloc(sizeof(B4SWorld) * W); s->fE = malloc(sizeof(float) * K * W); s->fV = malloc(sizeof(float) * K * W); s->fC = malloc(sizeof(int) * K * W); s->fEl = malloc(sizeof(float) * K); s->fcool = malloc(sizeof(int) * K); s->fpn = malloc(sizeof(long) * K); s->pm = malloc(sizeof(float) * K * B4S_FPT); s->pn = malloc(sizeof(int) * K * B4S_FPT); s->cw = malloc(sizeof(int) * K); s->lC = malloc(sizeof(int) * K); s->lE = malloc(sizeof(float) * K); s->lV = malloc(sizeof(float) * K); if (!s->pm || !s->pn || !s->cw || !s->lC || !s->lE || !s->lV) abort(); if (!s->wd || !s->fE || !s->fV || !s->fC || !s->fEl || !s->fcool || !s->fpn) abort(); } b4s_reset(s); return s; }
+ B4S *b4s_create(int ni, const char *settings, uint32_t seed) { B4SSet set = b4s_set_default(); if (settings && *settings && !b4s_set_parse(&set, settings)) return NULL; return b4s_new(ni, set, seed); }
+-void b4s_free(B4S *s) { if (!s) return; free(s->mu); free(s->var); free(s->cen); free(s->kn); free(s->fm); free(s->fv); free(s->fn); free(s->ep); free(s->cal); free(s->sk); free(s->wd); free(s->fE); free(s->fV); free(s->fC); free(s->fEl); free(s->fcool); free(s->fpn); free(s->pm); free(s->pn); free(s->cw); free(s->lC); free(s->lE); free(s->lV); free(s->par); free(s->kid); free(s->gs); free(s->gx); free(s); }
++void b4s_free(B4S *s) { if (!s) return; free(s->mu); free(s->var); free(s->cen); free(s->kn); free(s->fm); free(s->fv); free(s->fn); free(s->ep); free(s->cal); free(s->sk); free(s->wd); free(s->fE); free(s->fV); free(s->fC); free(s->fEl); free(s->fcool); free(s->fpn); free(s->pm); free(s->pn); free(s->cw); free(s->lC); free(s->lE); free(s->lV); free(s); }
+ 
+ // --- save and load: the struct as it is, then every array (the same machine and build; a file of another build is refused by its sizes)
+ #define B4S_MAGIC 0x42345331u
+ static int b4s_io(B4S *s, FILE *f, int wr) { const size_t K = (size_t)s->s.kinds, ni = (size_t)s->ni, W = K * (size_t)s->s.fp; int ok = 1;
+ #define IO(p, n) ok = ok && (wr ? fwrite((p), sizeof *(p), (n), f) : fread((p), sizeof *(p), (n), f)) == (n)
+-  IO(s->mu, ni); IO(s->var, ni); IO(s->cen, K * ni); IO(s->kn, K); IO(s->fm, K); IO(s->fv, K); IO(s->fn, K); IO(s->ep, K); IO(s->cal, K); IO(s->sk, K * (size_t)s->s.slots); IO(s->par, K); IO(s->kid, K); IO(s->gs, K * B4S_GS(ni)); IO(s->gx, B4S_PEND * ni);
++  IO(s->mu, ni); IO(s->var, ni); IO(s->cen, K * ni); IO(s->kn, K); IO(s->fm, K); IO(s->fv, K); IO(s->fn, K); IO(s->ep, K); IO(s->cal, K); IO(s->sk, K * (size_t)s->s.slots);
+   if (s->s.fp) { IO(s->wd, W); IO(s->fE, K * W); IO(s->fV, K * W); IO(s->fC, K * W); IO(s->fEl, K); IO(s->fcool, K); IO(s->fpn, K); IO(s->pm, K * B4S_FPT); IO(s->pn, K * B4S_FPT); IO(s->cw, K); IO(s->lC, K); IO(s->lE, K); IO(s->lV, K); }
+ #undef IO
+   return ok; }
+@@ -41,67 +38,26 @@ int b4s_save(const B4S *s, const char *path) { FILE *f = fopen(path, "wb"); if (
+   int ok = fwrite(head, sizeof head, 1, f) == 1 && fwrite(s, sizeof *s, 1, f) == 1 && b4s_io((B4S *)s, f, 1); return fclose(f) == 0 && ok; }
+ B4S *b4s_load(const char *path) { FILE *f = fopen(path, "rb"); if (!f) return NULL; uint32_t head[4]; B4S img; B4S *s = NULL;
+   if (fread(head, sizeof head, 1, f) == 1 && head[0] == B4S_MAGIC && head[1] == sizeof(B4S) && head[2] == sizeof(B4SSkill) && fread(&img, sizeof img, 1, f) == 1 && img.ni == (int)head[3] && (s = b4s_new(img.ni, img.s, 0)) != NULL) {
+-    B4S keep = *s; *s = img; s->mu = keep.mu; s->var = keep.var; s->cen = keep.cen; s->kn = keep.kn; s->fm = keep.fm; s->fv = keep.fv; s->fn = keep.fn; s->ep = keep.ep; s->cal = keep.cal; s->sk = keep.sk; s->wd = keep.wd; s->fE = keep.fE; s->fV = keep.fV; s->fEl = keep.fEl; s->fC = keep.fC; s->fcool = keep.fcool; s->fpn = keep.fpn; s->pm = keep.pm; s->pn = keep.pn; s->cw = keep.cw; s->lC = keep.lC; s->lE = keep.lE; s->lV = keep.lV; s->par = keep.par; s->kid = keep.kid; s->gs = keep.gs; s->gx = keep.gx; s->trace = keep.trace;
++    B4S keep = *s; *s = img; s->mu = keep.mu; s->var = keep.var; s->cen = keep.cen; s->kn = keep.kn; s->fm = keep.fm; s->fv = keep.fv; s->fn = keep.fn; s->ep = keep.ep; s->cal = keep.cal; s->sk = keep.sk; s->wd = keep.wd; s->fE = keep.fE; s->fV = keep.fV; s->fEl = keep.fEl; s->fC = keep.fC; s->fcool = keep.fcool; s->fpn = keep.fpn; s->pm = keep.pm; s->pn = keep.pn; s->cw = keep.cw; s->lC = keep.lC; s->lE = keep.lE; s->lV = keep.lV; s->trace = keep.trace;
+     if (memcmp(&s->s, &keep.s, sizeof keep.s) || !b4s_io(s, f, 0)) { b4s_free(s); s = NULL; } }
+   fclose(f); return s; }
+ 
+ // --- the kind: which cluster of the senses this is
+ static int b4s_skipped(const B4S *s, int i) { return i < 32 && (s->s.skip >> i & 1u); }
+ static void b4s_seen(B4S *s, const float *x) { s->t++; const float a = 1.f / (float)(s->t < 2000 ? s->t : 2000); for (int i = 0; i < s->ni; i++) { const float d = x[i] - s->mu[i]; s->mu[i] += a * d; s->var[i] = (1.f - a) * (s->var[i] + a * d * d); } }
+-static float b4s_dist(const B4S *s, int k, const float *x, int *used) { const float *c = s->cen + (size_t)k * (size_t)s->ni; float d = 0; int n = 0; for (int i = 0; i < s->ni; i++) { if (b4s_skipped(s, i) || s->var[i] < 1e-8f) continue; const float e = x[i] - c[i]; d += e * e / (s->var[i] + 1e-4f); n++; } if (used) *used = n; return n ? d / (float)n : d; }
+-static void b4s_met(B4S *s, int k, const float *x) { float *c = s->cen + (size_t)k * (size_t)s->ni; const long n = ++s->kn[k]; const float a = n < 100 ? 1.f / (float)n : 0.01f; for (int i = 0; i < s->ni; i++) c[i] += a * (x[i] - c[i]); }
+-static int b4s_half(const B4S *s, int k, const float *x) { int best = -1; float bd = 1e30f; for (int q = 0; q < s->nK; q++) if (s->par[q] == k) { const float d = b4s_dist(s, q, x, NULL); if (d < bd) { bd = d; best = q; } } return best; } // the nearer of a kind's two halves
+-static int b4s_place(B4S *s) { for (int q = 0; q < s->nK; q++) if (s->par[q] == -2) return q; return s->nK < s->s.kinds ? s->nK++ : -1; } // room for a kind: an emptied place, else a new one
+ static int b4s_kind(B4S *s, const float *x) {
+   if (s->s.ok) { const int k = s->otok + 1 < s->s.kinds ? s->otok + 1 : s->s.kinds - 1; s->nK = s->s.kinds; s->kn[k]++; return k; } // ok: the kind is what the other was last seen to do (0: nothing seen yet)
+-  if (s->nK == 0) { s->nK = 1; s->nRoot = 1; memcpy(s->cen, x, sizeof(float) * (size_t)s->ni); }
++  if (s->nK == 0) { s->nK = 1; memcpy(s->cen, x, sizeof(float) * (size_t)s->ni); }
+   if (s->s.kinds <= 1 || s->t <= s->s.warm) { s->kn[0]++; return 0; }
+   int best = 0, used = 0; float bd = 1e30f;
+-  for (int k = 0; k < s->nK; k++) { if (s->par[k] != -1) continue; const float d = b4s_dist(s, k, x, &used); if (d < bd) { bd = d; best = k; } } // the coarse kinds (a half is reached through its kind)
+-  if (used && bd > s->s.rad && s->nRoot < (s->s.need ? s->s.base : s->s.kinds)) { const int par = best, at = b4s_place(s); if (at >= 0) { best = at; s->nRoot++; s->par[best] = -1; s->kid[best] = 0; memcpy(s->cen + (size_t)best * (size_t)s->ni, x, sizeof(float) * (size_t)s->ni); s->kn[best] = 1; if (s->s.slpN > 0) s->press += 4.f; /* a situation never met: as much pressure as the most surprising outcome */
+-    if (s->s.need) { memset(s->sk + (size_t)best * (size_t)s->s.slots, 0, sizeof(B4SSkill) * (size_t)s->s.slots); s->fm[best] = s->fv[best] = 0; s->fn[best] = 0; memset(s->gs + (size_t)best * B4S_GS(s->ni), 0, sizeof(float) * B4S_GS(s->ni)); }
+-    if (s->s.inh > 0) { // (inh) a new kind begins with what the nearest kind knows, as a thin record (at most inh tries each): its own tries soon outweigh it
+-      memcpy(s->sk + (size_t)best * (size_t)s->s.slots, s->sk + (size_t)par * (size_t)s->s.slots, sizeof(B4SSkill) * (size_t)s->s.slots); B4SSkill *q = s->sk + (size_t)best * (size_t)s->s.slots;
+-      for (int j = 0; j < s->s.slots; j++) { if (q[j].n > s->s.inh) q[j].n = s->s.inh; q[j].uses = 0; q[j].held = 0; q[j].called = 0; q[j].judged = 0; }
+-      s->fm[best] = s->fm[par]; s->fv[best] = s->fv[par]; s->fn[best] = s->fn[par] < s->s.inh ? s->fn[par] : s->s.inh; }
+-    return best; } }
+-  b4s_met(s, best, x); while (s->kid[best]) { const int h = b4s_half(s, best, x); if (h < 0) break; best = h; b4s_met(s, best, x); } // down to the half it is in (every kind on the way has met it)
++  for (int k = 0; k < s->nK; k++) { const float *c = s->cen + (size_t)k * (size_t)s->ni; float d = 0; int n = 0; for (int i = 0; i < s->ni; i++) { if (b4s_skipped(s, i) || s->var[i] < 1e-8f) continue; const float e = x[i] - c[i]; d += e * e / (s->var[i] + 1e-4f); n++; }
++    if (n) d /= (float)n; used = n; if (d < bd) { bd = d; best = k; } }
++  if (used && bd > s->s.rad && s->nK < s->s.kinds) { best = s->nK++; memcpy(s->cen + (size_t)best * (size_t)s->ni, x, sizeof(float) * (size_t)s->ni); s->kn[best] = 1; return best; }
++  { float *c = s->cen + (size_t)best * (size_t)s->ni; const long n = ++s->kn[best]; const float a = n < 100 ? 1.f / (float)n : 0.01f; for (int i = 0; i < s->ni; i++) c[i] += a * (x[i] - c[i]); }
+   return best; }
+-static int b4s_kind_of(const B4S *s, const float *x) { if (s->s.kinds <= 1 || s->nK < 2) return 0; int best = 0; float bd = 1e30f;
+-  for (int k = 0; k < s->nK; k++) { if (s->par[k] != -1) continue; const float d = b4s_dist(s, k, x, NULL); if (d < bd) { bd = d; best = k; } }
+-  while (s->kid[best]) { const int h = b4s_half(s, best, x); if (h < 0) break; best = h; } return best; }
+-static B4SSkill *b4s_sk(const B4S *s, int k); static int b4s_same(const B4SSkill *q, const uint8_t *tok, int len);
+-// GROWING BY NEED (need 1; brain4_skill.h). b4s_need: what a settled run brought (against acting freely there, in spreads) is summed against
+-// where in the kind the run began, for each first act apart; when the two go together along a sense beyond chance (the same act brings
+-// different things in two parts of the kind) the kind is split there.
+-static double b4s_worth(const B4S *s, int k, int *tok0) { const B4SSkill *sk = b4s_sk(s, k); int top = -1; for (int j = 0; j < s->s.slots; j++) if (sk[j].st && sk[j].n >= s->s.tries && (top < 0 || sk[j].m > sk[top].m)) top = j; *tok0 = top < 0 ? -1 : sk[top].tok[0] + 256 * sk[top].len; return top >= 0 && sk[top].m > s->fm[k] ? (double)s->kn[k] * (double)(sk[top].m - s->fm[k]) : 0.0; }
+-static void b4s_merge(B4S *s, int p, int a, int b) { B4SSkill *P = b4s_sk(s, p); const int hs[2] = {a, b}; double fn = 0, fm = 0, fv = 0; // the two halves' records go back into their kind, pooled; the halves' places are emptied
+-  for (int j = 0; j < s->s.slots; j++) { P[j].n = 0; P[j].m = 0; } // (what the kind held is what its halves began with: their records now stand for it)
+-  for (int h = 0; h < 2; h++) { const B4SSkill *C = b4s_sk(s, hs[h]); fn += (double)s->fn[hs[h]]; fm += (double)s->fn[hs[h]] * (double)s->fm[hs[h]]; fv += (double)s->fn[hs[h]] * (double)s->fv[hs[h]];
+-    for (int j = 0; j < s->s.slots; j++) { if (!C[j].st || C[j].n < 1) continue; int at = -1, low = -1; for (int q = 0; q < s->s.slots; q++) { if (P[q].st && b4s_same(P + q, C[j].tok, C[j].len)) { at = q; break; } if (!P[q].st || P[q].n == 0) { if (low < 0 || !P[q].st) low = q; } }
+-      if (at < 0) { if (low < 0) continue; at = low; P[at] = C[j]; P[at].n = 0; P[at].m = 0; P[at].uses = P[at].held = P[at].called = 0; P[at].judged = 0; }
+-      const int n = P[at].n + C[j].n; P[at].m = (P[at].m * (float)P[at].n + C[j].m * (float)C[j].n) / (float)n; if (P[at].n == 0) { P[at].v = C[j].v; P[at].mf = C[j].mf; } P[at].n = n > s->s.win ? s->s.win : n; } }
+-  for (int j = 0; j < s->s.slots; j++) if (P[j].st && P[j].n == 0) memset(P + j, 0, sizeof *P); // (a skill neither half kept)
+-  if (fn > 0) { s->fm[p] = (float)(fm / fn); s->fv[p] = (float)(fv / fn); s->fn[p] = (long)fn; } s->kid[p] = 0; memset(s->gs + (size_t)p * B4S_GS(s->ni), 0, sizeof(float) * B4S_GS(s->ni));
+-  for (int h = 0; h < 2; h++) { s->par[hs[h]] = -2; s->kid[hs[h]] = 0; s->kn[hs[h]] = 0; } s->nMerge++; }
+-static int b4s_evict(B4S *s) { int bp = -1, ba = -1, bb = -1; double bw = 0; // the pair of halves worth least, once both have been met a while
+-  for (int p = 0; p < s->nK; p++) { if (!s->kid[p] || s->par[p] == -2) continue; int a = -1, b = -1; for (int q = 0; q < s->nK; q++) if (s->par[q] == p) { if (a < 0) a = q; else b = q; } if (a < 0 || b < 0 || s->kid[a] || s->kid[b] || s->kn[a] + s->kn[b] < 4 * (long)s->s.win) continue;
+-    int ta, tb; double w = b4s_worth(s, a, &ta) + b4s_worth(s, b, &tb); if (ta == tb) w = 0; if (bp < 0 || w < bw) { bp = p; ba = a; bb = b; bw = w; } }
+-  if (bp < 0) return 0; b4s_merge(s, bp, ba, bb); return 1; }
+-static void b4s_need(B4S *s, int k, int tok, const float *x, float r) { const int ni = s->ni; float *g = s->gs + (size_t)k * B4S_GS(ni) + (size_t)(tok & (B4S_GT - 1)) * (3 * (size_t)ni + 3); const float *c = s->cen + (size_t)k * (size_t)ni;
+-  for (int i = 0; i < ni; i++) { const float d = x[i] - c[i]; g[i] += d; g[ni + i] += d * r; g[2 * ni + i] += d * d; } g[3 * ni] += 1; g[3 * ni + 1] += r; g[3 * ni + 2] += r * r;
+-  const float n = g[3 * ni]; if (n < (float)(2 * s->s.tries) || ((long)n & 3)) return; const float vr = g[3 * ni + 2] - g[3 * ni + 1] * g[3 * ni + 1] / n; if (vr < 1e-6f * n) return;
+-  int bi = -1; float bt = 0; for (int i = 0; i < ni; i++) { if (b4s_skipped(s, i) || s->var[i] < 1e-8f) continue; const float vx = g[2 * ni + i] - g[i] * g[i] / n; if (vx < 1e-8f * n) continue; const float t = fabsf((g[ni + i] - g[i] * g[3 * ni + 1] / n) / sqrtf(vx * vr)) * sqrtf(n); if (t > bt) { bt = t; bi = i; } }
+-  if (s->trace && !((long)n & 127)) fprintf(stderr, "b4s need kind %d runs %d best sense %d t %.1f\n", k, (int)n, bi, (double)bt);
+-  if (bi < 0 || bt < s->s.needZ) return;
+-  int room = s->s.kinds - s->nK; for (int q = 0; q < s->nK; q++) room += s->par[q] == -2; if (room < 2 && !(b4s_evict(s) && s->par[k] != -2 && !s->kid[k])) { if (room < 2) return; } // (no room and no pair old enough to give up: the split waits)
+-  room = s->s.kinds - s->nK; for (int q = 0; q < s->nK; q++) room += s->par[q] == -2; if (room < 2 || s->par[k] == -2) return;
+-  const float mean = c[bi] + g[bi] / n, sd = sqrtf((g[2 * ni + bi] - g[bi] * g[bi] / n) / n); const int inh = s->s.inh > 0 ? s->s.inh : 4;
+-  for (int h = 0; h < 2; h++) { const int at = b4s_place(s); if (at < 0) return; memcpy(s->cen + (size_t)at * (size_t)ni, c, sizeof(float) * (size_t)ni); s->cen[(size_t)at * (size_t)ni + (size_t)bi] = mean + (h ? -sd : sd); s->par[at] = k; s->kid[at] = 0; s->kn[at] = 8; s->ep[at] = 0; s->cal[at] = 0;
+-    memcpy(b4s_sk(s, at), b4s_sk(s, k), sizeof(B4SSkill) * (size_t)s->s.slots); B4SSkill *q = b4s_sk(s, at); for (int j = 0; j < s->s.slots; j++) { if (q[j].n > inh) q[j].n = inh; q[j].uses = 0; q[j].held = 0; q[j].called = 0; q[j].judged = 0; }
+-    s->fm[at] = s->fm[k]; s->fv[at] = s->fv[k]; s->fn[at] = s->fn[k] < inh ? s->fn[k] : inh; memset(s->gs + (size_t)at * B4S_GS(ni), 0, sizeof(float) * B4S_GS(ni)); }
+-  s->kid[k] = 1; s->nSplit++; if (s->s.slpN > 0) s->press += 4.f; if (s->trace) fprintf(stderr, "b4s split kind %d along sense %d (t %.1f over %d runs)\n", k, bi, (double)bt, (int)n); }
+ 
++static int b4s_kind_of(const B4S *s, const float *x) { if (s->s.kinds <= 1 || s->nK < 2) return 0; int best = 0; float bd = 1e30f;
++  for (int k = 0; k < s->nK; k++) { const float *c = s->cen + (size_t)k * (size_t)s->ni; float d = 0; for (int i = 0; i < s->ni; i++) { if (b4s_skipped(s, i) || s->var[i] < 1e-8f) continue; const float e = x[i] - c[i]; d += e * e / (s->var[i] + 1e-4f); } if (d < bd) { bd = d; best = k; } } return best; }
+ // --- a kind's skills
+ static void b4s_ev(const B4S *s, const char *what, int k, const B4SSkill *q, float bar) { if (!s->trace) return; fprintf(stderr, "B4S t %ld kind %d %s [", s->t, k, what); for (int j = 0; j < q->len; j++) fprintf(stderr, "%s%d", j ? " " : "", q->tok[j]); fprintf(stderr, "] n %d mean %.3f latest %.3f record %.3f against %.3f\n", q->n, (double)q->m, (double)q->mf, (double)q->rec, (double)bar); }
+ static B4SSkill *b4s_sk(const B4S *s, int k) { return s->sk + (size_t)k * (size_t)s->s.slots; }
+@@ -192,8 +148,6 @@ static void b4s_offer(B4S *s, int k) { B4SSkill *sk = b4s_sk(s, k); for (int g =
+     B4SSkill *q = sk + at; memset(q, 0, sizeof *q); q->st = B4S_CHAL; q->len = s->gen[g].len; memcpy(q->tok, s->gen[g].tok, B4S_LMAX); q->born = s->t; q->om = s->gen[g].m; q->on = s->s.obsn; s->nGenOff++; } } // (as a seen record: it counts in the draw as obsw x obsn tries of that mean, and its own tries here confirm or drop it)
+ // a run's outcome is known
+ static void b4s_settle(B4S *s, B4SRun *u) { u->on = 0; if (u->pos < u->len) return; const int k = u->kind; B4SSkill *sk = b4s_sk(s, k); const float G = u->G, freeWas = s->fm[k]; int i = -1;
+-  if (s->s.need && u >= s->pend && u < s->pend + B4S_PEND && !s->kid[k] && s->par[k] != -2 && s->fv[k] > 0) { float r = (G - s->fm[k]) / sqrtf(s->fv[k] + 1e-6f); r = r > 4.f ? 4.f : r < -4.f ? -4.f : r; b4s_need(s, k, u->tok[0], s->gx + (size_t)(u - s->pend) * (size_t)s->ni, r); if (s->kid[k]) return; } // (the run that split its kind is not counted in it: the halves begin from the kind's record)
+-  if (s->s.slpN > 0) { const int own = u->mode != B4S_FREE && u->skill >= 0; const float ex = own ? sk[u->skill].m : s->fm[k], z = fabsf(G - ex) / sqrtf(s->fv[k] + 1e-6f); s->press += (z < 4.f ? z : 4.f) / b4s_neff(s, (own ? (long)sk[u->skill].n : s->fn[k]) + 1); } // sleep pressure: how much this outcome is NEW: how far it was from what its record told, in spreads, over the tries the record already stands on (a record's first tries weigh whole, a ripe record's latest hardly: a calibrated record is surprised by 0.8 spreads at every try for ever, which would be a schedule and not a pressure)
+   if (u->mode != B4S_FREE && u->skill >= 0 && b4s_same(sk + u->skill, u->tok, u->len)) i = u->skill;
+   else { float bm, bvm, bsd; b4s_bar(s, k, &bm, &bvm, &bsd); const float fmWas = s->fm[k]; const long fnWas = s->fn[k];
+     { const float a = 1.f / b4s_neff(s, s->fn[k] + 1), d = G - s->fm[k]; s->fm[k] += a * d; s->fv[k] = (1.f - a) * (s->fv[k] + a * d * d); s->fn[k]++; }
+@@ -223,7 +177,7 @@ int b4s_pick(B4S *s, const float *x, float reward) {
+     if (u->on && u->pos < u->len && u->kind != k && u->pos > 0) { u->G *= (float)u->len / (float)u->pos; u->Ga *= (float)u->len / (float)u->pos; u->len = u->pos; u->mode = B4S_FREE; u->skill = -1; s->nCut++; } // the situation became another kind in the middle of a run: the run ends here (a skill is for its kind) and counts as the shorter run it was
+     if (u->on && u->pos < u->len) { if (u->mode == B4S_FREE) return -1; s->nDriven++; return b4s_sk(s, u->kind)[u->skill].tok[u->pos]; } if (s->s.grow && u->on && u->kind == k && u->len > 0 && u->pos >= u->len && u->age == u->len) { plen = u->len; memcpy(ptok, u->tok, B4S_LMAX); pGa = u->Ga; } s->cur = -1; }
+   int slot = -1; for (int j = 0; j < B4S_PEND; j++) if (!s->pend[j].on) { slot = j; break; } if (slot < 0) return -1;
+-  B4SRun *u = &s->pend[slot]; memset(u, 0, sizeof *u); u->on = 1; u->kind = k; u->skill = -1; u->w = 1; s->cur = slot; if (s->s.need) memcpy(s->gx + (size_t)slot * (size_t)s->ni, x, sizeof(float) * (size_t)s->ni); u->plen = (uint8_t)plen; memcpy(u->ptok, ptok, B4S_LMAX); u->pGa = pGa;
++  B4SRun *u = &s->pend[slot]; memset(u, 0, sizeof *u); u->on = 1; u->kind = k; u->skill = -1; u->w = 1; s->cur = slot; u->plen = (uint8_t)plen; memcpy(u->ptok, ptok, B4S_LMAX); u->pGa = pGa;
+   if (s->s.sel) { // the generic rule, "more reward, more it tries that": every skill of the kind, and acting freely, draws a value from what its record allows (its mean, as unsure as its tries are few); the highest draw is done. Acting freely always keeps a share (floor).
+     int pick = -1; double bv = -1e30; if (s->fn[k] >= 4 && rng_next(&s->r) >= (double)s->s.floor) { bv = (double)s->fm[k] + rng_gauss(&s->r) * sqrt((double)s->fv[k] / (double)b4s_neff(s, s->fn[k]));
+       for (int j = 0; j < s->s.slots; j++) if (sk[j].st) { const double c = (double)s->s.obsw * (double)(sk[j].on < s->s.obsn ? sk[j].on : s->s.obsn), nn = sk[j].n > 0 ? (double)b4s_neff(s, sk[j].n) : 0.0; if (nn + c <= 0) continue; if (s->s.lead > 0 && !(sk[j].n >= 2 && (double)sk[j].m - (double)s->fm[k] > (double)s->s.lead * sqrt((double)b4s_var(s, k, sk + j) / nn + (double)s->fv[k] / (double)b4s_neff(s, s->fn[k])))) continue; // (c: what its seen record counts for, in tries)
+@@ -264,7 +218,7 @@ void b4s_end(B4S *s, float reward) { b4s_credit(s, reward, 1); s->cur = -1; }
+ int b4s_token(const B4 *b) { if (b->nDisc > 0) { int tok = 0, mul = 1; for (int g = 0; g < b->nDisc; g++) { tok += mul * b4_act_choice(b, g); mul *= b->disc[g]; } return tok > 255 ? 255 : tok; }
+   const float *a = b->k.out; const int no = b->set.no; const float an = atan2f(no > 1 ? a[1] : 0.f, a[0]); int c = (int)floorf((an + 3.14159265f) / (2 * 3.14159265f) * 8); c = c < 0 ? 0 : c > 7 ? 7 : c; return no > 2 ? c + 8 * (a[2] > 0) : c; }
+ const float *b4s_step(B4S *s, B4 *b, const float *obs, float reward, int done) {
+-  if (done) { b4s_end(s, reward); const float *r = b4_step(b, obs, reward, 1); if (s->s.slp > 0 && s->press >= s->s.slp) b4s_sleep(s, b); return r; } // an end is a safe pause: it sleeps there when enough that is new has gathered
++  if (done) { b4s_end(s, reward); return b4_step(b, obs, reward, 1); }
+   double val[32]; const uint32_t mask = b4s_drive(b, b4s_pick(s, obs, reward), val);
+   b4_feed(b, obs, (double)reward, 0, 0, (double)b->explore, &b->rng, mask, mask ? val : NULL); b4_run(b);
+   b4s_took(s, b4s_token(b)); return b->k.out; }
+@@ -275,28 +229,7 @@ uint32_t b4s_drive(const B4 *b, int tok, double *val) { uint32_t mask = 0; memse
+ 
+ int b4s_kinds(const B4S *s) { return s->nK; }
+ const B4SSkill *b4s_champion(const B4S *s, int k) { if (k < 0 || k >= s->nK) return NULL; const int c = b4s_champ(s, k); return c < 0 ? NULL : b4s_sk(s, k) + c; }
+-// SLEEP (slpN over 0; the user: memory that grows all its existence, consolidated in sleep; sleep by the amount of NEW experience, never by a
+-// schedule). The library is the store: situations (kinds), what was done there and what it brought. Asleep, slpN times, a kind is drawn by its
+-// worth (how often it is met times how far its best skill leads acting freely there) and the mind is taught that skill directly (b4_imitate): on
+-// the kind's centre as the senses, each of the skill's acts is made likelier and the other acts less, by the skill's lead over acting freely in
+-// spreads (times slpW). With slpC, a skill of that kind that brought LESS than acting freely is made less likely the same way (its first act,
+-// when it is not the best skill's). A dream driven through the mind as a waking act taught nothing (every act brought the same: no difference
+-// to learn from; native/findings/brain_v4_stack.md section 4). Nothing of the store or of the mind's life changes; the pressure starts again.
+-int b4s_sleep(B4S *s, B4 *b) { s->press = 0; if (s->s.slpN <= 0 || s->nK < 1) return 0; int n = 0; double tot = 0, totU = 0, *w = calloc((size_t)2 * (size_t)s->nK, sizeof(double)), *u = w ? w + s->nK : NULL; int *top = malloc(sizeof(int) * (size_t)s->nK); const int no = b->set.no; float *prev = malloc(sizeof(float) * (size_t)no); if (!w || !top || !prev) { free(w); free(top); free(prev); return 0; }
+-  for (int k = 0; k < s->nK; k++) { const B4SSkill *sk = b4s_sk(s, k); top[k] = -1; if (s->kid[k] || s->par[k] == -2) continue; for (int j = 0; j < s->s.slots; j++) if (sk[j].st && sk[j].n >= s->s.tries && (top[k] < 0 || sk[j].m > sk[top[k]].m)) top[k] = j;
+-    if (top[k] >= 0 && sk[top[k]].m - s->fm[k] > s->s.slpZ * sqrtf(sk[top[k]].v / (float)sk[top[k]].n + s->fv[k] / (float)(s->fn[k] > 0 ? s->fn[k] : 1))) { w[k] = (double)s->kn[k] * (double)(sk[top[k]].m - s->fm[k]); tot += w[k]; } else if (s->s.slpC) { u[k] = (double)s->kn[k]; totU += u[k]; } } // (only a lead that is sure, by slpZ standard errors, is dreamt of: a thin record written into the weights narrows what the mind then tries)
+-  for (int d = 0; d < s->s.slpN && tot > 0; d++) { double x = rng_next(&s->r) * tot; int k = 0; while (k < s->nK - 1 && (x -= w[k]) >= 0) k++; while (w[k] <= 0 && k > 0) k--; if (w[k] <= 0) continue;
+-    const B4SSkill *sk = b4s_sk(s, k), *q = sk + top[k]; const float *c = s->cen + (size_t)k * (size_t)s->ni, sd = sqrtf(s->fv[k] + 1e-6f); double val[32];
+-    memcpy(prev, b->k.out, sizeof(float) * (size_t)no); // (what it last did awake comes before a skill's first act)
+-    for (int j = 0; j < q->len; j++) { const uint32_t mask = b4s_drive(b, q->tok[j], val); b4_imitate(b, c, mask, val, prev, (double)(s->s.slpW * (q->m - s->fm[k]) / sd));
+-      for (int o = 0; o < no && o < 32; o++) if (mask >> o & 1u) prev[o] = (float)val[o]; else if (b->nDisc > 0 && o >= b->nCont) prev[o] = -1.f; }
+-    if (s->s.slpC) { int cnt = 0, pick = -1; for (int j = 0; j < s->s.slots; j++) if (j != top[k] && sk[j].st && sk[j].n >= s->s.tries && sk[j].m < s->fm[k] && sk[j].tok[0] != q->tok[0] && rng_next(&s->r) * ++cnt < 1.0) pick = j;
+-      if (pick >= 0) { const uint32_t mask = b4s_drive(b, sk[pick].tok[0], val); b4_imitate(b, c, mask, val, b->k.out, (double)(s->s.slpW * (sk[pick].m - s->fm[k]) / sd)); } }
+-    if (s->s.slpC && totU > 0) { double y = rng_next(&s->r) * totU; int k2 = 0; while (k2 < s->nK - 1 && (y -= u[k2]) >= 0) k2++; while (u[k2] <= 0 && k2 > 0) k2--; // and a kind where nothing is sure yet (drawn by how often it is met) is kept open: what is learned for one situation must not close the others
+-      if (u[k2] > 0) b4_imitate(b, s->cen + (size_t)k2 * (size_t)s->ni, 0, NULL, b->k.out, (double)s->s.slpW); }
+-    n++; }
+-  free(w); free(top); free(prev); s->nSleep++; s->nDream += n; return n; }
+-long b4s_count(const B4S *s, int w) { if (w == 27) return s->nSplit; if (w == 28) return s->nMerge; if (w == 29) { long n = 0; for (int k = 0; k < s->nK; k++) n += !s->kid[k] && s->par[k] != -2; return n; } if (w == 24) return s->nSleep; if (w == 25) return s->nDream; if (w == 26) return (long)s->press; const long v[24] = {s->nUse, s->nTry, s->nFree, s->nDriven, s->nSwitch, s->nCrown, s->nDemote, s->nReturn, s->nFormed, s->nDoubt, s->nRetired, s->t, s->nK, s->nCut, s->nSaw, s->nSawFormed, s->nSawRuns, s->nKept, s->nBack, s->nBackOther, s->nJoin, s->nGen, s->nGenOff, s->nHyp}; return w >= 0 && w < 24 ? v[w] : -1; }
++long b4s_count(const B4S *s, int w) { const long v[24] = {s->nUse, s->nTry, s->nFree, s->nDriven, s->nSwitch, s->nCrown, s->nDemote, s->nReturn, s->nFormed, s->nDoubt, s->nRetired, s->t, s->nK, s->nCut, s->nSaw, s->nSawFormed, s->nSawRuns, s->nKept, s->nBack, s->nBackOther, s->nJoin, s->nGen, s->nGenOff, s->nHyp}; return w >= 0 && w < 24 ? v[w] : -1; }
+ void b4s_print(const B4S *s, FILE *f) { static const char *nm[4] = {"-", "CHAMPION", "challenger", "reserve"};
+   fprintf(f, "SKILLS thoughts %ld kinds %d runs use %ld try %ld free %ld driven %ld | switches %ld crowned %ld demoted %ld returned %ld formed %ld doubted %ld retired %ld\n", s->t, s->nK, s->nUse, s->nTry, s->nFree, s->nDriven, s->nSwitch, s->nCrown, s->nDemote, s->nReturn, s->nFormed, s->nDoubt, s->nRetired);
+   for (int k = 0; k < s->nK; k++) { fprintf(f, "  kind %d met %ld free mean %.3f sd %.3f (%ld)\n", k, s->kn[k], (double)s->fm[k], sqrt((double)s->fv[k]), s->fn[k]); const B4SSkill *sk = b4s_sk(s, k);
+diff --git a/native/src/brain4_skill.h b/native/src/brain4_skill.h
+index b5ef65b2..65b17667 100644
+--- a/native/src/brain4_skill.h
++++ b/native/src/brain4_skill.h
+@@ -67,11 +67,6 @@ typedef struct B4SSet {
+   float rad, gam, z, marg, use, tryp, zd, adm, sure, hold;      // rad: a new kind when the nearest is farther than this (mean squared distance in spreads) // z: standard errors a lead must exceed // zd: the same for doubting a champion by its latest tries // use, tryp: the share of runs given to the champion, to a challenger // sure: the champion's share of runs once it has held long (it rises from use toward this as the champion holds, and challengers are tried a quarter as often; a doubted champion starts again) // hold: the tries a champion must hold for its share to be half way from use to sure // adm: a free run becomes a challenger when its outcome is over the champion's mean by this many spreads
+   uint32_t skip; int sel; float floor; float obsw; int obsn, ok; int fp, snap; float fpz; int fpp; float lead; int grow, abs; float hyp; /* (the three from the human-learning research, with sel; all off by default) grow 1: chunks that grow: two skills of a kind done one after the other whose joint outcome is over the best record there become one longer skill (B4S_LMAX acts at most), judged like any other; abs 1: abstraction from two successes: a run that is the best in two kinds is kept once more as a skill for every kind and offered in each kind when it is first met (with a seen record: obsn seen tries of its mean); hyp z: a sure skill's failure weighs more: a skill of 2 x tries tries or more whose latest `tries` are under its mean by z standard errors has its record set to those */ /* lead (with sel; 0: off): a skill may drive only when its own tries' mean is over the mean of acting freely by this many standard errors of the difference (the mind's own runs that happen to be a skill's run count as its tries, so a record grows without driving) */ /* fpp 1: the worlds are asked on what every first act brought (a profile by first token), not on the kept skills only */ // (fingerprints, below) fp: worlds remembered a kind (0: off); snap: runs of a kind between looks at whether its records are worth remembering (128); fpz: a remembered world is put back when it tells the latest outcomes better than the present records by this many standard errors of that lead (3), over its latest 16 or more outcomes
+   // (learning from others, b4s_saw) obsw: what a seen try counts for beside an own one (0.5); obsn: the seen tries a skill's seen record is over at most (8) // ok 1: the kind is what the other was last seen to do (b4s_other; kinds must be over the number of tokens), so skills are answers to the other's acts // sel 1: the generic rule in place of champion and challengers (below); floor: the share of runs it always leaves to the mind
+-  int need, base; float needZ;        // need 1: the library GROWS BY NEED. Only `base` kinds (16) are formed from the senses' distance, the coarse ones; the rest of `kinds` is room for finer kinds. A kind is split in two along one sense when, inside it, what its runs brought goes with that sense (for runs that begin with the same act, the correlation of the outcome with the sense, over needZ standard errors, 5): the same act brings different things in two parts of the kind. The two halves begin with the kind's records counted thin (inh tries, 4 if unset) and the kind stays above them as the way in. When the room is full, the pair of halves worth least (meetings times their best skill's lead over acting freely; nothing if both hold the same best skill) is merged back into its kind
+-  float slpZ;                         // a kind is dreamt of only when its best skill leads acting freely there by this many standard errors (0: any lead)
+-  float slpW; int slpC;               // slpW: what a skill's lead (in spreads) counts for as the weight of its imitation asleep (1); slpC 1: asleep, a skill that brought less than acting freely is also made less likely
+-  float slp; int slpN;                // slpN: dreams a sleep (0: no sleep); slp: the sleep pressure at which it sleeps at the next end (0: only when b4s_sleep is called)
+-  int inh;                            // (0: off) a new kind inherits the nearest kind's skills and free record, each counted as at most inh tries: with kinds set high the library grows by need all its existence (native/findings/brain_v4_stack.md)
+   // skip:                             // a bit a sense left out of the kind (senses that are outcomes, not the situation)
+ } B4SSet;
+ typedef struct B4SSkill { uint8_t st, len, fast, tok[B4S_LMAX]; int n, judged, sign; float m, v, mf, rec; long uses, born, held, called; float om; int on; /* om, on: what it was seen to bring another, and how often (b4s_saw) */ } B4SSkill; // n, m, v: its tries, their mean and spread (the latest `win`) // mf: the mean of its latest `tries` // rec: its record (the best its mean was as the champion; after a failed return, what it then was) // held: its tries as the champion since it was crowned or last doubted // fast: back from the reserve, judged after half the tries
+@@ -82,7 +77,7 @@ typedef struct B4S {
+   float *fm, *fv; long *fn; int *ep, *cal;                    // each kind: the mean and spread of the outcomes of the mind's free runs, and their number; ep: how often its champion was doubted or stepped down (signs that its world changed); cal: the sign at which a reserve skill was last called back
+   B4SSkill *sk;                                // kinds x slots
+   B4SRun pend[B4S_PEND]; int cur; B4SRun open[B4S_PEND]; int kNow, otok, mytok; long nSaw, nSawFormed, nSawRuns; B4SWorld *wd; float *fE, *fV, *fEl; int *fC, *fcool; long *fpn; long nKept, nBack, nBackOther; float *pm; int *pn; /* (fpp) kinds x B4S_FPT: the mean outcome of the runs that began with each act, the latest 32, and how many */ /* wd: kinds x fp remembered worlds; fE, fC: for a kind and a world, how much better (under 0) the world told the kind's latest outcomes than the present records, and over how many; fEl: how well the present records tell them; nKept, nBack, nBackOther: worlds remembered, put back, put back from another kind */ /* open: runs seen of another whose outcome is being summed; kNow: the kind at the last pick; otok, mytok: the other's last act seen, my own last */              // runs whose outcome is still being summed; the run in hand (-1: none)
+-  int *cw, *lC; float *lE, *lV; /* (fpp 3) each kind: the remembered world held to be the present one (-1: none), and the lead of the present records over it on the latest outcomes */ struct { uint8_t len, tok[B4S_LMAX]; float m; } gen[8]; int nGen; long nJoin, nGenOff, nHyp; float press; long nSleep, nDream; int *par, *kid, nRoot; float *gx, *gs; long nSplit, nMerge; /* (need) each kind: the kind it is a half of (-1: a coarse kind; -2: an empty place), whether it has halves; gx: the senses each pending run began on; gs: each kind's sums for the split, for each first act apart (ni each of the sense's offset, offset x outcome, offset squared; then runs, outcome, outcome squared) */ /* (sleep) the pressure gathered since the last sleep; sleeps and dreams so far */ /* (abs) the skills for every kind; counts: skills joined, general skills offered to a kind, sure records reset */
++  int *cw, *lC; float *lE, *lV; /* (fpp 3) each kind: the remembered world held to be the present one (-1: none), and the lead of the present records over it on the latest outcomes */ struct { uint8_t len, tok[B4S_LMAX]; float m; } gen[8]; int nGen; long nJoin, nGenOff, nHyp; /* (abs) the skills for every kind; counts: skills joined, general skills offered to a kind, sure records reset */
+   long nCut, nUse, nTry, nFree, nDriven, nSwitch, nCrown, nDemote, nReturn, nFormed, nDoubt, nRetired; // runs of each kind; thoughts driven; a champion replaced by a challenger; a champion where there was none; a champion stepped down; a reserve skill called back; challengers formed; champions doubted; challengers sent to the reserve or forgotten
+ } B4S;
+ B4SSet b4s_set_default(void);
+@@ -114,7 +109,6 @@ void b4s_saw(B4S *s, const float *obs, int tok, float reward);
+ void b4s_other(B4S *s, int tok);
+ struct B4;
+ const float *b4s_step(B4S *s, struct B4 *b, const float *obs, float reward, int done);
+-int b4s_sleep(B4S *s, struct B4 *b);                // a sleep now (slpN dreams from the library into the mind's weights; brain4_skill.c); returns the dreams dreamt. Call it at a safe pause (after an end).
+ int b4s_token(const struct B4 *b);                  // the token of the act the mind just made
+ uint32_t b4s_drive(const struct B4 *b, int tok, double *val); // a token as b4_feed's drive (val: 32 places; the mask is 0 for -1): for callers that feed the mind themselves
+ // Looking at it. b4s_champion: the champion of a kind (NULL: none). b4s_print: every kind's skills and the counts, a line each.
+@@ -122,5 +116,5 @@ int b4s_kinds(const B4S *s);
+ const B4SSkill *b4s_champion(const B4S *s, int kind);
+ void b4s_print(const B4S *s, FILE *f);
+ int b4s_describe(const B4S *s, char *buf, int n);   // every kind's champion as text, "kind:tok-tok(mean,tries held) ..."
+-long b4s_count(const B4S *s, int which);            // 0 use runs, 1 try runs, 2 free runs, 3 thoughts driven, 4 switches, 5 crowned, 6 demoted, 7 returned, 8 formed, 9 doubted, 10 retired, 11 thoughts, 12 kinds, 13 runs cut short because the kind changed, 14 seen runs settled, 15 skills formed from seen runs, 16 runs done of a skill that has a seen record, 17 worlds remembered, 18 put back, 19 put back from another kind, 20 skills joined (grow), 21 skills for every kind (abs), 22 of those offered to a kind, 23 sure records reset (hyp), 24 sleeps, 25 dreams, 26 the sleep pressure now, 27 kinds split (need), 28 pairs merged back, 29 kinds in use now (those with no halves)
++long b4s_count(const B4S *s, int which);            // 0 use runs, 1 try runs, 2 free runs, 3 thoughts driven, 4 switches, 5 crowned, 6 demoted, 7 returned, 8 formed, 9 doubted, 10 retired, 11 thoughts, 12 kinds, 13 runs cut short because the kind changed, 14 seen runs settled, 15 skills formed from seen runs, 16 runs done of a skill that has a seen record, 17 worlds remembered, 18 put back, 19 put back from another kind, 20 skills joined (grow), 21 skills for every kind (abs), 22 of those offered to a kind, 23 sure records reset (hyp)
+ #endif

@@ -1,0 +1,27 @@
+ppo:
+  bandit3          same lives as a constant act: 27/30  mean 0.262  mean of the others 0.100
+  cuemap5          same lives as a constant act:  6/30  mean 0.112  mean of the others 0.108
+  relevantfeature  same lives as a constant act:  0/30  mean 0.034  mean of the others 0.034
+  delaymatch       same lives as a constant act:  2/30  mean 0.000  mean of the others 0.000
+  hiddengoal       same lives as a constant act:  0/30  mean 0.000  mean of the others 0.000
+  cuecorner        same lives as a constant act:  0/30  mean 0.000  mean of the others 0.000
+  sequence4        same lives as a constant act: 18/30  mean 0.009  mean of the others 0.003
+  linearrule       same lives as a constant act:  0/30  mean 0.039  mean of the others 0.039
+rl2na:
+  bandit3          same lives as a constant act:  6/30  mean 0.209  mean of the others 0.191
+  cuemap5          same lives as a constant act:  0/30  mean 0.094  mean of the others 0.094
+  relevantfeature  same lives as a constant act:  3/30  mean 0.012  mean of the others 0.014
+  delaymatch       same lives as a constant act:  2/30  mean 0.003  mean of the others 0.003
+  hiddengoal       same lives as a constant act:  0/30  mean 0.014  mean of the others 0.014
+  cuecorner        same lives as a constant act:  0/30  mean 0.000  mean of the others 0.000
+  sequence4        same lives as a constant act:  9/30  mean 0.004  mean of the others 0.000
+  linearrule       same lives as a constant act:  2/30  mean 0.014  mean of the others 0.015
+rppo:
+  bandit3          same lives as a constant act:  0/30  mean 0.198  mean of the others 0.198
+  cuemap5          same lives as a constant act:  0/30  mean 0.075  mean of the others 0.075
+  relevantfeature  same lives as a constant act:  3/30  mean 0.017  mean of the others 0.019
+  delaymatch       same lives as a constant act:  4/30  mean 0.001  mean of the others 0.001
+  hiddengoal       same lives as a constant act:  0/30  mean 0.000  mean of the others 0.000
+  cuecorner        same lives as a constant act:  0/30  mean 0.000  mean of the others 0.000
+  sequence4        same lives as a constant act:  5/30  mean 0.004  mean of the others 0.002
+  linearrule       same lives as a constant act:  2/30  mean 0.026  mean of the others 0.028

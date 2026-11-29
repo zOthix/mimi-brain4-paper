@@ -1,0 +1,1 @@
+OUR-RL2 bandit n=100 k=5 cduan seed 4 after 20000000 steps (7513 s): det 50.76 +- 0.91  sampled 58.27 +- 0.63 | published RL2 78.7 Random 49.9

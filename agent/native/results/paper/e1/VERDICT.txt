@@ -1,0 +1,12 @@
+TABLE fm dbe fresh blocks: n=10 mean 0.4977 sd 0.0245 95% CI 0.4801-0.5152 | m3 0.5187 born0 0.4832 m3s2 0.4755 m3s3 0.5368 r1 0.5007 r2 0.5063 r3 0.5036 r4 0.4971 r5 0.4474 r6 0.5075 | IQM 0.5693 (stratified bootstrap 95% 0.5480-0.5873)
+FAMILIES fm fresh: bandit4 0.613 context 0.518 detour 0.592 distract 0.015 harlow 0.548 maze 0.765 observe 0.531 probreversal 0.797 tool 0.012 watermaze 0.585
+TABLE fm dbe bench blocks: n=10 mean 0.4993 sd 0.0253 95% CI 0.4812-0.5174 | m3 0.5151 born0 0.4899 m3s2 0.4618 m3s3 0.5438 r1 0.5012 r2 0.5059 r3 0.5100 r4 0.5065 r5 0.4569 r6 0.5018 | IQM 0.5739 (stratified bootstrap 95% 0.5504-0.5934)
+FAMILIES fm bench: bandit4 0.617 context 0.520 detour 0.582 distract 0.011 harlow 0.545 maze 0.759 observe 0.543 probreversal 0.798 tool 0.010 watermaze 0.608
+TABLE nofm dbe fresh blocks: n=10 mean 0.4386 sd 0.0261 95% CI 0.4200-0.4573 | m3 0.4631 born0 0.4236 m3s2 0.4139 m3s3 0.4859 r1 0.4336 r2 0.4530 r3 0.4402 r4 0.4462 r5 0.3923 r6 0.4344 | IQM 0.4888 (stratified bootstrap 95% 0.4668-0.5093)
+FAMILIES nofm fresh: bandit4 0.613 context 0.517 detour 0.392 distract 0.013 harlow 0.548 maze 0.391 observe 0.531 probreversal 0.797 tool 0.011 watermaze 0.572
+TABLE nofm dbe bench blocks: n=10 mean 0.4322 sd 0.0261 95% CI 0.4135-0.4509 | m3 0.4452 born0 0.4259 m3s2 0.4004 m3s3 0.4800 r1 0.4325 r2 0.4384 r3 0.4348 r4 0.4467 r5 0.3834 r6 0.4346 | IQM 0.4797 (stratified bootstrap 95% 0.4563-0.5017)
+FAMILIES nofm bench: bandit4 0.617 context 0.519 detour 0.367 distract 0.011 harlow 0.545 maze 0.310 observe 0.543 probreversal 0.798 tool 0.010 watermaze 0.602
+PROB-IMPROVEMENT fm/dbe fresh vs RecurrentPPO c14 (10 seeds at 77M, block 700000): 1.000
+PROB-IMPROVEMENT fm/dbe fresh vs RL2 no act input c16 (10 seeds at 77M, block 700000): 1.000
+PROB-IMPROVEMENT fm/dbe fresh vs PPO c22 (10 seeds at 77M, block 700000): 1.000
+VERDICT PASS paper-e1 ten raisings fm/dbe fresh 0.498 (sd 0.025, 95% CI 0.480-0.515) vs best tuned baseline RL2 no act input c16 0.094; lowest raising 0.447; 5.3x

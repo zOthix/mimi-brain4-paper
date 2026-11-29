@@ -1,0 +1,205 @@
+
+## cell a: Table 3 cells on fresh seeds [36, 37, 38, 39, 40] (dir <worktree:paper-e6>/native/results/fight/e6-table3)
+| cell | seed | rounds won | last third won (of 34) | last third health a round | first third health | first 3-round match | last-third matches won |
+|---|---|---|---|---|---|---|---|
+| ERHEA_PI newborn | 36 | 59 | 24 | +92.7 | +21.1 | lost | 0.82 |
+| ERHEA_PI newborn | 37 | 54 | 25 | +107.8 | -95.9 | lost | 0.91 |
+| ERHEA_PI newborn | 38 | 46 | 25 | +105.3 | -138.4 | lost | 0.73 |
+| ERHEA_PI newborn | 39 | 29 | 13 | -53.9 | -147.9 | lost | 0.18 |
+| ERHEA_PI newborn | 40 | 73 | 33 | +206.7 | -67.5 | lost | 1.00 |
+| ERHEA_PI kept | 36 | 82 | 31 | +207.3 | +13.7 | lost | 1.00 |
+| ERHEA_PI kept | 37 | 66 | 27 | +136.7 | -96.3 | won | 0.82 |
+| ERHEA_PI kept | 38 | 77 | 32 | +207.3 | -4.8 | lost | 1.00 |
+| ERHEA_PI kept | 39 | 80 | 28 | +121.5 | +106.3 | lost | 0.91 |
+| ERHEA_PI kept | 40 | 41 | 25 | +65.5 | -212.6 | lost | 0.73 |
+| ERHEA_PI second | 136 | 90 | 32 | +240.5 | +139.8 | lost | 0.91 |
+| ERHEA_PI second | 137 | 62 | 30 | +160.9 | -34.8 | lost | 1.00 |
+| ERHEA_PI second | 138 | 54 | 31 | +231.6 | -94.5 | lost | 0.91 |
+| ERHEA_PI second | 139 | 45 | 26 | +113.4 | -144.2 | lost | 0.91 |
+| ERHEA_PI second | 140 | 73 | 30 | +141.1 | -31.6 | lost | 1.00 |
+| ERHEA_PI newborn2 | 136 | 77 | 30 | +177.1 | +57.1 | won | 1.00 |
+| ERHEA_PI newborn2 | 137 | 71 | 31 | +172.6 | -43.9 | lost | 1.00 |
+| ERHEA_PI newborn2 | 138 | 85 | 34 | +211.6 | +26.9 | lost | 1.00 |
+| ERHEA_PI newborn2 | 139 | 54 | 19 | +37.1 | -68.7 | lost | 0.55 |
+| ERHEA_PI newborn2 | 140 | 58 | 27 | +131.6 | -132.3 | lost | 0.82 |
+  machines: s36:c6a.2xlarge s37:c6a.2xlarge s38:c6a.2xlarge s39:c6a.2xlarge s40:c6a.2xlarge
+  per seed dW: +7.0 +2.0 +7.0 +15.0 -8.0   dH: +114.6 +28.9 +102.0 +175.4 -141.2
+VERDICT INCONCLUSIVE paper-e6 A-kept-ERHEA_PI (kept - newborn, game seed S): last-third rounds won mean +4.60 [-5.88, +15.08]; secondary health a round mean +55.95 [-95.40, +207.29] -> INCONCLUSIVE
+  per seed dW: +2.0 -1.0 -3.0 +7.0 +3.0   dH: +63.4 -11.7 +20.0 +76.3 +9.5
+VERDICT INCONCLUSIVE paper-e6 A-second-ERHEA_PI (second - newborn2, game seed S+100): last-third rounds won mean +1.60 [-3.18, +6.38]; secondary health a round mean +31.48 [-14.59, +77.56] -> INCONCLUSIVE
+CELL a ERHEA_PI newborn: 5 of 5 seeds; last-third won mean +24.00 [+15.13, +32.87] of 34; health mean +91.71 [-24.23, +207.64] -> LEVEL; (f) first match won 0 of 5, last-third matches won 0.73
+CELL a ERHEA_PI kept: 5 of 5 seeds; last-third won mean +28.60 [+25.02, +32.18] of 34; health mean +147.65 [+72.48, +222.83] -> AHEAD; (f) first match won 1 of 5, last-third matches won 0.89
+CELL a ERHEA_PI second: 5 of 5 seeds; last-third won mean +29.80 [+26.97, +32.63] of 34; health mean +177.51 [+107.83, +247.18] -> AHEAD; (f) first match won 0 of 5, last-third matches won 0.95
+CELL a ERHEA_PI newborn2: 5 of 5 seeds; last-third won mean +28.20 [+21.10, +35.30] of 34; health mean +146.02 [+62.62, +229.43] -> AHEAD; (f) first match won 1 of 5, last-third matches won 0.87
+| cell | seed | rounds won | last third won (of 34) | last third health a round | first third health | first 3-round match | last-third matches won |
+|---|---|---|---|---|---|---|---|
+| PyThunder newborn | 36 | 18 | 10 | -51.1 | -166.6 | lost | 0.09 |
+| PyThunder newborn | 37 | 43 | 22 | +29.9 | -171.1 | lost | 0.73 |
+| PyThunder newborn | 38 | 43 | 22 | +42.9 | -263.0 | lost | 0.82 |
+| PyThunder newborn | 39 | 28 | 17 | -15.4 | -168.3 | lost | 0.45 |
+| PyThunder newborn | 40 | 24 | 12 | -31.5 | -197.8 | lost | 0.18 |
+| PyThunder kept | 36 | 40 | 22 | +36.4 | -138.1 | lost | 0.73 |
+| PyThunder kept | 37 | 50 | 26 | +110.8 | -77.6 | lost | 0.91 |
+| PyThunder kept | 38 | 60 | 31 | +122.2 | -89.5 | lost | 1.00 |
+| PyThunder kept | 39 | 54 | 23 | +41.9 | -83.9 | lost | 0.82 |
+| PyThunder kept | 40 | 42 | 20 | +27.4 | -119.4 | lost | 0.64 |
+| PyThunder second | 136 | 64 | 21 | +19.7 | +9.5 | won | 0.73 |
+| PyThunder second | 137 | 87 | 28 | +125.6 | +118.5 | won | 0.91 |
+| PyThunder second | 138 | 34 | 12 | -47.2 | -151.5 | lost | 0.27 |
+| PyThunder second | 139 | 27 | 10 | -53.7 | -114.1 | lost | 0.27 |
+| PyThunder second | 140 | 57 | 21 | +64.6 | -59.7 | lost | 0.64 |
+| PyThunder newborn2 | 136 | 42 | 12 | -8.6 | -28.9 | lost | 0.27 |
+| PyThunder newborn2 | 137 | 32 | 16 | +3.5 | -198.5 | lost | 0.45 |
+| PyThunder newborn2 | 138 | 31 | 15 | -6.1 | -132.0 | lost | 0.36 |
+| PyThunder newborn2 | 139 | 22 | 18 | -17.1 | -229.1 | lost | 0.64 |
+| PyThunder newborn2 | 140 | 37 | 19 | +1.1 | -136.0 | lost | 0.64 |
+  machines: s36:c6a.2xlarge s37:c6a.2xlarge s38:c6a.2xlarge s39:c6a.2xlarge s40:c6a.2xlarge
+  per seed dW: +12.0 +4.0 +9.0 +6.0 +8.0   dH: +87.5 +80.9 +79.4 +57.3 +58.9
+VERDICT PASS paper-e6 A-kept-PyThunder (kept - newborn, game seed S): last-third rounds won mean +7.80 [+4.03, +11.57]; secondary health a round mean +72.79 [+55.71, +89.87] -> PASS
+  per seed dW: +9.0 +12.0 -3.0 -8.0 +2.0   dH: +28.2 +122.1 -41.1 -36.6 +63.5
+VERDICT INCONCLUSIVE paper-e6 A-second-PyThunder (second - newborn2, game seed S+100): last-third rounds won mean +2.40 [-7.86, +12.66]; secondary health a round mean +27.24 [-58.44, +112.91] -> INCONCLUSIVE
+CELL a PyThunder newborn: 5 of 5 seeds; last-third won mean +16.60 [+9.71, +23.49] of 34; health mean -5.05 [-54.85, +44.76] -> LEVEL; (f) first match won 0 of 5, last-third matches won 0.45
+CELL a PyThunder kept: 5 of 5 seeds; last-third won mean +24.40 [+19.09, +29.71] of 34; health mean +67.74 [+11.88, +123.60] -> AHEAD; (f) first match won 0 of 5, last-third matches won 0.82
+CELL a PyThunder second: 5 of 5 seeds; last-third won mean +18.40 [+9.25, +27.55] of 34; health mean +21.80 [-72.47, +116.07] -> LEVEL; (f) first match won 2 of 5, last-third matches won 0.56
+CELL a PyThunder newborn2: 5 of 5 seeds; last-third won mean +16.00 [+12.60, +19.40] of 34; health mean -5.44 [-15.62, +4.75] -> LEVEL; (f) first match won 0 of 5, last-third matches won 0.47
+| cell | seed | rounds won | last third won (of 34) | last third health a round | first third health | first 3-round match | last-third matches won |
+|---|---|---|---|---|---|---|---|
+| EmcmAi newborn | 36 | 6 | 3 | -162.3 | -239.5 | lost | 0.00 |
+| EmcmAi newborn | 37 | 0 | 0 | -209.6 | -257.0 | lost | 0.00 |
+| EmcmAi newborn | 38 | 18 | 13 | -64.6 | -260.8 | lost | 0.27 |
+| EmcmAi newborn | 39 | 31 | 19 | +12.9 | -211.2 | lost | 0.55 |
+| EmcmAi newborn | 40 | 47 | 21 | +31.3 | -147.5 | lost | 0.64 |
+| EmcmAi kept | 36 | 2 | 2 | -228.6 | -291.2 | lost | 0.00 |
+| EmcmAi kept | 37 | 13 | 10 | -73.7 | -220.7 | lost | 0.27 |
+| EmcmAi kept | 38 | 15 | 11 | -32.8 | -217.8 | lost | 0.27 |
+| EmcmAi kept | 39 | 15 | 6 | -85.9 | -173.2 | lost | 0.18 |
+| EmcmAi kept | 40 | 12 | 6 | -158.4 | -220.9 | lost | 0.00 |
+| EmcmAi second | 136 | 11 | 4 | -124.8 | -164.2 | lost | 0.00 |
+| EmcmAi second | 137 | 4 | 1 | -159.7 | -263.9 | lost | 0.00 |
+| EmcmAi second | 138 | 17 | 9 | -105.4 | -174.3 | lost | 0.18 |
+| EmcmAi second | 139 | 3 | 2 | -138.9 | -259.7 | lost | 0.00 |
+| EmcmAi second | 140 | 15 | 10 | -51.5 | -233.7 | lost | 0.18 |
+| EmcmAi newborn2 | 136 | 6 | 5 | -132.4 | -246.6 | lost | 0.00 |
+| EmcmAi newborn2 | 137 | 28 | 10 | -59.6 | -165.7 | lost | 0.09 |
+| EmcmAi newborn2 | 138 | 14 | 6 | -98.7 | -229.4 | lost | 0.09 |
+| EmcmAi newborn2 | 139 | 5 | 5 | -113.3 | -244.8 | lost | 0.00 |
+| EmcmAi newborn2 | 140 | 14 | 10 | -77.4 | -307.0 | lost | 0.09 |
+  machines: s36:c6a.2xlarge s37:c6a.2xlarge s38:c6a.2xlarge s39:c6a.2xlarge s40:c6a.2xlarge
+  per seed dW: -1.0 +10.0 -2.0 -13.0 -15.0   dH: -66.2 +135.9 +31.9 -98.8 -189.7
+VERDICT INCONCLUSIVE paper-e6 A-kept-EmcmAi (kept - newborn, game seed S): last-third rounds won mean -4.20 [-16.78, +8.38]; secondary health a round mean -37.38 [-192.73, +117.96] -> INCONCLUSIVE
+  per seed dW: -1.0 -9.0 +3.0 -3.0 +0.0   dH: +7.5 -100.1 -6.7 -25.5 +25.9
+VERDICT INCONCLUSIVE paper-e6 A-second-EmcmAi (second - newborn2, game seed S+100): last-third rounds won mean -2.00 [-7.55, +3.55]; secondary health a round mean -19.77 [-80.23, +40.69] -> INCONCLUSIVE
+CELL a EmcmAi newborn: 5 of 5 seeds; last-third won mean +11.20 [-0.46, +22.86] of 34; health mean -78.48 [-209.91, +52.94] -> LEVEL; (f) first match won 0 of 5, last-third matches won 0.29
+CELL a EmcmAi kept: 5 of 5 seeds; last-third won mean +7.00 [+2.52, +11.48] of 34; health mean -115.86 [-212.21, -19.52] -> BEHIND; (f) first match won 0 of 5, last-third matches won 0.15
+CELL a EmcmAi second: 5 of 5 seeds; last-third won mean +5.20 [+0.13, +10.27] of 34; health mean -116.06 [-167.17, -64.95] -> BEHIND; (f) first match won 0 of 5, last-third matches won 0.07
+CELL a EmcmAi newborn2: 5 of 5 seeds; last-third won mean +7.20 [+3.99, +10.41] of 34; health mean -96.29 [-131.93, -60.65] -> BEHIND; (f) first match won 0 of 5, last-third matches won 0.05
+
+## cell b: library on / off, newborn, seeds [41, 42, 43, 44, 45] (dir <worktree:paper-e6>/native/results/fight/e6-lib)
+| cell | seed | rounds won | last third won (of 34) | last third health a round | first third health | first 3-round match | last-third matches won |
+|---|---|---|---|---|---|---|---|
+| ERHEA_PI libon | 41 | 43 | 27 | +140.2 | -182.7 | lost | 0.73 |
+| ERHEA_PI libon | 42 | 67 | 23 | +89.4 | -13.7 | lost | 0.91 |
+| ERHEA_PI libon | 43 | 69 | 30 | +164.2 | -102.2 | lost | 0.91 |
+| ERHEA_PI libon | 44 | 41 | 22 | +67.4 | -166.5 | lost | 0.82 |
+| ERHEA_PI libon | 45 | 58 | 29 | +145.3 | -134.1 | lost | 0.91 |
+| ERHEA_PI liboff | 41 | 6 | 1 | -244.6 | -181.3 | lost | 0.00 |
+| ERHEA_PI liboff | 42 | 10 | 4 | -180.5 | -200.1 | lost | 0.00 |
+| ERHEA_PI liboff | 43 | 7 | 3 | -202.2 | -230.5 | lost | 0.09 |
+| ERHEA_PI liboff | 44 | 12 | 10 | -86.6 | -276.9 | lost | 0.36 |
+| ERHEA_PI liboff | 45 | 6 | 1 | -184.5 | -183.4 | lost | 0.00 |
+  machines: s41:c6a.2xlarge s42:c6a.2xlarge s43:c6a.2xlarge s44:c6a.2xlarge s45:c6a.2xlarge
+  per seed dW: +26.0 +19.0 +27.0 +12.0 +28.0   dH: +384.8 +270.0 +366.4 +154.0 +329.8
+VERDICT PASS paper-e6 B-ERHEA_PI (library on - off): last-third rounds won mean +22.40 [+13.95, +30.85]; secondary health a round mean +300.98 [+185.34, +416.61] -> PASS
+CELL b ERHEA_PI libon: 5 of 5 seeds; last-third won mean +26.20 [+21.78, +30.62] of 34; health mean +121.31 [+70.53, +172.08] -> AHEAD; (f) first match won 0 of 5, last-third matches won 0.85
+CELL b ERHEA_PI liboff: 5 of 5 seeds; last-third won mean +3.80 [-0.80, +8.40] of 34; health mean -179.67 [-251.57, -107.77] -> BEHIND; (f) first match won 0 of 5, last-third matches won 0.09
+| cell | seed | rounds won | last third won (of 34) | last third health a round | first third health | first 3-round match | last-third matches won |
+|---|---|---|---|---|---|---|---|
+| TeraThunder libon | 41 | 32 | 17 | +25.3 | -135.7 | lost | 0.55 |
+| TeraThunder libon | 42 | 1 | 1 | -224.4 | -279.6 | lost | 0.00 |
+| TeraThunder libon | 43 | 1 | 1 | -207.1 | -288.0 | lost | 0.00 |
+| TeraThunder libon | 44 | 0 | 0 | -217.8 | -308.4 | lost | 0.00 |
+| TeraThunder libon | 45 | 11 | 5 | -155.6 | -254.1 | lost | 0.09 |
+| TeraThunder liboff | 41 | 0 | 0 | -274.8 | -282.9 | lost | 0.00 |
+| TeraThunder liboff | 42 | 0 | 0 | -256.2 | -311.5 | lost | 0.00 |
+| TeraThunder liboff | 43 | 1 | 0 | -295.6 | -310.7 | lost | 0.00 |
+| TeraThunder liboff | 44 | 0 | 0 | -301.7 | -319.8 | lost | 0.00 |
+| TeraThunder liboff | 45 | 0 | 0 | -314.8 | -326.8 | lost | 0.00 |
+  machines: s41:c6a.2xlarge s42:c6a.2xlarge s43:c6a.2xlarge s44:c6a.2xlarge s45:c6a.2xlarge
+  per seed dW: +17.0 +1.0 +1.0 +0.0 +5.0   dH: +300.1 +31.8 +88.6 +83.9 +159.2
+VERDICT INCONCLUSIVE paper-e6 B-TeraThunder (library on - off): last-third rounds won mean +4.80 [-4.00, +13.60]; secondary health a round mean +132.72 [+3.67, +261.78] -> PASS
+CELL b TeraThunder libon: 5 of 5 seeds; last-third won mean +4.80 [-4.00, +13.60] of 34; health mean -155.91 [-286.08, -25.73] -> BEHIND; (f) first match won 0 of 5, last-third matches won 0.13
+CELL b TeraThunder liboff: 5 of 5 seeds; last-third won mean +0.00 [+0.00, +0.00] of 34; health mean -288.63 [-317.41, -259.85] -> BEHIND; (f) first match won 0 of 5, last-third matches won 0.00
+
+## cell c: reset library (tsW, dir <worktree:paper-e6-stack>/native/results/fight/e6-reset) against stackW (dir <worktree:paper-e6-stack>/native/results/fight/e6-stackW-ref), 8 fights, seeds [31, 32, 33]
+| stackW | 31 | rounds won fights 1-8: 73 80 91 92 93 94 91 96 | slope +2.69 | fights 2-8 mean last third won 30.9 of 34, health +187.8, first third +191.5 |
+| stackW | 32 | rounds won fights 1-8: 71 88 91 92 94 96 83 83 | slope +0.90 | fights 2-8 mean last third won 30.7 of 34, health +230.3, first third +246.9 |
+| stackW | 33 | rounds won fights 1-8: 55 74 86 92 92 94 94 91 | slope +4.48 | fights 2-8 mean last third won 29.7 of 34, health +172.5, first third +172.4 |
+| tsW | 31 | rounds won fights 1-8: 69 77 70 56 34 44 50 63 | slope -3.30 | fights 2-8 mean last third won 22.6 of 34, health +65.2, first third -60.2 |
+| tsW | 32 | rounds won fights 1-8: 69 85 71 78 80 95 73 88 | slope +1.75 | fights 2-8 mean last third won 28.7 of 34, health +170.0, first third +60.6 |
+| tsW | 33 | rounds won fights 1-8: 19 68 75 68 88 66 68 80 | slope +5.00 | fights 2-8 mean last third won 30.1 of 34, health +162.5, first third -5.4 |
+  per seed dW: +8.3 +2.0 -0.4   dH: +122.6 +60.3 +10.0
+VERDICT INCONCLUSIVE paper-e6 C (stack - reset, mean over fights 2-8): last-third rounds won mean +3.29 [-7.89, +14.46]; secondary health a round mean +64.28 [-75.86, +204.41] -> INCONCLUSIVE
+  (published pair, no verdict) first third of fights 2-8, stack - reset: +251.7 +186.3 +177.9
+
+## cell d: ERHEA_PI on the game's clock, seeds [46, 47, 48, 49, 50] (dir <worktree:paper-e6-rt>/native/results/fight/e6-rt)
+| cell | seed | rounds won | last third won (of 34) | last third health a round | first third health | first 3-round match | last-third matches won |
+|---|---|---|---|---|---|---|---|
+| rt newborn | 46 | 80 | 32 | +255.0 | +42.8 | lost | 1.00 |
+| rt newborn | 47 | 57 | 30 | +170.6 | -68.3 | lost | 0.91 |
+| rt newborn | 48 | 46 | 23 | +51.1 | -98.9 | lost | 0.82 |
+| rt newborn | 49 | 67 | 27 | +203.5 | -61.0 | lost | 0.73 |
+| rt newborn | 50 | 61 | 31 | +159.7 | -103.7 | lost | 1.00 |
+| rt second | 146 | 94 | 33 | +182.5 | +251.0 | won | 1.00 |
+| rt second | 147 | 92 | 32 | +191.0 | +225.0 | won | 1.00 |
+| rt second | 148 | 79 | 31 | +195.6 | +89.3 | won | 1.00 |
+| rt second | 149 | 86 | 27 | +130.8 | +193.5 | lost | 0.82 |
+| rt second | 150 | 91 | 33 | +199.2 | +182.6 | lost | 1.00 |
+| seed | life | machine | late ours | late bot | bot mean ms a frame | bot slowest ms |
+|---|---|---|---|---|---|---|
+| 46 | newborn | c6a.2xlarge | 0.00% | 1.22% | 0.87 | 42 |
+| 46 | second | c6a.2xlarge | 0.00% | 1.24% | 0.96 | 44 |
+| 47 | newborn | c6a.2xlarge | 0.00% | 1.38% | 1.12 | 36 |
+| 47 | second | c6a.2xlarge | 0.00% | 1.40% | 0.98 | 46 |
+| 48 | newborn | c6a.2xlarge | 0.00% | 1.66% | 1.44 | 45 |
+| 48 | second | c6a.2xlarge | 0.00% | 1.22% | 1.08 | 41 |
+| 49 | newborn | c6a.2xlarge | 0.00% | 1.33% | 1.19 | 40 |
+| 49 | second | c6a.2xlarge | 0.00% | 1.23% | 1.01 | 40 |
+| 50 | newborn | c6a.2xlarge | 0.00% | 1.59% | 1.17 | 50 |
+| 50 | second | c6a.2xlarge | 0.00% | 1.54% | 1.03 | 30 |
+  per seed dW: +1.0 +2.0 +8.0 +0.0 +2.0   dH: -72.5 +20.4 +144.5 -72.7 +39.5
+VERDICT INCONCLUSIVE paper-e6 D (second - newborn, the game's clock): last-third rounds won mean +2.60 [-1.29, +6.49]; secondary health a round mean +11.84 [-100.41, +124.08] -> INCONCLUSIVE
+CELL d newborn: 5 of 5 seeds; last-third won mean +28.60 [+24.07, +33.13] of 34; health mean +167.98 [+74.71, +261.26] -> AHEAD; (f) first match won 0 of 5, last-third matches won 0.89
+CELL d second: 5 of 5 seeds; last-third won mean +31.20 [+28.11, +34.29] of 34; health mean +179.82 [+144.93, +214.71] -> AHEAD; (f) first match won 3 of 5, last-third matches won 0.96
+
+## cell e: PORT against PORT0, two lives, seeds [91, 92, 93, 94, 95] (dir <worktree:paper-e6-port>/native/results/fight/e6-port)
+| cell | seed | rounds won | last third won (of 34) | last third health a round | first third health | first 3-round match | last-third matches won |
+|---|---|---|---|---|---|---|---|
+| PORT life 1 | 91 | 64 | 27 | +168.8 | -24.5 | lost | 0.91 |
+| PORT life 1 | 92 | 2 | 0 | -210.9 | -221.8 | lost | 0.00 |
+| PORT life 1 | 93 | 58 | 30 | +147.3 | -88.6 | lost | 0.91 |
+| PORT life 1 | 94 | 73 | 28 | +170.9 | +29.7 | lost | 1.00 |
+| PORT life 1 | 95 | 73 | 29 | +170.8 | -44.4 | lost | 1.00 |
+| PORT life 2 | 191 | 94 | 34 | +249.4 | +221.2 | won | 1.00 |
+| PORT life 2 | 192 | 50 | 29 | +106.1 | -171.2 | lost | 1.00 |
+| PORT life 2 | 193 | 91 | 32 | +239.3 | +173.6 | won | 1.00 |
+| PORT life 2 | 194 | 93 | 33 | +259.0 | +165.4 | won | 1.00 |
+| PORT life 2 | 195 | 89 | 29 | +205.9 | +224.2 | won | 1.00 |
+| PORT0 life 1 | 91 | 83 | 34 | +233.6 | +71.2 | lost | 1.00 |
+| PORT0 life 1 | 92 | 30 | 15 | +0.9 | -78.3 | lost | 0.36 |
+| PORT0 life 1 | 93 | 64 | 33 | +180.9 | -184.0 | lost | 1.00 |
+| PORT0 life 1 | 94 | 70 | 25 | +87.6 | +13.2 | lost | 0.91 |
+| PORT0 life 1 | 95 | 59 | 29 | +150.5 | -119.2 | lost | 0.91 |
+| PORT0 life 2 | 191 | 98 | 34 | +248.7 | +233.2 | won | 1.00 |
+| PORT0 life 2 | 192 | 32 | 9 | -58.6 | -64.9 | lost | 0.18 |
+| PORT0 life 2 | 193 | 86 | 25 | +98.5 | +240.0 | won | 0.91 |
+| PORT0 life 2 | 194 | 96 | 33 | +245.1 | +210.5 | won | 1.00 |
+| PORT0 life 2 | 195 | 71 | 27 | +125.1 | +88.9 | won | 0.91 |
+  machines: s91:c6a.2xlarge s92:c6a.2xlarge s93:c6a.2xlarge s94:host-laptop s95:c6a.2xlarge
+  per seed dW: -7.0 -15.0 -3.0 +3.0 +0.0   dH: -64.8 -211.8 -33.6 +83.3 +20.3
+VERDICT INCONCLUSIVE paper-e6 E1 (PORT - PORT0, life 1): last-third rounds won mean -4.40 [-13.07, +4.27]; secondary health a round mean -41.32 [-178.70, +96.07] -> INCONCLUSIVE
+  per seed dW: +0.0 +20.0 +7.0 +0.0 +2.0   dH: +0.6 +164.7 +140.8 +13.9 +80.7
+VERDICT INCONCLUSIVE paper-e6 E2 (PORT - PORT0, life 2 (mind and library kept)): last-third rounds won mean +5.80 [-4.68, +16.28]; secondary health a round mean +80.14 [-10.96, +171.24] -> INCONCLUSIVE
+CELL e PORT life1: 5 of 5 seeds; last-third won mean +22.80 [+6.92, +38.68] of 34; health mean +89.38 [-119.35, +298.10] -> LEVEL; (f) first match won 0 of 5, last-third matches won 0.76
+CELL e PORT life2: 5 of 5 seeds; last-third won mean +31.40 [+28.54, +34.26] of 34; health mean +211.91 [+134.38, +289.45] -> AHEAD; (f) first match won 4 of 5, last-third matches won 1.00
+CELL e PORT0 life1: 5 of 5 seeds; last-third won mean +27.20 [+17.65, +36.75] of 34; health mean +130.69 [+19.31, +242.08] -> AHEAD; (f) first match won 0 of 5, last-third matches won 0.84
+CELL e PORT0 life2: 5 of 5 seeds; last-third won mean +25.60 [+13.14, +38.06] of 34; health mean +131.77 [-25.16, +288.70] -> LEVEL; (f) first match won 4 of 5, last-third matches won 0.80

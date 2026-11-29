@@ -1,0 +1,12 @@
+E2 blind families SEAL (rule paper-e2, p0-runplan.md). Committed BEFORE any agent or baseline has lived these families.
+Writer: a fresh, isolated Sonnet agent given only SPEC.md and blind_family.h (brief verbatim in BRIEF.md); finished 2026-11-26 22:09 PKT.
+It reported reading only those two files; it wrote one stray scratch file outside its folder (/tmp/claude-1000/chk.txt, its own check output).
+Its own check (32 lives x 12,000 thoughts a family): random policy 0.000 on all 8; oracle 0.833-0.933 (README.md).
+Families: bandit3 cuemap5 relevantfeature delaymatch hiddengoal cuecorner sequence4 linearrule
+sha256:
+9d5db5af7bbc301eeec2b35afd254d598499b4193271aa96fbe12bcd7ee8c82f  families.c
+54dc985c654ab7fdcbb7ed11ae941168269364dd4827551dd2834c6571daedbe  README.md
+95de2b740eff22b7ca85a8e51c30a3549461ce1b1a44cd7ca5ebf329f91b444e  check.c
+5b8a568d8d2556f4510c45befa3004c324893fa2d714583c94c9bbddeb7f645a  blind_family.h
+71d9b521a9a290e09d981b6339da759420d1fac555c9822e1cddc55da8ba2fd0  SPEC.md
+Allowed after the seal: only crash or interface fixes in the harness adapter (never in families.c), each logged here with a new hash.

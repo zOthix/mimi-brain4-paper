@@ -1,0 +1,6 @@
+type=host-laptop
+lifecycle=local
+cpus=8
+model=AMD Ryzen 7 5800H with Radeon Graphics
+date=2026-11-26T22:02:32Z
+commit=4fd3f4f0

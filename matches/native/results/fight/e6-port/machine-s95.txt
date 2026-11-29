@@ -1,0 +1,6 @@
+type=c6a.2xlarge
+lifecycle=spot
+cpus=8
+model=AMD EPYC 7R13 Processor
+date=2026-11-26T22:06:27Z
+commit=4fd3f4f0

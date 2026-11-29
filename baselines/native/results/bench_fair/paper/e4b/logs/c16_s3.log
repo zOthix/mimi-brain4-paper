@@ -1,0 +1,1 @@
+OUR-RL2 bandit n=100 k=5 c16 seed 3 after 20000000 steps (8729 s): det 68.92 +- 0.64  sampled 67.74 +- 0.63 | published RL2 78.7 Random 49.9

@@ -1,0 +1,6 @@
+type=host-Proxmox-VE
+lifecycle=local
+cpus=16
+model=AMD EPYC 7401P 24-Core Processor
+date=2026-11-28T15:40:46Z
+commit=09bcf3fb

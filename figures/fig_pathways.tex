@@ -1,0 +1,173 @@
+% Fig. 2 (fig:pathways): fast/slow parameters and deployment-time update pathways. Three panels.
+% Spec: figs/FIGURE-SPEC.md, Figure 2. Units: 1 = 1 mm.
+\documentclass[border=2pt]{standalone}
+\input{figstyle}
+\tikzset{
+  cell/.style={draw,line width=.4pt,minimum width=18mm,minimum height=6.2mm,inner sep=0.5pt,align=center,font=\fs\sffamily},
+  cO/.style={cell,fill=cPla,draw=cPlaD},
+  cG/.style={cell,fill=cFrz},
+  cH/.style={cell,pattern={Lines[angle=45,distance=1.3mm,line width=.35pt]},pattern color=black!45},
+  cW/.style={cell,dotted,fill=white},
+  gstop/.style={-{Bar[width=2mm]},line width=.3pt,draw=cGrad,dash pattern=on 1.5pt off 1pt},
+  gthin/.style={->,line width=.5pt,draw=cGrad,dash pattern=on 2pt off 1.2pt},
+  gthick/.style={->,line width=.9pt,draw=cGrad,dash pattern=on 2.2pt off 1.2pt},
+}
+\begin{document}
+\begin{tikzpicture}
+
+% =====================================================================================================
+% (a) Parameter groups and their status
+% =====================================================================================================
+\begin{scope}[shift={(0,0)}]
+\node[panel] at (0,64) {(a) Parameter groups and their status};
+\node[dim,anchor=south west] at (0,55) {group (weights)};
+\node[dim,anchor=south] at (42,55) {meta-training};
+\node[dim,anchor=south,align=center] at (61.5,55) {deployment (suite)};
+\draw[line width=.4pt] (0,55) -- (71,55);
+% row centres
+\def\rA{51.5}\def\rB{44.5}\def\rC{37.5}\def\rD{30.5}\def\rE{23.5}\def\rF{16.5}\def\rG{6.5}
+\foreach \y/\t in {\rA/{GRU $W_x,U_h,b,b_{nh}$\\(17{,}728)},
+                   \rB/{policy heads $W_\mu,b_\mu$\\(780)},
+                   \rC/{slow direct maps $S$\\(288)},
+                   \rD/{fast direct maps $F$\\(288)},
+                   \rE/{value head $w_v,s_v,b_v$\\(89)},
+                   \rF/{auxiliary heads, $\zeta$ layer\\(4{,}709)}}
+  \node[dim,anchor=west,align=left] at (0,\y) {\t};
+% meta-training column
+\node[cO] at (42,\rA) {$\eta$};
+\node[cO] at (42,\rB) {$\eta$;\ $\eta\kappa_f$ (biases)};
+\node[cH] at (42,\rC) {}; \node[fill=white,inner sep=.6pt,font=\fs\sffamily] at (42,\rC) {not trained};
+\node[cH] at (42,\rD) {}; \node[fill=white,inner sep=.6pt,font=\fs\sffamily] at (42,\rD) {disabled};
+\node[cO] at (42,\rE) {};
+\node[cO] at (42,\rF) {$\eta\kappa_m$};
+% deployment column
+\node[cG] (dA) at (61.5,\rA) {};
+\fill[cPla] (dA.south west) rectangle ($(dA.north west)+(0.97,0)$); % 960/17,728 = 5.4 % of the 18 mm cell
+\draw[line width=.4pt] (dA.south west) rectangle (dA.north east);
+\draw[cPlaD,line width=.4pt] ($(dA.south west)+(0.97,0)$) -- ($(dA.north west)+(0.97,0)$);
+\node[font=\fs\sffamily,align=center,anchor=center] at (62,\rA) {${\le}\,960$ unfrozen\\inputs, step $\eta\kappa_u$};
+\node[cG] at (61.5,\rB) {};
+\node[cG] at (61.5,\rC) {};
+\node[cO] at (61.5,\rD) {$\eta\kappa_f\kappa_F$};
+\node[cG] at (61.5,\rE) {};
+\node[cG] at (61.5,\rF) {};
+% separator and the non-gradient row
+\draw[line width=.4pt,densely dashed,black!50] (0,11.5) -- (71,11.5);
+\node[dim,anchor=west,align=left] at (0,\rG) {non-gradient state: head\\predictors, running\\statistics, $h_t$};
+\node[cW,minimum height=7mm] at (42,\rG) {adapts};
+\node[cW,minimum height=7mm] at (61.5,\rG) {adapts};
+% stacked bar, to scale: 22,634 grey | 288 orange | 960 orange-hatched (of 60 mm)
+\def\bx{8}\def\by{-4.5}
+\fill[cFrz] (\bx,\by) rectangle ++(56.86,3.2);
+\fill[cPla] (\bx+56.86,\by) rectangle ++(0.72,3.2);
+\fill[cPla] (\bx+57.58,\by) rectangle ++(2.42,3.2);
+\fill[pattern={Lines[angle=45,distance=0.8mm,line width=.3pt]},pattern color=cPlaD] (\bx+57.58,\by) rectangle ++(2.42,3.2);
+\draw[line width=.4pt] (\bx,\by) rectangle ++(60,3.2);
+\draw[line width=.3pt] (\bx+56.86,\by) -- ++(0,3.2);
+\node[dim,anchor=east] at (\bx,\by+1.6) {$\theta$};
+\node[dim,anchor=center] at (\bx+28.4,\by+1.6) {22{,}634 frozen (94.8\,\%)};
+\node[dim,anchor=north east] at (\bx+60,\by-0.3) {plastic at deployment: $288+{\le}\,960$ of 23{,}882};
+\end{scope}
+
+% =====================================================================================================
+% (b) Update pathway at deployment
+% =====================================================================================================
+\begin{scope}[shift={(77,0)}]
+\node[panel] at (0,64) {(b) Update pathway at deployment};
+\node[dim,anchor=north east,align=right] at (72,58.5) {one Adam step every $K_u$ steps\\and at episode end};
+\def\yy{30}
+\node[lab] (bx) at (2.5,\yy) {$x_t$};
+\node[frz,minimum width=16mm,minimum height=13mm] (bg) at (20,\yy) {};
+\fill[cPla] (bg.south west) rectangle ($(bg.north west)+(1.6,0)$);
+\draw[cPlaD,line width=1pt] ($(bg.south west)+(1.6,0)$) -- ($(bg.north west)+(1.6,0)$);
+\draw[line width=.5pt,rounded corners=1.5pt] (bg.south west) rectangle (bg.north east);
+\node at (21,32.5) {GRU};
+\node[dim,anchor=south west,align=left] (flag) at (0,34.6) {flagged columns\\of $W_x$};
+\draw[line width=.35pt,cPlaD] (6.5,35.2) -- ($(bg.north west)+(0.8,-0.8)$);
+\node[dim,anchor=south west,align=left,text=cGrad] at (0,42.2) {BPTT through the window;\\applied to flagged\\columns only};
+\node[frz,minimum width=12mm,minimum height=8mm] (bp) at (40,\yy) {head};
+\node[op] (bs) at (54,\yy) {$+$};
+\node[op,minimum size=6mm] (bm) at (62.5,\yy) {\fd$\sim$};
+\node[lab] (ba) at (70,\yy) {$a_t$};
+\node[frz,minimum width=10mm,minimum height=6mm] (bS) at (41,46) {$S$};
+\node[pla,minimum width=10mm,minimum height=6mm] (bF) at (58.5,46) {$F$};
+\node[frz,minimum width=12mm,minimum height=7mm] (bv) at (40,14) {value};
+\draw[act] (bx.east) -- (bg.west);
+\draw[act] (bg.east) -- (bp.west);
+\node[junc] (bj) at (31,\yy) {};
+\draw[act] (bj) |- (bv.west);
+\draw[act] (bp.east) -- (bs.west);
+\draw[act] (bS.east) -| (52.3,32.1);
+\draw[act,draw=cPlaD] (54.9,43) -- (54.9,32.35);
+\draw[act] (bs.east) -- (bm.west);
+\draw[act] (bm.east) -- (ba.west);
+% loss node and the frozen critic
+\node[op] (bL) at (64,14) {$\mathcal L$};
+\draw[thin,line width=.4pt] ([yshift=.9mm]bv.east) -- node[dim,above]{$V_j$ (frozen)} ([yshift=.9mm]bL.west);
+\draw[gstop] ([yshift=-1.3mm]bL.west) -- ([yshift=-1.3mm]bv.east);
+\node[note,anchor=north east,align=right] at (72,10.6) {clipped surrogate +\\saturation penalty;\\$\hat A_j$ from the frozen $V$};
+% gradients
+\draw[gthin] (bL.north west) -- node[dim,right,text=cGrad,pos=.45]{$\partial\mathcal L/\partial\mu$} (bs.south east);
+\draw[gthick] (56.4,30.9) -- node[dim,right,text=cGrad,pos=.55]{applied} (56.4,43);
+\draw[gstop] (51.6,31.6) -- (50.2,31.6) -- (50.2,43.6) -- (46.3,43.6);
+% BPTT path: sum -> head -> GRU -> stripe, below the forward row
+\def\yg{27.4}
+\draw[cGrad,line width=.5pt,dash pattern=on 2pt off 1.2pt] (51.6,28.6) -- (51,\yg) -- (26,\yg);
+\draw[gthick] (26,\yg) -- (13.6,\yg);
+% computed, not applied: into the head and the grey body of the GRU
+\draw[gstop] (43,\yg) -- (43,28.4);
+\draw[gstop] (24,\yg) -- (24,26.6);
+% window under the GRU
+\foreach \i in {0,...,5} \draw[line width=.35pt,fill=white] (3+2.9*\i,17.5) rectangle ++(2.3,2.3);
+\node[font=\fd] at (21.7,18.65) {$\cdots$};
+\foreach \i in {0,1} \draw[line width=.35pt,fill=white] (24.3+2.9*\i,17.5) rectangle ++(2.3,2.3);
+\draw[decorate,decoration={brace,mirror,amplitude=1mm},line width=.4pt] (3,16.6) -- (29.5,16.6);
+\node[dim,anchor=north] at (16.25,15) {window, $T=48$ steps};
+% after-update: the state is recomputed with the new parameters
+\draw[act,line width=.5pt] (3,19) .. controls (0,21) and (2,24.5) .. ([yshift=-3.5mm]bg.west);
+\node[note,anchor=north west,align=left] at (0,11.2) {after each update, the\\state is recomputed with\\the new parameters};
+% key for the bar-ended arrows
+\draw[gstop] (0,-1.8) -- ++(7,0); \node[note,anchor=west] at (7.8,-1.8) {computed, not applied (frozen)};
+\end{scope}
+
+% =====================================================================================================
+% (c) Fast-to-slow consolidation
+% =====================================================================================================
+\begin{scope}[shift={(152.5,0)}]
+\node[panel,align=left] at (0,64) {(c) Fast-to-slow\\\phantom{(c) }consolidation};
+\node[pla,minimum width=11mm,minimum height=8mm] (cF) at (6,44) {$F$};
+\node[frz,minimum width=11mm,minimum height=8mm] (cS) at (31,44) {$S$};
+\draw[->,line width=.8pt] (cF.east) -- (cS.west);
+\node[dim,anchor=south] at (18.5,48.6) {$\tau_c=\kappa F/(1{+}c_\omega\omega)$};
+\node[dim,anchor=north,align=center] at (8,38.6) {$S+F$ unchanged\\by the transfer};
+\node[rule,minimum width=8mm,minimum height=6mm] (cw) at (31,24) {$\omega$};
+\draw[write] (29,40) -- (29,27);
+\draw[inhib,dotted] (33,27) -- (33,40);
+\draw[inhib,dotted] (cw.west) -| (21,43.4);
+\node[note,anchor=east,align=right] at (20.2,27.5) {stiffness lowers\\transfer and step};
+\node[dim,anchor=north east] at (37.5,20.6) {$\omega\mathrel{+}=\lvert\tau_c\rvert+\lvert\Delta S\rvert$};
+% stamp
+\node[draw=black!35,text=black!50,line width=.6pt,rounded corners=2pt,rotate=18,align=center,
+      font=\fd\sffamily\bfseries,inner sep=1.5pt,fill=white,fill opacity=.8,text opacity=1] at (18.5,7)
+  {inactive when slow parameters\\are frozen (suite and few-shot)};
+% TODO(verify): whether consolidation (and self-imitation) are active in the match agent; spec open item.
+\node[note,anchor=north west,align=left,text=black!60] at (0,-2.5) {available when all parameters are\\trained (matches) (to be confirmed)};
+\end{scope}
+
+% =====================================================================================================
+% legend strip
+% =====================================================================================================
+\begin{scope}[shift={(0,-15)}]
+  \legbox{0}{0}{frz}{frozen at deployment}
+  \legbox{34}{0}{pla}{receives a non-zero step}
+  \node[cH,minimum width=6mm,minimum height=3.5mm,anchor=west] at (75,0) {};
+  \node[note,anchor=west] at (81.8,0) {not trained in that phase};
+  \legbox{119}{0}{rule}{non-gradient, adapts}
+  \legarrow{154}{0}{grad}{learning signal}
+\end{scope}
+
+% panel separators
+\draw[black!25,line width=.4pt] (74.5,-9) -- (74.5,64);
+\draw[black!25,line width=.4pt] (150,-9) -- (150,64);
+\end{tikzpicture}
+\end{document}

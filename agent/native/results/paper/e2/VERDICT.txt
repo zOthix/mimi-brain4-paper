@@ -1,0 +1,21 @@
+TABLE fm dbe blind fresh: n=10 mean 0.0672 sd 0.0034 95% CI 0.0648-0.0696 | m3 0.0656 born0 0.0627 m3s2 0.0735 m3s3 0.0683 r1 0.0709 r2 0.0679 r3 0.0665 r4 0.0684 r5 0.0655 r6 0.0627 | IQM 0.0522 (stratified bootstrap 95% 0.0502-0.0541)
+FAMILIES fm: bandit3 0.030 cuemap5 0.165 relevantfeature 0.105 delaymatch 0.000 hiddengoal 0.061 cuecorner 0.002 sequence4 0.012 linearrule 0.161
+TABLE nofm dbe blind fresh: n=10 mean 0.0843 sd 0.0045 95% CI 0.0811-0.0875 | m3 0.0816 born0 0.0772 m3s2 0.0908 m3s3 0.0881 r1 0.0889 r2 0.0814 r3 0.0826 r4 0.0890 r5 0.0817 r6 0.0818 | IQM 0.0803 (stratified bootstrap 95% 0.0758-0.0847)
+FAMILIES nofm: bandit3 0.182 cuemap5 0.114 relevantfeature 0.108 delaymatch 0.000 hiddengoal 0.086 cuecorner 0.007 sequence4 0.013 linearrule 0.165
+BASELINE ppo: 10 seeds pooled mean 0.0569 se 0.0031 | bandit3 0.262 cuemap5 0.112 relevantfeature 0.034 delaymatch 0.000 hiddengoal 0.000 cuecorner 0.000 sequence4 0.009 linearrule 0.039
+BASELINE rl2na: 10 seeds pooled mean 0.0438 se 0.0048 | bandit3 0.209 cuemap5 0.094 relevantfeature 0.012 delaymatch 0.003 hiddengoal 0.014 cuecorner 0.000 sequence4 0.004 linearrule 0.014
+BASELINE rppo: 10 seeds pooled mean 0.0402 se 0.0037 | bandit3 0.198 cuemap5 0.075 relevantfeature 0.017 delaymatch 0.001 hiddengoal 0.000 cuecorner 0.000 sequence4 0.004 linearrule 0.026
+CAVEAT all-zero act scores (no learner): bandit3 0.276 cuemap5 0.127 sequence4 0.014; random about 0 on all 8
+PROB-IMPROVEMENT fm/dbe blind vs ppo (10 seeds): 0.780
+PROB-IMPROVEMENT fm/dbe blind vs rl2na (10 seeds): 1.000
+PROB-IMPROVEMENT fm/dbe blind vs rppo (10 seeds): 1.000
+FAMILY bandit3: FAIL ten raisings 0.030 (95% CI 0.029-0.031, lowest 0.028) vs best baseline ppo 0.262  [all-zero act scores 0.276 here]
+FAMILY cuemap5: PASS ten raisings 0.165 (95% CI 0.161-0.169, lowest 0.158) vs best baseline ppo 0.112  [all-zero act scores 0.127 here]
+FAMILY relevantfeature: PASS ten raisings 0.105 (95% CI 0.100-0.110, lowest 0.096) vs best baseline ppo 0.034
+FAMILY delaymatch: FAIL ten raisings 0.000 (95% CI 0.000-0.000, lowest 0.000) vs best baseline rl2na 0.003
+FAMILY hiddengoal: PASS ten raisings 0.061 (95% CI 0.052-0.070, lowest 0.042) vs best baseline rl2na 0.014
+FAMILY cuecorner: PASS ten raisings 0.002 (95% CI 0.002-0.003, lowest 0.001) vs best baseline ppo 0.000
+FAMILY sequence4: PASS ten raisings 0.012 (95% CI 0.011-0.013, lowest 0.009) vs best baseline ppo 0.009  [all-zero act scores 0.014 here]
+FAMILY linearrule: PASS ten raisings 0.161 (95% CI 0.153-0.170, lowest 0.145) vs best baseline ppo 0.039
+PER-FAMILY PASS 6 of 8 (reported; the pooled verdict is the headline)
+VERDICT PASS paper-e2 ten raisings fm/dbe on the 8 blind families 0.067 (sd 0.003, 95% CI 0.065-0.070) vs best tuned baseline ppo 0.057; lowest raising 0.063

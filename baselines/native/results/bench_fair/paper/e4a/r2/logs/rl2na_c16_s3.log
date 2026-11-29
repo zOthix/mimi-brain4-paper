@@ -1,0 +1,2 @@
+CKPT 20M score 0.0000 steps 20000000 wall 4838 nan_skips 0 log_std [0.23432570695877075, 0.3039746582508087, 0.525129497051239]
+rl2na 16 3 tune score 0.0 wall 4911 nan_skips 0 of 4883 

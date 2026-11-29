@@ -1,0 +1,183 @@
+% Fig. 4 (fig:protocol): meta-training -> deployment -> evaluation. Top band and three panels.
+% Spec: figs/FIGURE-SPEC.md, Figure 4. Units: 1 = 1 mm.
+% Tiles are 4.3 mm x 5 mm (spec: 9 x 7), the only size at which 31 tile widths fit in 190 mm.
+\documentclass[border=2pt]{standalone}
+\input{figstyle}
+\tikzset{
+  tile/.style={draw,line width=.4pt,minimum width=4.3mm,minimum height=5mm,inner sep=0pt,fill=cFrz},
+  tileH/.style={tile,fill=cHeld,draw=green!40!black},
+  tileB/.style={tile,fill=white,dashed},
+  lane/.style={fill=black!5,draw=black!30,line width=.3pt},
+  tick/.style={draw=cGrad,line width=.5pt,dash pattern=on .8pt off .5pt},
+  chev/.style={signal,signal to=east,signal from=west,draw,line width=.4pt,fill=white,minimum height=6mm,
+    minimum width=13.6mm,inner sep=.5pt,font=\fs\sffamily,align=center},
+}
+\usetikzlibrary{shapes.symbols}
+\newcommand{\padlock}[1]{% tiny padlock at coordinate #1
+  \draw[line width=.3pt,black!70] ($(#1)+(-.55,.1)$) arc (180:0:.55 and .65);
+  \fill[black!70] ($(#1)+(-.85,-.9)$) rectangle ($(#1)+(.85,.15)$);}
+\begin{document}
+\begin{tikzpicture}
+
+% =====================================================================================================
+% Top band: task families by role
+% =====================================================================================================
+\node[panel] at (0,11) {Task families};
+% meta-training: ten tiles and the weighted one (three tiles wide, in outline)
+\foreach \i in {0,...,9} \node[tile] (tr\i) at (2.65+5*\i,0) {};
+\node[tile,minimum width=14.3mm,fill=white,line width=.6pt] (tw) at (57.15,0) {};
+\node[font=\fs\sffamily,align=center,inner sep=0pt] at (57.15,0) {$\times 3$};
+\node[font=\fs\sffamily,anchor=north east,align=right,text=black!70] at (64.3,-2.9) {paired association,\\weight 3};
+\draw[decorate,decoration={brace,amplitude=1mm},line width=.4pt] (0.5,3.3) -- (64.3,3.3);
+\node[dim,anchor=south] at (32.4,4.6) {meta-training families $\mathcal F_{\text{train}}$ (11)};
+% validation: inner bracket below a subset of the training tiles
+% TODO(verify): number of validation families. Spec placeholder is 3 tiles. sections/04 Table: the search for
+% configurations A and B used 4 families (reversal, nav, memory, gonogo); baseline tuning used 3 (cuereward, match,
+% gonogo); the union is 6.
+\foreach \i in {0,1,2} \draw[line width=1pt] (tr\i.south west) rectangle (tr\i.north east);
+\draw[decorate,decoration={brace,mirror,amplitude=1mm},line width=.4pt] (0.5,-3.3) -- (14.8,-3.3);
+\node[dim,anchor=north west,align=left] at (0,-4.6) {validation $\mathcal F_{\text{val}}$:\\hyperparameter search};
+% held-out
+\foreach \i in {0,...,9} \node[tileH] (ho\i) at (70.65+5*\i,0) {};
+\draw[decorate,decoration={brace,amplitude=1mm},line width=.4pt] (68.5,3.3) -- (117.8,3.3);
+\node[dim,anchor=south west,align=left] at (68.2,4.6) {held-out families $\mathcal F_{\text{test}}$ (10): never sampled in meta-training;\\visible to the authors during development};
+% blind
+\foreach \i in {0,...,7} {\node[tileB] (bl\i) at (152.65+5*\i,0) {}; \padlock{bl\i.center}}
+\draw[decorate,decoration={brace,amplitude=1mm},line width=.4pt] (150.5,3.3) -- (189.8,3.3);
+\node[dim,anchor=south west,align=left] at (150.2,4.6) {blind families (8): sealed\\before evaluation; pending};
+% the line no instance crosses
+\draw[line width=.5pt,double distance=.8pt] (66.3,12) -- (66.3,-86);
+\node[dim,anchor=north] at (66.3,-86.6) {no instance crosses this line};
+
+% =====================================================================================================
+% (a) Meta-training
+% =====================================================================================================
+\node[panel] at (0,-14) {(a) Meta-training};
+\node[dim,anchor=north west,align=left] at (24.5,-17.6) {every 4 steps: average $\theta_{\text{slow}}$,\\both Adam moments,\\head predictors};
+\def\lx{25.5}\def\lr{53.5}
+\foreach \k/\y/\t in {1/-31/agent 1,2/-36.5/agent 2,3/-42/agent 3,4/-50/agent $N$} {
+  \fill[lane] (\lx,\y-2) rectangle (\lr,\y+2);
+  \draw[lane] (\lx,\y-2) rectangle (\lr,\y+2);
+  \node[tile,minimum width=3mm,minimum height=4mm] at (\lx+1.5,\y) {};
+  \node[font=\fs\sffamily,anchor=west,inner sep=0pt,text=black!70] at (\lx+3.4,\y+0.9) {\t};
+  \foreach \j in {0,...,11} \draw[tick] (\lx+4.5+2*\j,\y-1.8) -- (\lx+4.5+2*\j,\y+0.0);
+}
+\node[font=\fd] at (\lx+8,-45.8) {$\vdots$};
+% averaging bars across all lanes, every fourth tick position
+\foreach \j in {3,7,11} \fill[black!45,opacity=.55] (\lx+4.1+2*\j,-53) rectangle ++(0.8,25);
+% segment boundaries: a new task instance
+\foreach \xx in {13.5,24.5} {
+  \draw[line width=.5pt,dotted] (\lx+\xx,-53.5) -- (\lx+\xx,-27.5);
+  \foreach \y in {-31,-36.5,-42,-50} \node[tile,minimum width=1.6mm,minimum height=1.6mm] at (\lx+\xx+1.2,\y+1.1) {};
+}
+\node[dim,anchor=north] at (\lx+14,-53.6) {new task instance};
+\draw[decorate,decoration={brace,mirror,amplitude=1mm},line width=.4pt] (\lr+0.8,-53) -- (\lr+0.8,-28.6);
+\node[dim,anchor=west] at (\lr+1.8,-40.8) {$N{=}128$};
+% local state, brace on the left of the lanes
+\draw[decorate,decoration={brace,amplitude=1mm},line width=.4pt] (\lx-1,-53) -- (\lx-1,-28.6);
+\node[note,anchor=east,align=right] at (\lx-2.5,-40.8) {local to each\\agent: $h_t$,\\window, running\\statistics, $\omega$,\\fast maps\\(disabled)};
+% key, totals, the negative statement
+\draw[tick] (1,-61) -- (1,-58.8); \node[note,anchor=west] at (1.8,-60) {online update (all trained parameters)};
+\fill[black!45,opacity=.55] (0.6,-65.4) rectangle ++(0.8,2.6); \node[note,anchor=west] at (1.8,-64.2) {synchronous parameter averaging};
+\node[dim,anchor=north west,align=left] at (0,-67.8) {200 segments $\times$ 3{,}000 steps\\$=76.8$\,M steps};
+\node[dim,anchor=north west,text=black!70,align=left] at (0,-75.4) {no outer objective; no gradient\\through the within-lifetime updates};
+% output: theta_slow, with ten independent runs behind it
+\foreach \d in {1.6,1.1,0.55} \node[frz,minimum width=9mm,minimum height=7mm,opacity=.35] at (56+\d,-61.5+\d) {};
+\node[frz,minimum width=9mm,minimum height=7mm] (th) at (56,-61.5) {$\theta_{\text{slow}}$};
+\node[dim,anchor=north] at (55.4,-65.4) {$\times$\,10 independent\\runs};
+\draw[act] (\lr-1,-53.6) -- (\lr-1,-56.9);
+\node[rule,text width=21mm,align=left,font=\fs\sffamily,minimum height=6mm] at (51.5,-78.5) {one independent meta-training run = one seed; unit of replication};
+
+% =====================================================================================================
+% (b) Deployment lifetime on a held-out family
+% =====================================================================================================
+\begin{scope}[shift={(69,0)}]
+\node[panel] at (0,-14) {(b) Deployment lifetime on a held-out family};
+\node[frz,minimum width=16mm,minimum height=6mm] (tf) at (8,-23.5) {$\theta_{\text{slow}}$ (frozen)};
+\node[tileH,minimum width=37mm,minimum height=6mm,font=\fs\sffamily,align=center] (ti) at (37,-23.5)
+  {task instance $\tau\sim p(\tau\mid f)$, $f\in\mathcal F_{\text{test}}$};
+\draw[act,rounded corners=1pt] ([yshift=1mm]th.east) ++(1.7,0) -- (-5.2,-60.5) -- (-5.2,-23.5) -- (tf.west);
+\def\la{1}\def\lb{55}
+% lane (i): recurrent state
+\node[dim,anchor=south west] at (\la+11,-31) {(i) recurrent state $h_t$};
+\fill[cFrz] (\la,-36) rectangle (\lb,-31); \draw[line width=.4pt] (\la,-36) rectangle (\lb,-31);
+\draw[line width=.5pt,black!75,domain=0:52.6,samples=200,variable=\s] plot ({\la+1+\s},{-33.5+1.2*sin(\s*55)*cos(\s*13)});
+\foreach \j in {1,...,16} \draw[white,line width=1.1pt] (\la+3.2*\j,-35.6) -- (\la+3.2*\j,-31.4);
+\node[note,anchor=west] at (\lb+3,-33.5) {recomputed after\\each update};
+% lane (ii): parameters
+\node[dim,anchor=south west] at (\la,-39.5) {(ii) parameters: fast maps $F$ (288) + unfrozen inputs (${\le}\,960$)};
+\fill[cPla] (\la,-44.5) rectangle (\lb,-39.5); \draw[cPlaD,line width=1pt] (\la,-44.5) rectangle (\lb,-39.5);
+\foreach \j in {1,...,16} \draw[line width=.6pt,cPlaD!70!black] (\la+3.2*\j,-44.5) -- (\la+3.2*\j,-41.6);
+\node[font=\fs\sffamily,anchor=north west,inner sep=0.5pt] at (\la+0.2,-39.6) {one Adam step every $K_u$ steps};
+\node[note,anchor=west] at (\lb+3,-42) {all other para-\\meters frozen};
+% lane (iii): memory
+\node[dim,anchor=south west] at (\la,-48) {(iii) failure memory (optional); dots: writes};
+\fill[cMem] (\la,-53) rectangle (\lb,-48); \draw[cMemD,line width=.5pt,dashed] (\la,-53) rectangle (\lb,-48);
+\node[tagc] at (\lb,-48) {S};
+\foreach \xx in {2.5,4.1,4.8,7.9,11.2,12.0,12.6,16.4,21.7,22.5,27.3,29.9,30.5,34.6,38.2,43.0,43.9,47.5,51.6}
+  \fill[cMemD] (\la+\xx,{-50.5+0.9*sin(\xx*97)}) circle (.42);
+\node[note,anchor=west] at (\lb+3,-50.5) {outside the\\agent};
+\draw[act] (tf.south) -- (8,-30.2);
+\draw[act] (ti.south) -- (37,-30.2);
+% time axis with trial boundaries
+\draw[->,line width=.6pt] (\la,-56.5) -- (\lb+2,-56.5);
+\foreach \xx in {0,3.1,7.4,9.9,15.2,19.0,21.3,26.8,31.5,33.1,38.6,42.2,46.9,50.0,53.8}
+  \draw[line width=.5pt] (\la+\xx,-55.6) -- (\la+\xx,-57.4);
+\node[dim,anchor=west,align=left] at (\lb+2.6,-57.3) {$t=1\dots L$,\\$L=12{,}000$;\\ticks: trials};
+% arbiter
+\foreach \j in {0,...,12} {
+  \pgfmathsetmacro{\cfg}{ifthenelse(mod(\j,3)==2,"B","A")}
+  \draw[line width=.4pt,dotted,fill=white] (\la+4.15*\j,-62.6) rectangle ++(4.15,3.3);
+  \node[font=\fs\sffamily,inner sep=0pt] at (\la+4.15*\j+2.07,-60.95) {\cfg};
+}
+\node[tagc] at (\la+1.75,-64.75) {S};
+\node[note,anchor=north west] at (\la+4,-62.9) {arbiter: configuration A\,/\,B in blocks of 256 steps};
+% the whole lifetime is the evaluation
+\draw[decorate,decoration={brace,mirror,amplitude=1.4mm},line width=.5pt] (\la,-67.3) -- (\lb,-67.3);
+\node[dim,anchor=north west,align=left] at (\la-1,-70) {\textbf{evaluation = the whole lifetime}: trials-to-criterion efficiency\\averaged over problems; the agent samples with exploration\\noise throughout (no separate adaptation and test phases)};
+\end{scope}
+
+% =====================================================================================================
+% (c) Evaluation design
+% =====================================================================================================
+\begin{scope}[shift={(150,0)}]
+\node[panel] at (0,-14) {(c) Evaluation design};
+% blind families: same protocol, pending (connector to the top band)
+\node[dim,anchor=west,text=black!70] (bp) at (0,-19.6) {blind families: same protocol; pending};
+\draw[line width=.35pt,black!50,dashed] (37.5,-18.2) -- (37.5,-3.2);
+% replication: nested plates
+\draw[line width=.5pt,rounded corners=1.5pt] (0,-42.2) rectangle (39.6,-22.5);
+\draw[line width=.5pt,rounded corners=1.5pt] (2,-40.6) rectangle (37.6,-27.3);
+\draw[line width=.5pt,rounded corners=1.5pt] (4,-39) rectangle (35.6,-32);
+\node[font=\fs\sffamily,anchor=north west] at (0.6,-22.8) {independent meta-training runs (10)};
+\node[font=\fs\sffamily,anchor=north west] at (2.6,-27.6) {held-out families (10)};
+\node[font=\fs\sffamily,anchor=north west,align=left] at (4.6,-32.3) {lifetimes per family and\\seed set (32)};
+% seed sets
+\node[box,fill=cFrz,minimum width=12.4mm,minimum height=6mm,font=\fs\sffamily] (sd) at (6.2,-47.2) {development\\seeds};
+\node[box,fill=white,minimum width=12.4mm,minimum height=6mm,font=\fs\sffamily] (sb) at (19.8,-47.2) {benchmark\\seed set};
+\node[box,fill=cHeld,minimum width=12.4mm,minimum height=6mm,font=\fs\sffamily] (sf) at (33.4,-47.2) {fresh\\seed sets};
+\draw[act,line width=.5pt] (sd.south) -- (6.2,-52.8);
+\node[font=\fs\sffamily,anchor=north,align=center] at (8.5,-52.9) {method design and\\hyperparameter search};
+\draw[act,line width=.5pt] (sf.south) -- (33.4,-52.8);
+\node[font=\fs\sffamily,anchor=north,align=center] at (33.4,-52.9) {confirmatory\\result};
+% pre-registration
+\node[chev,minimum width=12.4mm,fill=black!8] (c1) at (6.2,-62.6) {decision rule\\written};
+\node[chev,minimum width=12.4mm] (c2) at (19.8,-62.6) {runs};
+\node[chev,minimum width=12.4mm,fill=cHeld] (c3) at (33.4,-62.6) {outcome\\read};
+% baselines versus the agent
+\def\bl{19}
+\node[font=\fs\sffamily,anchor=south west,align=left] at (0,-72.6) {baselines: equal training experience\\(76.8\,M steps)};
+\fill[cFrz] (0,-75.8) rectangle (\bl,-72.8); \draw[line width=.4pt] (0,-75.8) rectangle (\bl,-72.8);
+\draw[line width=.4pt] (\bl,-75.8) rectangle (\bl+5,-72.8);
+\node[font=\fs\sffamily,anchor=west,align=left] at (\bl+5.4,-74.3) {deterministic,\\no adaptation};
+\node[font=\fs\sffamily,anchor=south west] at (0,-79.6) {agent: meta-training (76.8\,M steps)};
+\fill[cFrz] (0,-82.8) rectangle (\bl,-79.8); \draw[line width=.4pt] (0,-82.8) rectangle (\bl,-79.8);
+\fill[cPla] (\bl,-81.3) rectangle (\bl+5,-79.8); \fill[cMem] (\bl,-82.8) rectangle (\bl+5,-81.3);
+\draw[line width=.4pt] (\bl,-82.8) rectangle (\bl+5,-79.8);
+\node[font=\fs\sffamily,anchor=west,align=left] at (\bl+5.4,-81.8) {adapts and explores\\while scored};
+\draw[decorate,decoration={brace,mirror,amplitude=.8mm},line width=.35pt] (\bl,-83.6) -- (\bl+5,-83.6);
+\node[font=\fs\sffamily,anchor=north,text=black!70] at (\bl+2.5,-84.8) {scored};
+\end{scope}
+\draw[black!25,line width=.4pt] (148,-12) -- (148,-88);
+\end{tikzpicture}
+\end{document}

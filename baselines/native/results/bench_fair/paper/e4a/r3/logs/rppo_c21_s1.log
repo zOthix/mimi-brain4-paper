@@ -1,0 +1,4 @@
+carrying checkpoints of an earlier attempt: ['20000000']
+CKPT 20M score 0.2763 steps 20000000 wall 3729 nan_skips 0 log_std [-1.9006932973861694, -1.5004159212112427, 4.58110237121582]
+CKPT 77M score 0.3530 steps 77000000 wall 14232 nan_skips 0 log_std [-1.821352243423462, -2.1600799560546875, 21.630361557006836]
+rppo 21 1 tune score 0.35229396913200617 wall 14254 nan_skips 0 of 18799 

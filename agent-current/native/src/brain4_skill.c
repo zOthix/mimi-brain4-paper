@@ -1,0 +1,291 @@
+// libbrain4's skill library: brain4_skill.h says what it is. Nothing here knows any task.
+#include "brain4_pmath.h"
+#include "brain4_skill.h"
+#include "brain4.h"
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+
+B4SSet b4s_set_default(void) { B4SSet s = {64, 8, 2, 3, 8, 32, 64, 0.5f, 0.5f, 2.f, 0.1f, 0.3f, 0.2f, 3.f, 0.5f, 0.9f, 128.f, 0, 0, 0.1f}; s.slpW = 1.f; s.slpZ = 3.f; s.slpC = 1; s.base = 16; s.needZ = 5.f; s.need = 1; s.slpN = 256; s.slp = 20.f; s.shk = 1; s.frus = 2.f; return s; } // failure explanation (frus=2, user 2026-11-19: "learning why something failed is very important"; acts with sel=1; `frus=0` or `mem=0` turns it off, bit-identical to before; the demo's copy in <demo-src, not released>/brain is kept in sync) ; memory on by default (user, 2026-11-19): grows by need (need=1, kinds=64) and sleeps by pressure (slpN=256, slp=20); `mem=0` in the settings gives the old values (16 fixed kinds, no sleep), or each key alone (need=0, kinds=16, slpN=0)
+static const struct { const char *k; char isInt; float v; } GONE[] = {{"key", 1, 0.f}, {"klr", 0, 0.0003f}, {"kr", 1, 0.f}, {"kf", 1, 0.f}, {"kw", 1, 1.f}, {"kn", 1, 2.f}, {"ks", 1, 0.f}, {"kt", 1, 0.f}, {"ko", 1, 0.f}, {"fp", 1, 0.f}, {"snap", 1, 128.f}, {"fpz", 0, 3.f}, {"fpp", 1, 0.f}, {"grow", 1, 0.f}, {"abs", 1, 0.f}, {"hyp", 0, 0.f}, {"home", 0, 0.f}, {"alarm", 0, 0.f}, {"inh", 1, 0.f}, {"ok", 1, 0.f}, {"obsw", 0, 0.5f}, {"obsn", 1, 8.f}, {NULL, 0, 0.f}}; // library settings removed in the 2026-11-25 cleanup (native/findings/brain_v4_clean.md), with the value they always had: a text giving that value is taken (ignored), any other is refused
+static int b4s_gone_ok(const char *k, const char *v) { for (int q = 0; GONE[q].k; q++) if (!strcmp(GONE[q].k, k)) { if ((GONE[q].isInt ? (double)atoi(v) : (double)(float)atof(v)) == (double)GONE[q].v) return 1; fprintf(stderr, "brain v4 library: setting %s was removed in the 2026-11-25 cleanup (native/findings/brain_v4_clean.md); only %g (its old usual value) is taken\n", k, (double)GONE[q].v); return -1; } return 0; } // 1: a removed setting at its old usual value (taken); -1: removed, at another value (refused); 0: not a removed one
+int b4s_set_parse(B4SSet *s, const char *t) {
+  while (t && *t) { const char *eq = strchr(t, '='); if (!eq) return 0; char nm[16] = {0}; if (eq - t > 15) return 0; memcpy(nm, t, (size_t)(eq - t)); const char *v = eq + 1;
+    if (!strcmp(nm, "mem")) { const int on = atoi(v) != 0; s->kinds = on ? 64 : 16; s->need = on; s->slpN = on ? 256 : 0; s->slp = on ? 20.f : 0.f; s->frus = on ? 2.f : 0.f; } else if (!strcmp(nm, "frus")) s->frus = (float)atof(v); else if (!strcmp(nm, "kinds")) s->kinds = atoi(v); else if (!strcmp(nm, "slots")) s->slots = atoi(v); else if (!strcmp(nm, "len")) s->len = atoi(v); else if (!strcmp(nm, "hz")) s->hz = atoi(v);
+    else if (!strcmp(nm, "tries")) s->tries = atoi(v); else if (!strcmp(nm, "win")) s->win = atoi(v); else if (!strcmp(nm, "warm")) s->warm = atoi(v); else if (!strcmp(nm, "rad")) s->rad = (float)atof(v);
+    else if (!strcmp(nm, "gam")) s->gam = (float)atof(v); else if (!strcmp(nm, "z")) s->z = (float)atof(v); else if (!strcmp(nm, "marg")) s->marg = (float)atof(v); else if (!strcmp(nm, "use")) s->use = (float)atof(v);
+    else if (!strcmp(nm, "tryp")) s->tryp = (float)atof(v); else if (!strcmp(nm, "zd")) s->zd = (float)atof(v); else if (!strcmp(nm, "adm")) s->adm = (float)atof(v); else if (!strcmp(nm, "sure")) s->sure = (float)atof(v); else if (!strcmp(nm, "hold")) s->hold = (float)atof(v); else if (!strcmp(nm, "sel")) s->sel = atoi(v); else if (!strcmp(nm, "floor")) s->floor = (float)atof(v); else if (!strcmp(nm, "lead")) s->lead = (float)atof(v); else if (!strcmp(nm, "slp")) s->slp = (float)atof(v); else if (!strcmp(nm, "slpN")) s->slpN = atoi(v); else if (!strcmp(nm, "need")) s->need = atoi(v); else if (!strcmp(nm, "base")) s->base = atoi(v); else if (!strcmp(nm, "needZ")) s->needZ = (float)atof(v); else if (!strcmp(nm, "slpW")) s->slpW = (float)atof(v); else if (!strcmp(nm, "slpZ")) s->slpZ = (float)atof(v); else if (!strcmp(nm, "slpC")) s->slpC = atoi(v);
+    else if (!strcmp(nm, "shw")) s->shw = atoi(v); else if (!strcmp(nm, "shk")) s->shk = atoi(v); else if (!strcmp(nm, "shd")) s->shd = atoi(v); else if (!strcmp(nm, "shl")) s->shl = (float)atof(v); else if (!strcmp(nm, "shc")) s->shc = (float)atof(v); else if (!strcmp(nm, "shh")) s->shh = (float)atof(v); else if (!strcmp(nm, "shs")) s->shs = (float)atof(v);
+    else if (!strcmp(nm, "who")) s->who = atoi(v);
+    else if (!strcmp(nm, "skip")) { s->skip = 0; const char *p = v; while (*p && *p != ',') { s->skip |= 1u << atoi(p); while (*p && *p != ':' && *p != ',') p++; if (*p == ':') p++; } } // skip=2:3
+    else if (b4s_gone_ok(nm, v) != 1) return 0; t = strchr(v, ','); if (t) t++; }
+  return 1; }
+static B4SSkill *b4s_sk(const B4S *s, int k);
+#define B4S_GT 64                                       // (need) a kind's split sums are kept for each first act apart (the act's token, folded into this many rows)
+#define B4S_GR(ni) (3 * (size_t)(ni) + 3)               // a row: for each sense the sums of where, where x outcome, where squared; the count and the outcome's sums
+#define B4S_GS(ni) ((size_t)B4S_GT * B4S_GR(ni))
+static void b4s_fix(B4SSet *s) { if (s->kinds < 1) s->kinds = 1; if (s->kinds > 1024) s->kinds = 1024; if (s->slots < 3) s->slots = 3; if (s->slots > 64) s->slots = 64; if (s->len < 1) s->len = 1; if (s->len > B4S_LMAX) s->len = B4S_LMAX;
+  if (s->hz < 0) s->hz = 0; if (s->hz > B4S_PEND - 2 - B4S_LMAX) s->hz = B4S_PEND - 2 - B4S_LMAX; if (s->tries < 2) s->tries = 2; if (s->win < s->tries) s->win = s->tries; if (s->use > 0.98f) s->use = 0.98f; if (s->use < 0) s->use = 0; if (s->tryp < 0) s->tryp = 0; if (s->need && s->base > s->kinds - 2) s->base = s->kinds > 2 ? s->kinds - 2 : 1; if (s->base < 1) s->base = 1; }
+void b4s_state(B4S *s, const float *h, int nh) { (void)s; (void)h; (void)nh; } // (a no-op, kept for its callers: the memory-trained key that read the mind's working state was removed in the 2026-11-25 cleanup)
+void b4s_surprise(B4S *s, float err) { (void)s; (void)err; } // (a no-op, kept for its callers: alarm, the only reader of the mind's surprise, was removed in the 2026-11-25 cleanup)
+void b4s_reset(B4S *s) { const size_t K = (size_t)s->s.kinds; s->nK = 0; s->t = 0; s->cur = -1; memset(s->mu, 0, sizeof(float) * (size_t)s->ni); memset(s->var, 0, sizeof(float) * (size_t)s->ni); memset(s->cen, 0, sizeof(float) * K * (size_t)s->ni);
+  memset(s->kn, 0, sizeof(long) * K); memset(s->fm, 0, sizeof(float) * K); memset(s->fv, 0, sizeof(float) * K); memset(s->fn, 0, sizeof(long) * K); memset(s->ep, 0, sizeof(int) * K); memset(s->cal, 0, sizeof(int) * K); memset(s->sk, 0, sizeof(B4SSkill) * K * (size_t)s->s.slots); memset(s->wb, 0, sizeof(long) * K * (size_t)s->s.slots); memset(s->pend, 0, sizeof s->pend); memset(s->open, 0, sizeof s->open); s->kNow = 0; s->nSaw = s->nSawFormed = s->nSawRuns = 0; for (size_t q = 0; q < K; q++) s->par[q] = -1; memset(s->kid, 0, sizeof(int) * K); memset(s->gs, 0, sizeof(float) * K * B4S_GS(s->ni)); memset(s->gx, 0, sizeof(float) * B4S_PEND * (size_t)s->ni); s->nRoot = 0; s->nSplit = s->nMerge = 0; s->press = 0; s->nSleep = s->nDream = 0;
+  s->nCut = s->nUse = s->nTry = s->nFree = s->nDriven = s->nSwitch = s->nCrown = s->nDemote = s->nReturn = s->nFormed = s->nDoubt = s->nRetired = 0; s->sawtok = -1; s->whoM = 0; s->whoT = 0; s->whoG = 0; memset(s->wm, 0, sizeof s->wm); memset(s->wv, 0, sizeof s->wv); memset(s->wn, 0, sizeof s->wn); memset(s->wc, 0, sizeof s->wc); s->nWhoSw = 0; memset(s->nWhoT, 0, sizeof s->nWhoT); s->nShownDriven = 0; if (s->shw) b4w_reset(s->shw); }
+void b4s_forget(B4S *s) { if (!s->shw) { b4s_reset(s); return; } B4W *m = s->shw; float *w = malloc(sizeof(float) * (size_t)m->ni); if (!w) abort(); memcpy(w, m->w, sizeof(float) * (size_t)m->ni); const long c[8] = {m->nWrite, m->nSame, m->nAsk, m->nAns, m->nFail, m->nSharp, m->nDoubt, m->nNew}, drv = s->nShownDriven;
+  b4s_reset(s); memcpy(m->w, w, sizeof(float) * (size_t)m->ni); free(w); m->nWrite = c[0]; m->nSame = c[1]; m->nAsk = c[2]; m->nAns = c[3]; m->nFail = c[4]; m->nSharp = c[5]; m->nDoubt = c[6]; m->nNew = c[7]; s->nShownDriven = drv; }
+B4S *b4s_new(int ni, B4SSet set, uint32_t seed) { B4S *s = calloc(1, sizeof *s); if (!s || ni < 1) { free(s); return NULL; } b4s_fix(&set); s->s = set; s->nx = ni; s->ni = ni; s->r.s = seed * 2654435761u + 77u; const size_t K = (size_t)set.kinds;
+  s->mu = malloc(sizeof(float) * (size_t)ni); s->var = malloc(sizeof(float) * (size_t)ni); s->cen = malloc(sizeof(float) * K * (size_t)ni); s->kn = malloc(sizeof(long) * K); s->fm = malloc(sizeof(float) * K); s->fv = malloc(sizeof(float) * K); s->fn = malloc(sizeof(long) * K); s->ep = malloc(sizeof(int) * K); s->cal = malloc(sizeof(int) * K);
+  s->par = malloc(sizeof(int) * K); s->kid = malloc(sizeof(int) * K); s->gs = malloc(sizeof(float) * K * B4S_GS(ni)); s->gx = malloc(sizeof(float) * B4S_PEND * (size_t)ni); s->ws = calloc((size_t)K * (size_t)set.slots * 4 * (size_t)ni, sizeof(float)); s->wb = calloc((size_t)K * (size_t)set.slots, sizeof(long)); if (!s->par || !s->kid || !s->gs || !s->gx || !s->ws || !s->wb) abort();
+  
+#ifdef __wasm__
+  s->trace = 0; // (the page has no environment)
+#else
+  s->trace = getenv("B4S_TRACE") != NULL;
+#endif
+  s->sk = malloc(sizeof(B4SSkill) * K * (size_t)set.slots); if (!s->mu || !s->var || !s->cen || !s->kn || !s->fm || !s->fv || !s->fn || !s->sk) abort(); if (set.shw > 0) { s->shw = b4w_new(ni, set.shw, set.shk, set.shl, set.shc); if (s->shw) { s->shw->hl = set.shh; s->shw->stale = set.shs; } s->sawx = malloc(sizeof(float) * (size_t)ni); if (!s->shw || !s->sawx) abort(); } b4s_reset(s); return s; }
+B4S *b4s_create(int ni, const char *settings, uint32_t seed) { B4SSet set = b4s_set_default(); if (settings && *settings && !b4s_set_parse(&set, settings)) return NULL; return b4s_new(ni, set, seed); }
+void b4s_free(B4S *s) { if (!s) return; free(s->mu); free(s->var); free(s->cen); free(s->kn); free(s->fm); free(s->fv); free(s->fn); free(s->ep); free(s->cal); free(s->sk); free(s->par); free(s->kid); free(s->gs); free(s->gx); b4w_free(s->shw); free(s->sawx); free(s->ws); free(s->wb); free(s); }
+
+// --- save and load: the struct as it is, then every array (the same machine and build; a file of another build is refused by its sizes)
+#define B4S_MAGIC 0x42345332u // (2: the 2026-11-25 cleanup's layout; older files are refused)
+static int b4s_io(B4S *s, FILE *f, int wr) { const size_t K = (size_t)s->s.kinds, ni = (size_t)s->ni; int ok = 1;
+#define IO(p, n) ok = ok && (wr ? fwrite((p), sizeof *(p), (n), f) : fread((p), sizeof *(p), (n), f)) == (n)
+  IO(s->mu, ni); IO(s->var, ni); IO(s->cen, K * ni); IO(s->kn, K); IO(s->fm, K); IO(s->fv, K); IO(s->fn, K); IO(s->ep, K); IO(s->cal, K); IO(s->sk, K * (size_t)s->s.slots); IO(s->par, K); IO(s->kid, K); IO(s->gs, K * B4S_GS(ni)); IO(s->gx, B4S_PEND * ni);
+  if (s->shw) { IO(s->sawx, ni); ok = ok && b4w_io(s->shw, f, wr); }
+  IO(s->ws, K * (size_t)s->s.slots * 4 * ni); IO(s->wb, K * (size_t)s->s.slots); // the habits' paid and failed evidence is part of the library whatever the settings
+#undef IO
+  return ok; }
+int b4s_save(const B4S *s, const char *path) { FILE *f = fopen(path, "wb"); if (!f) return 0; const uint32_t head[4] = {B4S_MAGIC, (uint32_t)sizeof(B4S), (uint32_t)sizeof(B4SSkill), (uint32_t)s->ni};
+  int ok = fwrite(head, sizeof head, 1, f) == 1 && fwrite(s, sizeof *s, 1, f) == 1 && b4s_io((B4S *)s, f, 1); return fclose(f) == 0 && ok; }
+B4S *b4s_load(const char *path) { FILE *f = fopen(path, "rb"); if (!f) return NULL; uint32_t head[4]; B4S img; B4S *s = NULL;
+  if (fread(head, sizeof head, 1, f) == 1 && head[0] == B4S_MAGIC && head[1] == sizeof(B4S) && head[2] == sizeof(B4SSkill) && fread(&img, sizeof img, 1, f) == 1 && img.ni == (int)head[3] && (s = b4s_new(img.ni, img.s, 0)) != NULL) {
+    B4S keep = *s; *s = img; s->mu = keep.mu; s->var = keep.var; s->cen = keep.cen; s->kn = keep.kn; s->fm = keep.fm; s->fv = keep.fv; s->fn = keep.fn; s->ep = keep.ep; s->cal = keep.cal; s->sk = keep.sk; s->par = keep.par; s->kid = keep.kid; s->gs = keep.gs; s->gx = keep.gx; s->ws = keep.ws; s->wb = keep.wb; s->trace = keep.trace; s->shw = keep.shw; s->sawx = keep.sawx;
+    if (memcmp(&s->s, &keep.s, sizeof keep.s) || !b4s_io(s, f, 0)) { b4s_free(s); s = NULL; } }
+  fclose(f); return s; }
+
+// --- the kind: which cluster of the senses this is
+static int b4s_skipped(const B4S *s, int i) { return i < 32 && (s->s.skip >> i & 1u); }
+static void b4s_seen(B4S *s, const float *x) { s->t++; const float a = 1.f / (float)(s->t < 2000 ? s->t : 2000); for (int i = 0; i < s->ni; i++) { const float d = x[i] - s->mu[i]; s->mu[i] += a * d; s->var[i] = (1.f - a) * (s->var[i] + a * d * d); } }
+static float b4s_dist(const B4S *s, int k, const float *x, int *used) { const float *c = s->cen + (size_t)k * (size_t)s->ni; float d = 0; int n = 0; for (int i = 0; i < s->ni; i++) { if (b4s_skipped(s, i) || s->var[i] < 1e-8f) continue; const float e = x[i] - c[i]; d += e * e / (s->var[i] + 1e-4f); n++; } if (used) *used = n; return n ? d / (float)n : d; } // the mean over the senses
+static void b4s_met(B4S *s, int k, const float *x) { float *c = s->cen + (size_t)k * (size_t)s->ni; const long n = ++s->kn[k]; const float a = n < 100 ? 1.f / (float)n : 0.01f; for (int i = 0; i < s->ni; i++) c[i] += a * (x[i] - c[i]); }
+static int b4s_half(const B4S *s, int k, const float *x) { int best = -1; float bd = 1e30f; for (int q = 0; q < s->nK; q++) if (s->par[q] == k) { const float d = b4s_dist(s, q, x, NULL); if (d < bd) { bd = d; best = q; } } return best; } // the nearer of a kind's two halves
+static int b4s_place(B4S *s) { for (int q = 0; q < s->nK; q++) if (s->par[q] == -2) return q; return s->nK < s->s.kinds ? s->nK++ : -1; } // room for a kind: an emptied place, else a new one
+static int b4s_kind(B4S *s, const float *x) {
+  if (s->nK == 0) { s->nK = 1; s->nRoot = 1; memcpy(s->cen, x, sizeof(float) * (size_t)s->ni); }
+  if (s->s.kinds <= 1 || s->t <= s->s.warm) { s->kn[0]++; return 0; }
+  int best = 0, used = 0; float bd = 1e30f;
+  for (int k = 0; k < s->nK; k++) { if (s->par[k] != -1) continue; const float d = b4s_dist(s, k, x, &used); if (d < bd) { bd = d; best = k; } } // the coarse kinds (a half is reached through its kind)
+  if (used && bd > s->s.rad && s->nRoot < (s->s.need ? s->s.base : s->s.kinds)) { const int at = b4s_place(s); if (at >= 0) { best = at; s->nRoot++; s->par[best] = -1; s->kid[best] = 0; memcpy(s->cen + (size_t)best * (size_t)s->ni, x, sizeof(float) * (size_t)s->ni); s->kn[best] = 1; if (s->s.slpN > 0) s->press += 4.f; /* a situation never met: as much pressure as the most surprising outcome */
+    if (s->s.need) { memset(s->sk + (size_t)best * (size_t)s->s.slots, 0, sizeof(B4SSkill) * (size_t)s->s.slots); s->fm[best] = s->fv[best] = 0; s->fn[best] = 0; memset(s->gs + (size_t)best * B4S_GS(s->ni), 0, sizeof(float) * B4S_GS(s->ni)); }
+    return best; } }
+  b4s_met(s, best, x); while (s->kid[best]) { const int h = b4s_half(s, best, x); if (h < 0) break; best = h; b4s_met(s, best, x); } // down to the half it is in (every kind on the way has met it)
+  return best; }
+static int b4s_kind_of(const B4S *s, const float *x) { if (s->s.kinds <= 1 || s->nK < 2) return 0; int best = 0; float bd = 1e30f;
+  for (int k = 0; k < s->nK; k++) { if (s->par[k] != -1) continue; const float d = b4s_dist(s, k, x, NULL); if (d < bd) { bd = d; best = k; } }
+  while (s->kid[best]) { const int h = b4s_half(s, best, x); if (h < 0) break; best = h; } return best; }
+static B4SSkill *b4s_sk(const B4S *s, int k); static int b4s_same(const B4SSkill *q, const uint8_t *tok, int len);
+// GROWING BY NEED (need 1; brain4_skill.h). b4s_need: what a settled run brought (against acting freely there, in spreads) is summed against
+// where in the kind the run began, for each first act apart; when the two go together along a sense beyond chance (the same act brings
+// different things in two parts of the kind) the kind is split there.
+static double b4s_worth(const B4S *s, int k, int *tok0) { const B4SSkill *sk = b4s_sk(s, k); int top = -1; for (int j = 0; j < s->s.slots; j++) if (sk[j].st && sk[j].n >= s->s.tries && (top < 0 || sk[j].m > sk[top].m)) top = j; *tok0 = top < 0 ? -1 : sk[top].tok[0] + 256 * sk[top].len; return top >= 0 && sk[top].m > s->fm[k] ? (double)s->kn[k] * (double)(sk[top].m - s->fm[k]) : 0.0; }
+static void b4s_merge(B4S *s, int p, int a, int b) { B4SSkill *P = b4s_sk(s, p); const int hs[2] = {a, b}; double fn = 0, fm = 0, fv = 0; // the two halves' records go back into their kind, pooled; the halves' places are emptied
+  for (int j = 0; j < s->s.slots; j++) { P[j].n = 0; P[j].m = 0; } // (what the kind held is what its halves began with: their records now stand for it)
+  for (int h = 0; h < 2; h++) { const B4SSkill *C = b4s_sk(s, hs[h]); fn += (double)s->fn[hs[h]]; fm += (double)s->fn[hs[h]] * (double)s->fm[hs[h]]; fv += (double)s->fn[hs[h]] * (double)s->fv[hs[h]];
+    for (int j = 0; j < s->s.slots; j++) { if (!C[j].st || C[j].n < 1) continue; int at = -1, low = -1; for (int q = 0; q < s->s.slots; q++) { if (P[q].st && b4s_same(P + q, C[j].tok, C[j].len)) { at = q; break; } if (!P[q].st || P[q].n == 0) { if (low < 0 || !P[q].st) low = q; } }
+      if (at < 0) { if (low < 0) continue; at = low; P[at] = C[j]; P[at].n = 0; P[at].m = 0; P[at].uses = P[at].held = P[at].called = 0; P[at].judged = 0; }
+      const int n = P[at].n + C[j].n; P[at].m = (P[at].m * (float)P[at].n + C[j].m * (float)C[j].n) / (float)n; if (P[at].n == 0) { P[at].v = C[j].v; P[at].mf = C[j].mf; } P[at].n = n > s->s.win ? s->s.win : n; } }
+  for (int j = 0; j < s->s.slots; j++) if (P[j].st && P[j].n == 0) memset(P + j, 0, sizeof *P); // (a skill neither half kept)
+  if (fn > 0) { s->fm[p] = (float)(fm / fn); s->fv[p] = (float)(fv / fn); s->fn[p] = (long)fn; } s->kid[p] = 0; memset(s->gs + (size_t)p * B4S_GS(s->ni), 0, sizeof(float) * B4S_GS(s->ni));
+  for (int h = 0; h < 2; h++) { s->par[hs[h]] = -2; s->kid[hs[h]] = 0; s->kn[hs[h]] = 0; } s->nMerge++; }
+static int b4s_evict(B4S *s) { int bp = -1, ba = -1, bb = -1; double bw = 0; // the pair of halves worth least, once both have been met a while
+  for (int p = 0; p < s->nK; p++) { if (!s->kid[p] || s->par[p] == -2) continue; int a = -1, b = -1; for (int q = 0; q < s->nK; q++) if (s->par[q] == p) { if (a < 0) a = q; else b = q; } if (a < 0 || b < 0 || s->kid[a] || s->kid[b] || s->kn[a] + s->kn[b] < 4 * (long)s->s.win) continue;
+    int ta, tb; double w = b4s_worth(s, a, &ta) + b4s_worth(s, b, &tb); if (ta == tb) w = 0; if (bp < 0 || w < bw) { bp = p; ba = a; bb = b; bw = w; } }
+  if (bp < 0) return 0; b4s_merge(s, bp, ba, bb); return 1; }
+// (need) the split itself: kind k becomes two halves along sense bi, their centres at v0 and v1 on that sense (bt, n: what told it, for the trace)
+static void b4s_cut(B4S *s, int k, int bi, float v0, float v1, float bt, int n) { const int ni = s->ni; const float *c = s->cen + (size_t)k * (size_t)ni;
+  int room = s->s.kinds - s->nK; for (int q = 0; q < s->nK; q++) room += s->par[q] == -2; if (room < 2 && !(b4s_evict(s) && s->par[k] != -2 && !s->kid[k])) { if (room < 2) return; } // (no room and no pair old enough to give up: the split waits)
+  room = s->s.kinds - s->nK; for (int q = 0; q < s->nK; q++) room += s->par[q] == -2; if (room < 2 || s->par[k] == -2) return;
+  for (int h = 0; h < 2; h++) { const int at = b4s_place(s); if (at < 0) return; memcpy(s->cen + (size_t)at * (size_t)ni, c, sizeof(float) * (size_t)ni); s->cen[(size_t)at * (size_t)ni + (size_t)bi] = h ? v1 : v0; s->par[at] = k; s->kid[at] = 0; s->kn[at] = 8; s->ep[at] = 0; s->cal[at] = 0;
+    memcpy(b4s_sk(s, at), b4s_sk(s, k), sizeof(B4SSkill) * (size_t)s->s.slots); B4SSkill *q = b4s_sk(s, at); for (int j = 0; j < s->s.slots; j++) { if (q[j].n > 4) q[j].n = 4; q[j].uses = 0; q[j].held = 0; q[j].called = 0; q[j].judged = 0; } // (a half's records begin thin: 4 tries at most)
+    s->fm[at] = s->fm[k]; s->fv[at] = s->fv[k]; s->fn[at] = s->fn[k] < 4 ? s->fn[k] : 4; memset(s->gs + (size_t)at * B4S_GS(ni), 0, sizeof(float) * B4S_GS(ni)); }
+  s->kid[k] = 1; s->nSplit++; if (s->s.slpN > 0) s->press += 4.f; if (s->trace) fprintf(stderr, "b4s split kind %d along sense %d (t %.1f over %d runs)\n", k, bi, (double)bt, n); }
+static void b4s_need(B4S *s, int k, int tok, const float *x, float r) { const int ni = s->ni; float *g = s->gs + (size_t)k * B4S_GS(ni) + (size_t)(tok & (B4S_GT - 1)) * B4S_GR(ni); const float *c = s->cen + (size_t)k * (size_t)ni;
+  for (int i = 0; i < ni; i++) { const float d = x[i] - c[i]; g[i] += d; g[ni + i] += d * r; g[2 * ni + i] += d * d; } g[3 * ni] += 1; g[3 * ni + 1] += r; g[3 * ni + 2] += r * r;
+  const float n = g[3 * ni]; if (n < (float)(2 * s->s.tries) || ((long)n & 3)) return; const float vr = g[3 * ni + 2] - g[3 * ni + 1] * g[3 * ni + 1] / n; if (vr < 1e-6f * n) return;
+  int bi = -1; float bt = 0; for (int i = 0; i < ni; i++) { if (b4s_skipped(s, i) || s->var[i] < 1e-8f) continue; const float vx = g[2 * ni + i] - g[i] * g[i] / n; if (vx < 1e-8f * n) continue; const float t = fabsf((g[ni + i] - g[i] * g[3 * ni + 1] / n) / sqrtf(vx * vr)) * sqrtf(n); if (t > bt) { bt = t; bi = i; } }
+  if (s->trace && !((long)n & 127)) fprintf(stderr, "b4s need kind %d runs %d best sense %d t %.1f\n", k, (int)n, bi, (double)bt);
+  if (bi < 0 || bt < s->s.needZ) return;
+  const float mean = c[bi] + g[bi] / n, sd = sqrtf((g[2 * ni + bi] - g[bi] * g[bi] / n) / n); b4s_cut(s, k, bi, mean + sd, mean - sd, bt, (int)n); }
+
+// --- a kind's skills
+static void b4s_ev(const B4S *s, const char *what, int k, const B4SSkill *q, float bar) { if (!s->trace) return; fprintf(stderr, "B4S t %ld kind %d %s [", s->t, k, what); for (int j = 0; j < q->len; j++) fprintf(stderr, "%s%d", j ? " " : "", q->tok[j]); fprintf(stderr, "] n %d mean %.3f latest %.3f record %.3f against %.3f\n", q->n, (double)q->m, (double)q->mf, (double)q->rec, (double)bar); }
+static B4SSkill *b4s_sk(const B4S *s, int k) { return s->sk + (size_t)k * (size_t)s->s.slots; }
+static int b4s_champ(const B4S *s, int k) { const B4SSkill *q = b4s_sk(s, k); for (int i = 0; i < s->s.slots; i++) if (q[i].st == B4S_CHAMP) return i; return -1; }
+static float b4s_neff(const B4S *s, long n) { return (float)(n < 1 ? 1 : n > s->s.win ? s->s.win : n); }
+static float b4s_var(const B4S *s, int k, const B4SSkill *q) { const float fv = s->fv[k], n = (float)(q->n < s->s.win ? q->n : s->s.win); return (n * q->v + 4.f * fv) / (n + 4.f); } // a spread from few tries leans on the kind's own (as if 4 tries of that spread had been seen first): where outcomes do not vary a lead is sure after 2 tries, where they vary by chance it takes many
+// what a challenger must beat: the champion, or where there is none what the mind does freely. Its mean, the variance of that mean, the spread of an outcome.
+static void b4s_bar(const B4S *s, int k, float *m, float *vm, float *sd) { const int c = b4s_champ(s, k); if (c >= 0) { const B4SSkill *q = b4s_sk(s, k) + c; const float v = b4s_var(s, k, q); *m = q->m; *vm = v / b4s_neff(s, q->n); *sd = sqrtf(v); }
+  else { *m = s->fm[k]; *vm = s->fv[k] / b4s_neff(s, s->fn[k]); *sd = sqrtf(s->fv[k]); } }
+static void b4s_stat(const B4S *s, B4SSkill *q, float G) { const float a = 1.f / b4s_neff(s, (long)q->n + 1), d = G - q->m; q->m += a * d; q->v = (1.f - a) * (q->v + a * d * d);
+  const float af = 1.f / (float)(q->n + 1 < s->s.tries ? q->n + 1 : s->s.tries); q->mf += af * (G - q->mf); q->n++; }
+static void b4s_retire(B4S *s, int k, B4SSkill *q) { s->nRetired++; if (q->fast || q->m > s->fm[k]) { q->st = B4S_RES; if (!q->fast) q->rec = q->m; q->fast = 0; } else memset(q, 0, sizeof *q); } // (one that came back and failed keeps its record)
+// a challenger after one more try: does it take the champion's place, stay, or go
+static void b4s_judge(B4S *s, int k, int i) { B4SSkill *sk = b4s_sk(s, k), *q = sk + i; const int base = q->fast ? (s->s.tries + 1) / 2 : s->s.tries;
+  if (q->n < 2) return;
+  float bm, bvm, bsd; b4s_bar(s, k, &bm, &bvm, &bsd); const float lead = q->m - bm, se = sqrtf(b4s_var(s, k, q) / b4s_neff(s, q->n) + bvm);
+  if (lead > s->s.marg * bsd + s->s.z * se) { const int c = b4s_champ(s, k); b4s_ev(s, c >= 0 ? "REPLACES the champion" : "CROWNED", k, q, bm); if (c >= 0) { sk[c].st = B4S_RES; if (sk[c].rec < sk[c].m) sk[c].rec = sk[c].m; sk[c].fast = 0; sk[c].sign = s->ep[k]; sk[c].called = s->kn[k]; s->nSwitch++; } else s->nCrown++; q->st = B4S_CHAMP; q->judged = 0; q->born = s->t; q->mf = q->m; { const long cap = (long)s->s.hold; q->held = q->fast ? (q->held < cap ? q->held : cap) : 0; } if (q->rec < q->m) q->rec = q->m; q->fast = 0; return; } // (one that returns is trusted as far as it was, up to half way)
+  if (q->n >= 4 * base || (q->n >= base && lead < 0)) b4s_retire(s, k, q); } // not even ahead after its tries, or not surely ahead after four times as many: it goes
+// the champion after one more try, and the reserve against it
+static void b4s_watch(B4S *s, int k) { B4SSkill *sk = b4s_sk(s, k); int c = b4s_champ(s, k);
+  if (c >= 0) { B4SSkill *q = sk + c; const float v = b4s_var(s, k, q); if (q->n >= 2 * s->s.tries && q->m > q->rec) q->rec = q->m; // its record: the best its mean has been
+    if (q->n >= 2 * s->s.tries && q->mf < q->m - s->s.zd * sqrtf(v / (float)s->s.tries)) { b4s_ev(s, "champion DOUBTED", k, q, q->mf); q->m = q->mf; q->n = s->s.tries; q->held = 0; s->nDoubt++; s->ep[k]++; } // its latest tries are far under its record: the record is those now
+    if (q->n >= s->s.tries && s->fn[k] >= s->s.tries && s->fm[k] - q->m > s->s.marg * sqrtf(s->fv[k]) + s->s.z * sqrtf(v / b4s_neff(s, q->n) + s->fv[k] / b4s_neff(s, s->fn[k]))) { b4s_ev(s, "champion STEPS DOWN", k, q, s->fm[k]); q->st = B4S_RES; if (q->rec < q->m) q->rec = q->m; s->nDemote++; c = -1; s->ep[k]++; q->sign = s->ep[k]; q->called = s->kn[k]; } } // surely worse than acting freely: it steps down
+  float bm, bvm, bsd; b4s_bar(s, k, &bm, &bvm, &bsd); if (c < 0 && s->fn[k] < s->s.tries) return;
+  int best = -1, busy = 0; for (int i = 0; i < s->s.slots; i++) { if (sk[i].st == B4S_CHAL && sk[i].fast) busy = 1; if (sk[i].st == B4S_RES && (sk[i].sign < s->ep[k] || s->kn[k] - sk[i].called > 16L * s->s.win) && (best < 0 || sk[i].rec > sk[best].rec)) best = i; } if (busy) best = -1; // (each may be called once after each sign that the world changed, or when it has not been called for long; the best by record first, one at a time)
+  if (best >= 0) { B4SSkill *q = sk + best; if (q->rec - bm > s->s.marg * bsd + s->s.z * sqrtf(b4s_var(s, k, q) / b4s_neff(s, q->n) + bvm)) { b4s_ev(s, "CALLED BACK from the reserve", k, q, bm); q->st = B4S_CHAL; q->fast = 1; q->judged = 0; q->sign = s->ep[k]; q->n = 0; q->m = 0; q->mf = 0; q->v = 0; q->called = s->kn[k]; s->nReturn++; } } }
+static int b4s_same(const B4SSkill *q, const uint8_t *tok, int len) { return q->st != B4S_NONE && q->len == len && !memcmp(q->tok, tok, (size_t)len); }
+// a run's outcome is known
+static void b4s_settle(B4S *s, B4SRun *u) { u->on = 0; if (u->pos < u->len) return; const int k = u->kind; B4SSkill *sk = b4s_sk(s, k); const float G = u->G; int i = -1;
+  if (s->s.need && u >= s->pend && u < s->pend + B4S_PEND && !s->kid[k] && s->par[k] != -2 && s->fv[k] > 0) { float r = (G - s->fm[k]) / sqrtf(s->fv[k] + 1e-6f); r = r > 4.f ? 4.f : r < -4.f ? -4.f : r; b4s_need(s, k, u->tok[0], s->gx + (size_t)(u - s->pend) * (size_t)s->ni, r); if (s->kid[k]) return; } // (the run that split its kind is not counted in it: the halves begin from the kind's record)
+  if (s->s.slpN > 0) { const int own = u->mode != B4S_FREE && u->skill >= 0; const float ex = own ? sk[u->skill].m : s->fm[k], z = fabsf(G - ex) / sqrtf(s->fv[k] + 1e-6f); s->press += (z < 4.f ? z : 4.f) / b4s_neff(s, (own ? (long)sk[u->skill].n : s->fn[k]) + 1); } // sleep pressure: how much this outcome is NEW: how far it was from what its record told, in spreads, over the tries the record already stands on (a record's first tries weigh whole, a ripe record's latest hardly: a calibrated record is surprised by 0.8 spreads at every try for ever, which would be a schedule and not a pressure)
+  if (u->mode != B4S_FREE && u->skill >= 0 && b4s_same(sk + u->skill, u->tok, u->len)) i = u->skill;
+  if (i >= 0 && s->s.sel && s->s.frus > 0 && sk[i].n >= 2) { B4SSkill *q = sk + i; const int ni = s->ni; const size_t slot = (size_t)k * (size_t)s->s.slots + (size_t)i; float *w = s->ws + slot * 4 * (size_t)ni; // (frus) did the habit do worse than it usually does? and when it failed, what was different?
+    if (s->wb[slot] != q->born + 1) { memset(w, 0, sizeof(float) * 4 * (size_t)ni); s->wb[slot] = q->born + 1; q->nP = q->nF = q->nu = 0; q->fbar = q->fnow = 0.f; q->fr = 0.f; } // (a new habit in the place: its own evidence from the start)
+    const float z = (G - q->m) / sqrtf(b4s_var(s, k, q) + 1e-6f); const int bad = z < -1.f, good = z >= 0.f; // failed: clearly under its record; paid: at or over it; between: told nothing
+    q->nu++; { const float ab = 1.f / (float)(q->nu < 32 ? q->nu : 32), an = 0.125f; q->fbar += ab * ((float)bad - q->fbar); if (q->nu == 1) q->fnow = q->fbar; else q->fnow += an * ((float)bad - q->fnow);
+      if (q->nu >= 16) { const float v = q->fbar * (1.f - q->fbar), se = sqrtf((v > 0.02f ? v : 0.02f) * an / (2.f - an)), zr = (q->fnow - q->fbar) / se; q->fr = zr > 2.f ? s->s.frus * 0.5f * (zr - 2.f) : 0.f; if (q->fr > 4.f) q->fr = 4.f; } } // relative frustration: its trust falls only when its recent failure rate is clearly over its own usual rate, not on any failure
+    if ((good || bad) && u >= s->pend && u < s->pend + B4S_PEND) { const float *x = s->gx + (size_t)(u - s->pend) * (size_t)ni; float *a1 = w + (good ? 0 : 2 * (size_t)ni); for (int j = 0; j < ni; j++) { a1[j] += x[j]; a1[ni + j] += x[j] * x[j]; } if (good) q->nP++; else q->nF++; }
+    if (bad && q->nP >= 4 && q->nF >= 4 && s->s.need && !s->kid[k] && s->par[k] != -2) { // asked why: the senses where it paid and where it failed, a split only on a gap over 2 standard errors; otherwise the failure was bad luck
+      const float nP = (float)q->nP, nF = (float)q->nF; int bi = -1; float bt = 0, mP = 0, mF = 0; s->nWhy++;
+      for (int j = 0; j < ni; j++) { if (b4s_skipped(s, j) || s->var[j] < 1e-8f) continue; const float p = w[j] / nP, f = w[2 * (size_t)ni + (size_t)j] / nF; float vp = w[ni + j] / nP - p * p, vf = w[3 * (size_t)ni + (size_t)j] / nF - f * f; vp = (vp > 0 ? vp : 0) * nP / (nP - 1.f); vf = (vf > 0 ? vf : 0) * nF / (nF - 1.f); const float t = fabsf(p - f) / sqrtf(vp / nP + vf / nF + 1e-6f); if (t > bt) { bt = t; bi = j; mP = p; mF = f; } }
+      struct B4SWhy *y = s->why + (s->nWhyLog++ % B4S_WHYN); y->t = s->t; y->kind = k; y->tok = q->tok[0]; y->sense = -1; y->ok = 0; y->tv = bt; y->thr = 0; y->sign = 0;
+      if (bi >= 0 && bt > 2.f) { y->sense = bi; y->thr = 0.5f * (mP + mF); y->sign = mP > mF ? 1 : -1; b4s_cut(s, k, bi, mP, mF, bt, (int)(nP + nF)); if (s->kid[k]) { y->ok = 1; s->nWhySplit++; q->nP = q->nF = 0; memset(w, 0, sizeof(float) * 4 * (size_t)ni); return; } } else s->nLuck++; } } // (a split: the run is not counted in the kind, the halves begin from its record)
+  if (i >= 0) {}
+  else { float bm, bvm, bsd; b4s_bar(s, k, &bm, &bvm, &bsd); const float fmWas = s->fm[k]; const long fnWas = s->fn[k];
+    { const float a = 1.f / b4s_neff(s, s->fn[k] + 1), d = G - s->fm[k]; s->fm[k] += a * d; s->fv[k] = (1.f - a) * (s->fv[k] + a * d * d); s->fn[k]++; }
+    for (int j = 0; j < s->s.slots; j++) if (b4s_same(sk + j, u->tok, u->len)) { i = j; break; }
+    if (i < 0 && fnWas >= 4 && G > fmWas && G > bm + s->s.adm * bsd) { // a free run that ended above what is usual here: a new challenger, where there is room (an empty place, else the weakest of the reserve)
+      int at = -1; for (int j = 0; j < s->s.slots && at < 0; j++) if (sk[j].st == B4S_NONE) at = j;
+      if (at < 0 && s->s.sel) { for (int j = 0; j < s->s.slots; j++) if (sk[j].st == B4S_CHAL && sk[j].n >= s->s.tries && (at < 0 || sk[j].m < sk[at].m)) at = j; }
+      else if (at < 0) { for (int j = 0; j < s->s.slots; j++) if (sk[j].st == B4S_RES && (at < 0 || sk[j].rec < sk[at].rec)) at = j; int nres = 0; for (int j = 0; j < s->s.slots; j++) nres += sk[j].st == B4S_RES; if (nres < 2) at = -1; } // (the best of the reserve is kept)
+      if (at >= 0) { B4SSkill *q = sk + at; memset(q, 0, sizeof *q); q->st = B4S_CHAL; q->len = (uint8_t)u->len; memcpy(q->tok, u->tok, (size_t)u->len); q->born = s->t; s->nFormed++; i = at; } } }
+  if (i < 0) return; B4SSkill *q = sk + i; b4s_stat(s, q, G); q->uses++; if (q->st == B4S_CHAMP) q->held++;
+  if (s->s.sel) { int top = -1; for (int j = 0; j < s->s.slots; j++) if (sk[j].st && sk[j].n >= s->s.tries && (top < 0 || sk[j].m > sk[top].m)) top = j; // the generic rule: no judging; the one with the best record is called the champion, for looking at it only
+    if (top >= 0 && sk[top].st != B4S_CHAMP) { int had = 0; for (int j = 0; j < s->s.slots; j++) if (sk[j].st == B4S_CHAMP) { sk[j].st = B4S_CHAL; had = 1; } b4s_ev(s, "now the best", k, sk + top, 0); sk[top].st = B4S_CHAMP; sk[top].held = 0; if (had) s->nSwitch++; else s->nCrown++; } return; }
+  if (q->st == B4S_CHAL) b4s_judge(s, k, i);
+  b4s_watch(s, k); }
+static void b4s_credit(B4S *s, float r, int close) { for (int j = 0; j < B4S_PEND; j++) { B4SRun *u = &s->pend[j]; if (!u->on) continue; if (u->age < u->len) u->G += r / (float)u->len; else { u->w *= s->s.gam; u->G += u->w * r; } u->age++; if (u->age >= u->len + s->s.hz || close) { if (j == s->cur) { if (u->pos < u->len) { if (close) { u->on = 0; s->cur = -1; } continue; } s->cur = -1; } b4s_settle(s, u); } } }
+
+static int b4s_pick0(B4S *s, const float *x, float reward);
+// what was shown comes before any skill: an act recalled for this situation is what the library says to do (the run in hand, if it was to do another, becomes the mind's own at b4s_took)
+int b4s_pick(B4S *s, const float *x, float reward) { const int tok = b4s_pick0(s, x, reward); if (!s->shw) return tok; const int a = b4w_recall(s->shw, x, NULL); if (a < 0) return tok; s->nShownDriven++; return a; }
+void b4s_shown(B4S *s, const float *obs, int tok, float sure) { if (!s->shw) return; b4w_shown(s->shw, obs, tok, sure); }
+// (who) a stretch has ended: what it earned goes to its way's record, the other way's record counts for a little less, and both draw for the next stretch
+static void b4s_who(B4S *s) { const int m = s->whoM, o = !m; const float G = (float)(s->whoG / (double)s->whoT), W = (float)s->s.win; s->whoG = 0; s->whoT = 0; s->wc[m]++;
+  { const float n1 = s->wn[m] + 1.f > W ? W : s->wn[m] + 1.f, a = 1.f / n1, d = G - s->wm[m]; s->wm[m] += a * d; s->wv[m] = (1.f - a) * (s->wv[m] + a * d * d); s->wn[m] = n1; }
+  if (s->wn[o] > 1.f) { s->wn[o] *= 1.f - 1.f / W; if (s->wn[o] < 1.f) s->wn[o] = 1.f; }
+  int next; if (s->wc[0] < 2 || s->wc[1] < 2) next = s->wc[1] < s->wc[0]; // each way twice first, in turn
+  else { const double v = 0.5 * ((double)s->wv[0] + (double)s->wv[1]) + 1e-10, d0 = (double)s->wm[0] + rng_gauss(&s->r) * sqrt(v / (double)s->wn[0]), d1 = (double)s->wm[1] + rng_gauss(&s->r) * sqrt(v / (double)s->wn[1]); next = d1 > d0; }
+  if (next != m) s->nWhoSw++; s->whoM = next; }
+static int b4s_pick0(B4S *s, const float *x, float reward) {
+  if (s->t > 0) b4s_credit(s, reward, 0);
+  if (s->s.who > 0) { if (s->t > 0) { s->whoG += (double)reward; s->whoT++; s->nWhoT[s->whoM]++; } }
+  b4s_seen(s, x);
+  const int k = b4s_kind(s, x); B4SSkill *sk = b4s_sk(s, k); const int c = b4s_champ(s, k); s->kNow = k;
+  if (s->cur >= 0) { B4SRun *u = &s->pend[s->cur];
+    if (u->on && u->pos < u->len && u->kind != k && u->pos > 0) { u->G *= (float)u->len / (float)u->pos; u->len = u->pos; u->mode = B4S_FREE; u->skill = -1; s->nCut++; } // the situation became another kind in the middle of a run: the run ends here (a skill is for its kind) and counts as the shorter run it was
+    if (u->on && u->pos < u->len) { if (u->mode == B4S_FREE) return -1; s->nDriven++; return b4s_sk(s, u->kind)[u->skill].tok[u->pos]; } s->cur = -1; }
+  if (s->s.who > 0 && s->whoT >= s->s.who) b4s_who(s); // (who) a stretch ends where a run ends
+  int slot = -1; for (int j = 0; j < B4S_PEND; j++) if (!s->pend[j].on) { slot = j; break; } if (slot < 0) return -1;
+  B4SRun *u = &s->pend[slot]; memset(u, 0, sizeof *u); u->on = 1; u->kind = k; u->skill = -1; u->w = 1; s->cur = slot; if (s->s.need) memcpy(s->gx + (size_t)slot * (size_t)s->ni, x, sizeof(float) * (size_t)s->ni);
+  if (s->s.who > 0 && s->whoM == 1) { u->mode = B4S_FREE; u->len = 1 + rng_int(&s->r, s->s.len); s->nFree++; return -1; } // (who) a stretch of the mind alone: every run is its own (and is watched as any free run)
+  if (s->s.sel) { // the generic rule, "more reward, more it tries that": every skill of the kind, and acting freely, draws a value from what its record allows (its mean, as unsure as its tries are few); the highest draw is done. Acting freely always keeps a share (floor).
+    int pick = -1; double bv = -1e30; if (s->fn[k] >= 4 && rng_next(&s->r) >= (double)s->s.floor) { bv = (double)s->fm[k] + rng_gauss(&s->r) * sqrt((double)s->fv[k] / (double)b4s_neff(s, s->fn[k]));
+      for (int j = 0; j < s->s.slots; j++) if (sk[j].st) { const float ft = sk[j].fr; const double c = 0.5 * (double)(sk[j].on < 8 ? sk[j].on : 8), nn = sk[j].n > 0 ? (double)b4s_neff(s, sk[j].n) : 0.0; if (nn + c <= 0) continue; if (s->s.lead > 0 && !(sk[j].n >= 2 && (double)sk[j].m - (ft > 0.f ? (double)ft * sqrt((double)b4s_var(s, k, sk + j)) : 0.0) - (double)s->fm[k] > (double)s->s.lead * sqrt((double)b4s_var(s, k, sk + j) / nn + (double)s->fv[k] / (double)b4s_neff(s, s->fn[k])))) continue; // (c: what its seen record counts for, in tries)
+        const double v = (nn * (double)sk[j].m + c * (double)sk[j].om) / (nn + c) - (ft > 0.f ? (double)ft * sqrt((double)b4s_var(s, k, sk + j)) : 0.0) + rng_gauss(&s->r) * sqrt((double)b4s_var(s, k, sk + j) / (nn + c)); if (v > bv) { bv = v; pick = j; } } }
+    if (pick < 0) { u->mode = B4S_FREE; u->len = 1 + rng_int(&s->r, s->s.len); s->nFree++; return -1; }
+    u->mode = sk[pick].st == B4S_CHAMP ? B4S_USE : B4S_TRY; u->skill = pick; u->len = sk[pick].len; if (u->mode == B4S_USE) s->nUse++; else s->nTry++; if (sk[pick].on > 0) s->nSawRuns++; s->nDriven++; return sk[pick].tok[0]; }
+  int ch = -1; for (int j = 0; j < s->s.slots; j++) if (sk[j].st == B4S_CHAL && (ch < 0 || sk[j].fast > sk[ch].fast || (sk[j].fast == sk[ch].fast && sk[j].n < sk[ch].n))) ch = j;
+  const double sure = c >= 0 ? (double)sk[c].held / ((double)sk[c].held + (double)s->s.hold) : 0; // how settled the champion is: 0 when new or doubted, toward 1 as it holds
+  const double p = rng_next(&s->r), pUse = c >= 0 ? (double)s->s.use + ((double)s->s.sure > s->s.use ? ((double)s->s.sure - s->s.use) * sure : 0) : 0, pTry = ch >= 0 ? (c >= 0 ? (double)s->s.tryp * (sk[ch].fast ? 2 : 1 - 0.75 * sure) : 0.5) : 0;
+  if (p < pUse) { u->mode = B4S_USE; u->skill = c; u->len = sk[c].len; s->nUse++; }
+  else if (p < pUse + (pUse + pTry > 0.97 ? 0.97 - pUse : pTry)) { u->mode = B4S_TRY; u->skill = ch; u->len = sk[ch].len; s->nTry++; }
+  else { u->mode = B4S_FREE; u->len = 1 + rng_int(&s->r, s->s.len); s->nFree++; return -1; }
+  s->nDriven++; return sk[u->skill].tok[0]; }
+// --- learning from others (b4s_saw): the runs another was seen to make, their outcomes for it, into my own records as seen tries
+static void b4s_seen_run(B4S *s, const B4SRun *u) { const int k = u->kind; B4SSkill *sk = b4s_sk(s, k); const float G = u->G; int i = -1; s->nSaw++;
+  for (int j = 0; j < s->s.slots; j++) if (b4s_same(sk + j, u->tok, u->len)) { i = j; break; }
+  if (i < 0) { float bm, bvm, bsd; b4s_bar(s, k, &bm, &bvm, &bsd); if (!(s->fn[k] >= 4 && G > s->fm[k] && G > bm + s->s.adm * bsd)) return; // as for a run of my own: only what ended above what is usual here becomes a skill
+    int at = -1; for (int j = 0; j < s->s.slots && at < 0; j++) if (sk[j].st == B4S_NONE) at = j;
+    if (at < 0) { for (int j = 0; j < s->s.slots; j++) if (sk[j].st == B4S_CHAL && sk[j].n == 0 && sk[j].om < G && (at < 0 || sk[j].om < sk[at].om)) at = j; } // (room: a seen skill never tried whose seen record is lower)
+    if (at < 0 && s->s.sel) { for (int j = 0; j < s->s.slots; j++) if (sk[j].st == B4S_CHAL && sk[j].n >= s->s.tries && sk[j].on == 0 && (at < 0 || sk[j].m < sk[at].m)) at = j; if (at >= 0 && sk[at].m >= G) at = -1; } // (or the weakest tried skill of my own, if what was seen is over it)
+    if (at < 0) return; B4SSkill *q = sk + at; memset(q, 0, sizeof *q); q->st = B4S_CHAL; q->len = (uint8_t)u->len; memcpy(q->tok, u->tok, (size_t)u->len); q->born = s->t; s->nSawFormed++; i = at; b4s_ev(s, "SEEN in another, kept", k, q, G); }
+  B4SSkill *q = sk + i; q->on++; q->om += (G - q->om) / (float)(q->on < 8 ? q->on : 8); }
+void b4s_other(B4S *s, int tok) { (void)s; (void)tok; } // (a no-op, kept for its callers: ok, the kind as the other's last act, was removed in the 2026-11-25 cleanup)
+void b4s_saw(B4S *s, const float *obs, int tok, float reward) {
+  if (s->shw && s->s.shd) { if (s->sawtok >= 0 && reward > 0) b4w_shown(s->shw, s->sawx, s->sawtok, reward < 1 ? reward : 1.f); s->sawtok = -1; const float *at = obs ? obs : s->shw->hasQ ? s->shw->q : NULL; if (tok >= 0 && at) { memcpy(s->sawx, at, sizeof(float) * (size_t)s->ni); s->sawtok = tok; } } // (shd) what it was seen to be paid for, where it did it, is written as shown
+  for (int j = 0; j < B4S_PEND; j++) { B4SRun *u = &s->open[j]; if (!u->on) continue; if (u->pos == 0) continue; if (u->age < u->len) u->G += reward / (float)u->len; else { u->w *= s->s.gam; u->G += u->w * reward; } u->age++;
+    if (u->age >= u->len + s->s.hz) { u->on = 0; if (u->pos >= u->len) b4s_seen_run(s, u); } }
+  if (tok < 0) { for (int j = 0; j < B4S_PEND; j++) if (s->open[j].on && s->open[j].pos < s->open[j].len) s->open[j].on = 0; return; } // nothing I could do was seen: the runs still being made end unfinished
+  const int k = obs ? b4s_kind_of(s, obs) : s->kNow; // its situation: the kind of what it sensed; else mine now
+  for (int L = 1; L <= s->s.len; L++) { int slot = -1; for (int j = 0; j < B4S_PEND; j++) if (!s->open[j].on) { slot = j; break; } if (slot < 0) break; B4SRun *u = &s->open[slot]; memset(u, 0, sizeof *u); u->on = 1; u->kind = k; u->len = L; u->w = 1; }
+  for (int j = 0; j < B4S_PEND; j++) { B4SRun *u = &s->open[j]; if (u->on && u->pos < u->len) u->tok[u->pos++] = (uint8_t)(tok > 255 ? 255 : tok); } }
+void b4s_took(B4S *s, int tok) { if (s->cur < 0) return; B4SRun *u = &s->pend[s->cur]; if (!u->on || u->pos >= u->len) return;
+  if (u->mode != B4S_FREE && b4s_sk(s, u->kind)[u->skill].tok[u->pos] != (uint8_t)tok) { u->mode = B4S_FREE; u->skill = -1; } // it did something else: the run is the mind's own
+  u->tok[u->pos++] = (uint8_t)(tok < 0 ? 0 : tok > 255 ? 255 : tok); }
+void b4s_end(B4S *s, float reward) { b4s_credit(s, reward, 1); s->cur = -1;
+#ifndef B4S_SEENEND_OLD
+  for (int j = 0; j < B4S_PEND; j++) { B4SRun *u = &s->open[j]; if (!u->on) continue; u->on = 0; if (u->pos >= u->len) b4s_seen_run(s, u); } // (bug B10 of native/findings/brain_v4_bugs.md) the runs another was seen to make end here too, as the brain's own do: what the end brought them is in (b4s_saw before the end), and nothing of the next round's reaches them. B4S_SEENEND_OLD (a build flag, for the check only): as before
+#endif
+}
+
+// --- with a libbrain4 mind
+int b4s_token(const B4 *b) { if (b->nDisc > 0) { int tok = 0, mul = 1; for (int g = 0; g < b->nDisc; g++) { tok += mul * b4_act_choice(b, g); mul *= b->disc[g]; } return tok > 255 ? 255 : tok; }
+  const float *a = b->k.out; const int no = b->set.no; const float an = b4pm_atan2f(no > 1 ? a[1] : 0.f, a[0]); /* (B22) */ int c = (int)floorf((an + 3.14159265f) / (2 * 3.14159265f) * 8); c = c < 0 ? 0 : c > 7 ? 7 : c; return no > 2 ? c + 8 * (a[2] > 0) : c; }
+const float *b4s_step(B4S *s, B4 *b, const float *obs, float reward, int done) {
+  if (done) { b4s_end(s, reward); const float *r = b4_step(b, obs, reward, 1); if (s->s.slp > 0 && s->press >= s->s.slp) b4s_sleep(s, b); return r; } // an end is a safe pause: it sleeps there when enough that is new has gathered
+  double val[32]; const uint32_t mask = b4s_drive(b, b4s_pick(s, obs, reward), val);
+  b4_feed(b, obs, (double)reward, 0, 0, (double)b->explore, &b->rng, mask, mask ? val : NULL); b4_run(b);
+  b4s_took(s, b4s_token(b)); return b->k.out; }
+uint32_t b4s_drive(const B4 *b, int tok, double *val) { uint32_t mask = 0; memset(val, 0, sizeof(double) * 32);
+  if (tok >= 0) { if (b->nDisc > 0) { int at = b->nCont, t = tok; for (int g = 0; g < b->nDisc; g++) { const int o = at + t % b->disc[g]; if (o < 32) { mask |= 1u << o; val[o] = 1; } t /= b->disc[g]; at += b->disc[g]; } }
+    else { const int no = b->set.no; const float an = -3.14159265f + ((float)(tok & 7) + 0.5f) * 2 * 3.14159265f / 8; mask = 1u; val[0] = 0.9 * cos(an); if (no > 1) { mask |= 2u; val[1] = 0.9 * sin(an); } if (no > 2) { mask |= 4u; val[2] = tok & 8 ? 0.9 : -0.9; } } }
+  return mask; }
+
+int b4s_kinds(const B4S *s) { return s->nK; }
+const B4SSkill *b4s_champion(const B4S *s, int k) { if (k < 0 || k >= s->nK) return NULL; const int c = b4s_champ(s, k); return c < 0 ? NULL : b4s_sk(s, k) + c; }
+// SLEEP (slpN over 0; the user: memory that grows all its existence, consolidated in sleep; sleep by the amount of NEW experience, never by a
+// schedule). The library is the store: situations (kinds), what was done there and what it brought. Asleep, slpN times, a kind is drawn by its
+// worth (how often it is met times how far its best skill leads acting freely there) and the mind is taught that skill directly (b4_imitate): on
+// the kind's centre as the senses, each of the skill's acts is made likelier and the other acts less, by the skill's lead over acting freely in
+// spreads (times slpW). With slpC, a skill of that kind that brought LESS than acting freely is made less likely the same way (its first act,
+// when it is not the best skill's). A dream driven through the mind as a waking act taught nothing (every act brought the same: no difference
+// to learn from; native/findings/brain_v4_stack.md section 4). Nothing of the store or of the mind's life changes; the pressure starts again.
+int b4s_sleep(B4S *s, B4 *b) { s->press = 0; if (s->s.slpN <= 0 || s->nK < 1) return 0; int n = 0; double tot = 0, totU = 0, *w = calloc((size_t)2 * (size_t)s->nK, sizeof(double)), *u = w ? w + s->nK : NULL; int *top = malloc(sizeof(int) * (size_t)s->nK); const int no = b->set.no; float *prev = malloc(sizeof(float) * (size_t)no); if (!w || !top || !prev) { free(w); free(top); free(prev); return 0; }
+  for (int k = 0; k < s->nK; k++) { const B4SSkill *sk = b4s_sk(s, k); top[k] = -1; if (s->kid[k] || s->par[k] == -2) continue; for (int j = 0; j < s->s.slots; j++) if (sk[j].st && sk[j].n >= s->s.tries && (top[k] < 0 || sk[j].m > sk[top[k]].m)) top[k] = j;
+    if (top[k] >= 0 && sk[top[k]].m - s->fm[k] > s->s.slpZ * sqrtf(sk[top[k]].v / (float)sk[top[k]].n + s->fv[k] / (float)(s->fn[k] > 0 ? s->fn[k] : 1))) { w[k] = (double)s->kn[k] * (double)(sk[top[k]].m - s->fm[k]); tot += w[k]; } else if (s->s.slpC) { u[k] = (double)s->kn[k]; totU += u[k]; } } // (only a lead that is sure, by slpZ standard errors, is dreamt of: a thin record written into the weights narrows what the mind then tries)
+  for (int d = 0; d < s->s.slpN && tot > 0; d++) { double x = rng_next(&s->r) * tot; int k = 0; while (k < s->nK - 1 && (x -= w[k]) >= 0) k++; while (w[k] <= 0 && k > 0) k--; if (w[k] <= 0) continue;
+    const B4SSkill *sk = b4s_sk(s, k), *q = sk + top[k]; const float *c = s->cen + (size_t)k * (size_t)s->ni, sd = sqrtf(s->fv[k] + 1e-6f); double val[32];
+    memcpy(prev, b->k.out, sizeof(float) * (size_t)no); // (what it last did awake comes before a skill's first act)
+    for (int j = 0; j < q->len; j++) { const uint32_t mask = b4s_drive(b, q->tok[j], val); b4_imitate(b, c, mask, val, prev, (double)(s->s.slpW * (q->m - s->fm[k]) / sd));
+      for (int o = 0; o < no && o < 32; o++) if (mask >> o & 1u) prev[o] = (float)val[o]; else if (b->nDisc > 0 && o >= b->nCont) prev[o] = -1.f; }
+    if (s->s.slpC) { int cnt = 0, pick = -1; for (int j = 0; j < s->s.slots; j++) if (j != top[k] && sk[j].st && sk[j].n >= s->s.tries && sk[j].m < s->fm[k] && sk[j].tok[0] != q->tok[0] && rng_next(&s->r) * ++cnt < 1.0) pick = j;
+      if (pick >= 0) { const uint32_t mask = b4s_drive(b, sk[pick].tok[0], val); b4_imitate(b, c, mask, val, b->k.out, (double)(s->s.slpW * (sk[pick].m - s->fm[k]) / sd)); } }
+    if (s->s.slpC && totU > 0) { double y = rng_next(&s->r) * totU; int k2 = 0; while (k2 < s->nK - 1 && (y -= u[k2]) >= 0) k2++; while (u[k2] <= 0 && k2 > 0) k2--; // and a kind where nothing is sure yet (drawn by how often it is met) is kept open: what is learned for one situation must not close the others
+      if (u[k2] > 0) b4_imitate(b, s->cen + (size_t)k2 * (size_t)s->ni, 0, NULL, b->k.out, (double)s->s.slpW); }
+    n++; }
+  free(w); free(top); free(prev); s->nSleep++; s->nDream += n; return n; }
+long b4s_count(const B4S *s, int w) { if (w >= 52 && w <= 55) return 0; /* (alarm and home: removed in the 2026-11-25 cleanup) */ if (w >= 45 && w <= 51) return w == 45 ? s->wc[0] : w == 46 ? s->wc[1] : w == 47 ? s->nWhoSw : w == 48 ? s->nWhoT[1] : w == 49 ? s->whoM : (long)(1000.f * s->wm[w - 50]); if (w >= 33 && w <= 36) return 0; /* (the memory-trained key: removed in the 2026-11-25 cleanup) */ if (w >= 40 && w <= 44) { const B4W *m = s->shw; return !m ? 0 : w == 40 ? s->nShownDriven : w == 41 ? m->nWrite : w == 42 ? m->nFail : w == 43 ? m->nSharp : m->nDoubt; } if (w == 30) return s->nWhy; if (w == 31) return s->nWhySplit; if (w == 32) return s->nLuck; if (w == 27) return s->nSplit; if (w == 28) return s->nMerge; if (w == 29) { long n = 0; for (int k = 0; k < s->nK; k++) n += !s->kid[k] && s->par[k] != -2; return n; } if (w == 24) return s->nSleep; if (w == 25) return s->nDream; if (w == 26) return (long)s->press; const long v[24] = {s->nUse, s->nTry, s->nFree, s->nDriven, s->nSwitch, s->nCrown, s->nDemote, s->nReturn, s->nFormed, s->nDoubt, s->nRetired, s->t, s->nK, s->nCut, s->nSaw, s->nSawFormed, s->nSawRuns, 0, 0, 0, 0, 0, 0, 0}; /* (17 to 23: fingerprints, grow, abs, hyp, removed in the 2026-11-25 cleanup) */ return w >= 0 && w < 24 ? v[w] : -1; }
+void b4s_print(const B4S *s, FILE *f) { static const char *nm[4] = {"-", "CHAMPION", "challenger", "reserve"};
+  fprintf(f, "SKILLS thoughts %ld kinds %d runs use %ld try %ld free %ld driven %ld | switches %ld crowned %ld demoted %ld returned %ld formed %ld doubted %ld retired %ld\n", s->t, s->nK, s->nUse, s->nTry, s->nFree, s->nDriven, s->nSwitch, s->nCrown, s->nDemote, s->nReturn, s->nFormed, s->nDoubt, s->nRetired);
+  for (int k = 0; k < s->nK; k++) { fprintf(f, "  kind %d met %ld free mean %.3f sd %.3f (%ld)\n", k, s->kn[k], (double)s->fm[k], sqrt((double)s->fv[k]), s->fn[k]); const B4SSkill *sk = b4s_sk(s, k);
+    for (int i = 0; i < s->s.slots; i++) if (sk[i].st) { fprintf(f, "    %-10s [", nm[sk[i].st]); for (int j = 0; j < sk[i].len; j++) fprintf(f, "%s%d", j ? " " : "", sk[i].tok[j]); fprintf(f, "] tries %d mean %.3f sd %.3f record %.3f uses %ld\n", sk[i].n, (double)sk[i].m, sqrt((double)sk[i].v), (double)sk[i].rec, sk[i].uses); } } }
+int b4s_describe(const B4S *s, char *buf, int n) { if (!buf || n < 2) return 0; int at = 0; buf[0] = 0;
+  for (int k = 0; k < s->nK && at < n - 1; k++) { const int c = b4s_champ(s, k); if (c < 0) continue; const B4SSkill *q = b4s_sk(s, k) + c; at += snprintf(buf + at, (size_t)(n - at), "%s%d:", at ? " " : "", k); for (int j = 0; j < q->len && at < n - 1; j++) at += snprintf(buf + at, (size_t)(n - at), "%s%d", j ? "-" : "", q->tok[j]); if (at < n - 1) at += snprintf(buf + at, (size_t)(n - at), "(%.2f,%ld)", (double)q->m, q->held); }
+  return at < n ? at : n - 1; }
+
+int b4s_why_text(const B4S *s, char *buf, int n) { int o = 0; buf[0] = 0; const int cnt = s->nWhyLog < B4S_WHYN ? s->nWhyLog : B4S_WHYN;
+  for (int i = 0; i < cnt && o < n - 160; i++) { const struct B4SWhy *w = s->why + ((s->nWhyLog - cnt + i) % B4S_WHYN);
+    if (w->sense >= 0) o += snprintf(buf + o, (size_t)(n - o), "t %ld kind %d act %d: paid when sense %d is %s %.2f (t %.1f)%s\n", w->t, w->kind, w->tok, w->sense, w->sign > 0 ? "above" : "below", (double)w->thr, (double)w->tv, w->ok ? ", kind split there" : ", no room to split");
+    else o += snprintf(buf + o, (size_t)(n - o), "t %ld kind %d act %d: failed, no sense told why (best t %.1f)\n", w->t, w->kind, w->tok, (double)w->tv); }
+  return o; }

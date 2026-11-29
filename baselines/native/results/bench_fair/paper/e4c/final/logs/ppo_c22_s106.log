@@ -1,0 +1,4 @@
+CKPT 10M score 0.0815 steps 10000000 wall 1051 nan_skips 0 log_std [1.0, 1.0, 1.0]
+CKPT 30M score 0.0805 steps 30000000 wall 3115 nan_skips 0 log_std [1.0, 1.0, 1.0]
+CKPT 77M score 0.0902 steps 77000000 wall 8521 nan_skips 0 log_std [1.0, 1.0, 1.0]
+ppo 22 106 final score 0.08946552362613147 wall 8577 nan_skips 0 of 18799 

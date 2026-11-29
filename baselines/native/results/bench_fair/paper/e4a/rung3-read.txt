@@ -1,0 +1,31 @@
+== ppo rung 2 (20M, 6 configs, runs done 18/18)
+   c6   det  0.3347 (se 0.0726) n=3 seeds 0.357 0.199 0.448  [native/results/bench_fair/paper/e4a/r2/tune/ppo]
+   c14  det  0.3114 (se 0.0627) n=3 seeds 0.201 0.418 0.315  [native/results/bench_fair/paper/e4a/r2/tune/ppo]
+   c16  det  0.2997 (se 0.0660) n=3 seeds 0.432 0.231 0.237  [native/results/bench_fair/paper/e4a/r2/tune/ppo]
+   c7   det  0.2684 (se 0.0696) n=3 seeds 0.213 0.186 0.407  [native/results/bench_fair/paper/e4a/r2/tune/ppo]
+   c22  det  0.2659 (se 0.0399) n=3 seeds 0.295 0.187 0.316  [native/results/bench_fair/paper/e4a/r2/tune/ppo]
+   c8   det  0.2254 (se 0.0428) n=3 seeds 0.183 0.311 0.182  [native/results/bench_fair/paper/e4a/r2/tune/ppo]
+   -> next rung: c6/det 0.3347, c14/det 0.3114
+== rppo rung 2 (20M, 6 configs, runs done 18/18)
+   c14  det  0.3155 (se 0.0072) n=3 seeds 0.321 0.324 0.301  [native/results/bench_fair/paper/e4a/r2/tune/rppo]
+   c21  det  0.3039 (se 0.0571) n=3 seeds 0.276 0.222 0.414  [native/results/bench_fair/paper/e4a/r2/tune/rppo]
+   c19  det  0.2622 (se 0.0460) n=3 seeds 0.302 0.314 0.170  [native/results/bench_fair/paper/e4a/r2/tune/rppo]
+   c6   det  0.2543 (se 0.0352) n=3 seeds 0.184 0.292 0.286  [native/results/bench_fair/paper/e4a/r2/tune/rppo]
+   c10  det  0.2335 (se 0.0834) n=3 seeds 0.105 0.206 0.390  [native/results/bench_fair/paper/e4a/r2/tune/rppo]
+   c16  det  0.1085 (se 0.0221) n=3 seeds 0.122 0.138 0.065  [native/results/bench_fair/paper/e4a/r2/tune/rppo]
+   -> next rung: c14/det 0.3155, c21/det 0.3039
+== rl2na rung 2 (20M, 6 configs, runs done 18/18)
+   c0   det  0.3127 (se 0.0757) n=3 seeds 0.291 0.453 0.194  [native/results/bench_fair/paper/e4a/r2/tune/rl2na]
+   c0   sto  0.3120 (se 0.0766) n=3 seeds 0.293 0.453 0.190  [native/results/bench_fair/paper/e4a/r2/tune/rl2na]
+   c23  det  0.2378 (se 0.0063) n=3 seeds 0.246 0.225 0.242  [native/results/bench_fair/paper/e4a/r2/tune/rl2na]
+   c22  sto  0.2300 (se 0.0343) n=3 seeds 0.204 0.298 0.188  [native/results/bench_fair/paper/e4a/r2/tune/rl2na]
+   c22  det  0.2299 (se 0.0344) n=3 seeds 0.203 0.298 0.188  [native/results/bench_fair/paper/e4a/r2/tune/rl2na]
+   c1   det  0.2247 (se 0.0918) n=3 seeds 0.303 0.042 0.329  [native/results/bench_fair/paper/e4a/r2/tune/rl2na]
+   c1   sto  0.2189 (se 0.0970) n=3 seeds 0.301 0.026 0.330  [native/results/bench_fair/paper/e4a/r2/tune/rl2na]
+   c4   det  0.2179 (se 0.0142) n=3 seeds 0.216 0.194 0.244  [native/results/bench_fair/paper/e4a/r2/tune/rl2na]
+   c16  det  0.2012 (se 0.1122) n=3 seeds 0.388 0.216 0.000  [native/results/bench_fair/paper/e4a/r2/tune/rl2na]
+   c4   sto  0.1188 (se 0.0689) n=3 seeds 0.004 0.109 0.243  [native/results/bench_fair/paper/e4a/r2/tune/rl2na]
+   c16  sto  0.0399 (se 0.0200) n=3 seeds 0.057 0.063 0.000  [native/results/bench_fair/paper/e4a/r2/tune/rl2na]
+   c23  sto  0.0009 (se 0.0008) n=3 seeds 0.002 0.000 0.000  [native/results/bench_fair/paper/e4a/r2/tune/rl2na]
+   -> next rung: c0/det 0.3127, c23/det 0.2378
+written native/results/bench_fair/paper/e4a/rung3.json

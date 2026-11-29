@@ -1,0 +1,1 @@
+scored native/results/bench_fair/paper/r2/score/held/ppo/final/score_ppo_c14_s103_77M.zip.json {'8710000': (0.0738, 0.0772), '8720000': (0.0795, 0.0767), '8730000': (0.0893, 0.0747)}

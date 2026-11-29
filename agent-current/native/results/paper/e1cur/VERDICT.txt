@@ -1,0 +1,13 @@
+TABLE fm dbe fresh blocks: n=10 mean 0.4633 sd 0.0259 95% CI 0.4448-0.4819 | c1 0.4662 c2 0.4164 c3 0.4513 c4 0.4793 c5 0.4425 c6 0.4920 c7 0.4852 c8 0.4343 c9 0.4768 c10 0.4893 | IQM 0.4713 (stratified bootstrap 95% 0.4598-0.4826)
+FAMILIES fm fresh: bandit4 0.488 context 0.488 detour 0.455 distract 0.426 harlow 0.452 maze 0.726 observe 0.408 probreversal 0.786 tool 0.022 watermaze 0.383
+TABLE fm dbe bench blocks: n=10 mean 0.4649 sd 0.0227 95% CI 0.4487-0.4812 | c1 0.4651 c2 0.4221 c3 0.4663 c4 0.4849 c5 0.4437 c6 0.4766 c7 0.4897 c8 0.4411 c9 0.4701 c10 0.4898 | IQM 0.4752 (stratified bootstrap 95% 0.4643-0.4857)
+FAMILIES fm bench: bandit4 0.488 context 0.493 detour 0.456 distract 0.411 harlow 0.449 maze 0.707 observe 0.411 probreversal 0.785 tool 0.030 watermaze 0.419
+TABLE nofm dbe fresh blocks: n=10 mean 0.4067 sd 0.0262 95% CI 0.3879-0.4255 | c1 0.4096 c2 0.3561 c3 0.4034 c4 0.4193 c5 0.3977 c6 0.4287 c7 0.4386 c8 0.3696 c9 0.4261 c10 0.4179 | IQM 0.4130 (stratified bootstrap 95% 0.3951-0.4287)
+FAMILIES nofm fresh: bandit4 0.487 context 0.498 detour 0.271 distract 0.475 harlow 0.451 maze 0.279 observe 0.408 probreversal 0.785 tool 0.028 watermaze 0.385
+TABLE nofm dbe bench blocks: n=10 mean 0.3987 sd 0.0264 95% CI 0.3799-0.4176 | c1 0.3883 c2 0.3494 c3 0.3976 c4 0.4118 c5 0.3841 c6 0.4287 c7 0.4353 c8 0.3712 c9 0.4054 c10 0.4155 | IQM 0.4075 (stratified bootstrap 95% 0.3879-0.4251)
+FAMILIES nofm bench: bandit4 0.489 context 0.495 detour 0.224 distract 0.478 harlow 0.451 maze 0.225 observe 0.413 probreversal 0.785 tool 0.025 watermaze 0.403
+COMPARE (report only, not part of the rule) E1 original core e002b2bc GPU-raised: fm/dbe fresh 0.4977 (sd 0.0245), nofm 0.4386; this run: fm 0.4633, nofm 0.4067
+PROB-IMPROVEMENT fm/dbe fresh vs RecurrentPPO c14 (10 seeds at 77M, block 700000): 1.000
+PROB-IMPROVEMENT fm/dbe fresh vs RL2 no act input c16 (10 seeds at 77M, block 700000): 1.000
+PROB-IMPROVEMENT fm/dbe fresh vs PPO c22 (10 seeds at 77M, block 700000): 1.000
+VERDICT PASS paper-e1 ten raisings fm/dbe fresh 0.463 (sd 0.026, 95% CI 0.445-0.482) vs best tuned baseline RL2 no act input c16 0.094; lowest raising 0.416; 4.9x

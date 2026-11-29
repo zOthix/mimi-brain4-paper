@@ -1,0 +1,1 @@
+scored native/results/paper/r1/e3-blind/rppo/final/score_rppo_c14_s102_77M.zip.json {'8710000': (0.0739, 0.0785), '8720000': (0.0795, 0.0721), '8730000': (0.0725, 0.0758)}

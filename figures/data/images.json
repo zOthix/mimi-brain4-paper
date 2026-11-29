@@ -1,0 +1,390 @@
+{
+ "source": "brain4-image:native/results/image/{shown1,c3,keep1,eval}/read*.txt",
+ "branch": "playmix-brain4-image@a6d51133",
+ "reads": {
+  "shown1/read.txt:A_pix": {
+   "way": 5,
+   "shot": 1,
+   "right": 1.0,
+   "se": 0.0,
+   "pixel_nearest": 1.0,
+   "pixel_nearest_se": 0.0
+  },
+  "shown1/read.txt:A_eye": {
+   "way": 5,
+   "shot": 1,
+   "right": 1.0,
+   "se": 0.0,
+   "pixel_nearest": 1.0,
+   "pixel_nearest_se": 0.0
+  },
+  "shown1/read.txt:B_none_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.2,
+   "se": 0.0,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "shown1/read.txt:B_pix_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.5206,
+   "se": 0.0065,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "shown1/read.txt:B_pixwhy_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.5186,
+   "se": 0.0065,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "shown1/read.txt:B_eye_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.6528,
+   "se": 0.0066,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "shown1/read.txt:B_eyewhy_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.6554,
+   "se": 0.0065,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "shown1/read.txt:B_eye1_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.2,
+   "se": 0.0,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "shown1/read.txt:B_none_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.2,
+   "se": 0.0,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "shown1/read.txt:B_pix_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.7408,
+   "se": 0.0062,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "shown1/read.txt:B_pixwhy_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.7398,
+   "se": 0.0061,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "shown1/read.txt:B_eye_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.823,
+   "se": 0.0056,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "shown1/read.txt:B_eyewhy_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.8294,
+   "se": 0.0055,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "shown1/read.txt:B_eye1_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.2,
+   "se": 0.0,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "c3/read.txt:nb_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.6528,
+   "se": 0.0066,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "c3/read.txt:all1_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.794,
+   "se": 0.0057,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "c3/read.txt:all2_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.7914,
+   "se": 0.0059,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "c3/read.txt:fail1_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.8068,
+   "se": 0.0056,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "c3/read.txt:fail2_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.8042,
+   "se": 0.0055,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "c3/read.txt:nb_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.823,
+   "se": 0.0056,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "c3/read.txt:all1_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.911,
+   "se": 0.0041,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "c3/read.txt:all2_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.9118,
+   "se": 0.0041,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "c3/read.txt:fail1_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.9184,
+   "se": 0.0041,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "c3/read.txt:fail2_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.9168,
+   "se": 0.0041,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "keep1/read_nb.txt:nb_keep64_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.4086,
+   "se": 0.0071,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "keep1/read_nb.txt:nb_keep512_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.2886,
+   "se": 0.0064,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "keep1/read_nb.txt:nb_keep64_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.7248,
+   "se": 0.0063,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "keep1/read_nb.txt:nb_keep512_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.4606,
+   "se": 0.0072,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "keep1/read_stale.txt:keep512_hl5_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.5256,
+   "se": 0.0065,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "keep1/read_stale.txt:keep512_hl5_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.5286,
+   "se": 0.0066,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "keep1/read_stale.txt:keep512_hl20_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.5454,
+   "se": 0.0067,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "keep1/read_stale.txt:keep512_hl20_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.6782,
+   "se": 0.0068,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "keep1/read_stale.txt:keep512_st05_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.3658,
+   "se": 0.007,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "keep1/read_stale.txt:keep512_st05_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.5162,
+   "se": 0.0074,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "keep1/read_stale.txt:keep512_hl5_st05_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.3926,
+   "se": 0.0056,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "keep1/read_stale.txt:keep512_hl5_st05_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.444,
+   "se": 0.0063,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "keep1/read_stale.txt:clear64_hl5_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.5868,
+   "se": 0.0065,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "keep1/read_stale.txt:clear64_hl5_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.5946,
+   "se": 0.0063,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "keep1/read_stale.txt:clear64_st05_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.4864,
+   "se": 0.0062,
+   "pixel_nearest": 0.5206,
+   "pixel_nearest_se": 0.0065
+  },
+  "keep1/read_stale.txt:clear64_st05_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.759,
+   "se": 0.0061,
+   "pixel_nearest": 0.7408,
+   "pixel_nearest_se": 0.0062
+  },
+  "eval/read.txt:taught_5_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.7602,
+   "se": 0.0058,
+   "pixel_nearest": 0.4816,
+   "pixel_nearest_se": 0.0065
+  },
+  "eval/read.txt:born_5_1": {
+   "way": 5,
+   "shot": 1,
+   "right": 0.5858,
+   "se": 0.0068,
+   "pixel_nearest": 0.4816,
+   "pixel_nearest_se": 0.0065
+  },
+  "eval/read.txt:taught_5_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.9084,
+   "se": 0.0042,
+   "pixel_nearest": 0.7124,
+   "pixel_nearest_se": 0.0063
+  },
+  "eval/read.txt:born_5_5": {
+   "way": 5,
+   "shot": 5,
+   "right": 0.7888,
+   "se": 0.0058,
+   "pixel_nearest": 0.7124,
+   "pixel_nearest_se": 0.0063
+  },
+  "eval/read.txt:taught_20_1": {
+   "way": 20,
+   "shot": 1,
+   "right": 0.5445,
+   "se": 0.0035,
+   "pixel_nearest": 0.2906,
+   "pixel_nearest_se": 0.0031
+  },
+  "eval/read.txt:born_20_1": {
+   "way": 20,
+   "shot": 1,
+   "right": 0.3755,
+   "se": 0.0035,
+   "pixel_nearest": 0.2906,
+   "pixel_nearest_se": 0.0031
+  },
+  "eval/read.txt:taught_20_5": {
+   "way": 20,
+   "shot": 5,
+   "right": 0.7598,
+   "se": 0.003,
+   "pixel_nearest": 0.5205,
+   "pixel_nearest_se": 0.0035
+  },
+  "eval/read.txt:born_20_5": {
+   "way": 20,
+   "shot": 5,
+   "right": 0.598,
+   "se": 0.0036,
+   "pixel_nearest": 0.5205,
+   "pixel_nearest_se": 0.0035
+  }
+ }
+}

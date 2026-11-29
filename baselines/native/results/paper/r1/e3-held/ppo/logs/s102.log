@@ -1,0 +1,1 @@
+scored native/results/paper/r1/e3-held/ppo/final/score_ppo_c14_s102_77M.zip.json {'8710000': (0.2738, 0.2746), '8720000': (0.2717, 0.2736), '8730000': (0.2814, 0.2831)}

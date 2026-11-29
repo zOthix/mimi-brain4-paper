@@ -1,0 +1,94 @@
+SGL distract 710000 1.0000 1.0000 1.0000 1.0000 | 0.000
+SGL distract 710001 1.0000 1.0000 1.0000 1.0000 | 0.310
+SGL distract 710002 1.0000 1.0000 1.0000 1.0000 | 0.845
+SGL distract 710003 1.0000 1.0000 1.0000 1.0000 | 0.722
+SGL distract 710004 1.0000 1.0000 1.0000 1.0000 | 0.887
+SGL distract 710005 1.0000 1.0000 1.0000 1.0000 | 0.000
+SGL distract 710006 1.0000 1.0000 1.0000 1.0000 | 0.393
+SGL distract 710007 1.0000 1.0000 1.0000 1.0000 | 0.000
+SGL distract 710008 1.0000 1.0000 1.0000 1.0000 | 0.000
+SGL distract 710009 1.0000 1.0000 1.0000 1.0000 | 0.148
+SGL distract 710010 1.0000 1.0000 1.0000 1.0000 | 0.800
+SGL distract 710011 1.0000 1.0000 1.0000 1.0000 | 0.000
+SGL distract 710012 1.0000 1.0000 1.0000 1.0000 | 0.343
+SGL distract 710013 1.0000 1.0000 1.0000 1.0000 | 0.000
+SGL distract 710014 1.0000 1.0000 1.0000 1.0000 | 0.000
+SGL distract 710015 1.0000 1.0000 1.0000 1.0000 | 0.237
+SGL distract 710016 1.0000 1.0000 1.0000 1.0000 | 0.000
+SGL distract 710017 1.0000 1.0000 1.0000 1.0000 | 0.000
+SGL distract 710018 1.0000 1.0000 1.0000 1.0000 | 0.602
+SGL distract 710019 1.0000 1.0000 1.0000 1.0000 | 0.000
+SGL distract 710020 1.0000 1.0000 1.0000 1.0000 | 0.782
+SGL distract 710021 1.0000 1.0000 1.0000 1.0000 | 0.000
+SGL distract 710022 1.0000 1.0000 1.0000 1.0000 | 0.920
+SGL distract 710023 1.0000 1.0000 1.0000 1.0000 | 0.680
+SGL distract 710024 1.0000 1.0000 1.0000 1.0000 | 0.553
+SGL distract 710025 1.0000 1.0000 1.0000 1.0000 | 0.000
+SGL distract 710026 1.0000 1.0000 1.0000 1.0000 | 0.837
+SGL distract 710027 1.0000 1.0000 1.0000 1.0000 | 0.000
+SGL distract 710028 1.0000 1.0000 1.0000 1.0000 | 0.022
+SGL distract 710029 1.0000 1.0000 1.0000 1.0000 | 0.013
+SGL distract 710030 1.0000 1.0000 1.0000 1.0000 | 0.613
+SGL distract 710031 1.0000 1.0000 1.0000 1.0000 | 0.182
+SGX distract: cue_senses 1.000 (0.000) others 1.000 (0.000)
+TOOLL tool 710000 0.5000 0.5000 0.5000 0.0594 0.1388 0.5438 4.7500 1.5000 | 79.000 78.000 0.330 0.287 0.660 0.854 1.154 0.968 1.233 3.000 | 0.000
+TOOLL tool 710001 0.5000 0.5000 0.5000 0.0625 0.0319 0.5355 5.0000 3.2500 | 67.000 66.000 0.289 0.833 0.341 0.765 1.442 0.991 0.905 4.000 | 0.000
+TOOLL tool 710002 0.5000 0.5000 0.5000 0.0339 0.0391 0.5568 3.7500 1.5000 | 77.000 35.000 0.289 0.738 0.412 0.547 0.708 1.250 1.063 3.000 | 0.000
+TOOLL tool 710003 0.5000 0.5000 0.5000 0.0209 0.0362 0.4957 6.2500 2.2500 | 63.000 64.000 0.277 0.107 0.771 0.575 0.576 0.934 1.367 4.000 | 0.000
+TOOLL tool 710004 0.5000 0.5000 0.5000 0.0324 0.0868 0.4790 5.2500 1.5000 | 47.000 80.000 0.641 0.083 0.314 0.303 0.437 1.014 0.982 4.000 | 0.000
+TOOLL tool 710005 0.5000 0.5000 0.5000 0.0266 0.0719 0.4858 5.5000 2.2500 | 64.000 68.000 0.200 0.470 0.142 0.784 0.938 1.029 0.860 4.000 | 0.000
+TOOLL tool 710006 0.5000 0.5000 0.5000 0.0443 0.0971 0.5294 9.5000 4.5000 | 74.000 55.000 0.233 0.344 0.803 0.473 0.670 1.445 0.443 4.000 | 0.000
+TOOLL tool 710007 0.5000 0.5000 0.5000 0.0360 0.0471 0.4774 2.2500 0.2500 | 55.000 65.000 0.184 0.655 0.191 -0.058 0.483 0.799 0.314 4.000 | 0.000
+TOOLL tool 710008 0.5000 0.5000 0.5000 0.0199 0.0123 0.4986 3.0000 0.2500 | 65.000 78.000 0.599 0.922 0.545 0.197 0.591 0.414 0.626 3.000 | 0.000
+TOOLL tool 710009 0.5000 0.5000 0.5000 0.0203 0.1023 0.4467 3.2500 0.7500 | 35.000 83.000 0.183 0.057 0.819 0.906 0.732 1.007 1.346 3.000 | 0.000
+TOOLL tool 710010 0.5000 0.5000 0.5000 0.0770 0.0754 0.4614 4.5000 1.2500 | 66.000 85.000 0.190 0.054 0.664 0.953 1.660 0.857 0.731 4.000 | 0.000
+TOOLL tool 710011 0.5000 0.5000 0.5000 0.0521 0.0355 0.5661 2.7500 0.2500 | 45.000 84.000 0.311 0.679 0.270 0.926 1.129 0.738 0.955 4.000 | 0.000
+TOOLL tool 710012 0.5000 0.5000 0.5000 0.0052 0.0260 0.4707 1.0000 0.0000 | 6.000 89.000 0.975 -0.843 -0.235 0.533 0.604 0.625 0.410 4.000 | 0.000
+TOOLL tool 710013 0.5000 0.5000 0.5000 0.1287 0.0704 0.5364 8.2500 3.7500 | 57.000 44.000 0.268 0.778 0.784 0.578 0.570 0.987 0.636 4.000 | 0.000
+TOOLL tool 710014 0.5000 0.5000 0.5000 0.0227 0.0098 0.4987 4.2500 1.0000 | 66.000 80.000 0.327 0.628 0.586 0.618 0.338 0.707 0.921 3.000 | 0.000
+TOOLL tool 710015 0.5000 0.5000 0.5000 0.0742 0.0136 0.5309 4.0000 1.0000 | 83.000 67.000 0.318 -0.032 0.283 0.448 0.500 0.544 1.238 4.000 | 0.000
+TOOLL tool 710016 0.5000 0.5000 0.5000 0.0342 0.0230 0.5076 4.2500 1.2500 | 87.000 35.000 0.102 0.331 0.162 0.071 0.752 0.903 0.938 4.000 | 0.000
+TOOLL tool 710017 0.5000 0.5000 0.5000 0.0117 0.0560 0.5223 6.5000 4.0000 | 71.000 64.000 0.261 -0.007 0.904 -0.651 0.481 1.177 0.603 4.000 | 0.000
+TOOLL tool 710018 0.5000 0.5000 0.5000 0.0307 0.0169 0.5185 1.5000 0.2500 | 68.000 77.000 0.323 -0.049 0.393 0.201 0.844 1.013 1.379 3.000 | 0.000
+TOOLL tool 710019 0.5000 0.5000 0.5000 0.0310 0.0272 0.5060 2.7500 0.7500 | 94.000 60.000 0.547 0.643 0.578 0.464 0.687 0.689 0.924 3.000 | 0.000
+TOOLL tool 710020 0.5000 0.5000 0.5000 0.0503 0.0400 0.5215 2.7500 0.5000 | 90.000 51.000 0.194 0.921 0.787 0.589 1.427 1.047 1.295 3.000 | 0.000
+TOOLL tool 710021 0.5000 0.5000 0.5000 0.0493 0.0631 0.5092 5.2500 1.5000 | 84.000 69.000 0.165 0.019 0.347 0.546 0.644 1.109 0.645 4.000 | 0.000
+TOOLL tool 710022 0.5000 0.5000 0.5000 0.0300 0.0129 0.5110 5.0000 1.5000 | 39.000 86.000 0.196 0.669 0.479 0.508 0.546 1.260 0.710 4.000 | 0.000
+TOOLL tool 710023 0.5000 0.5000 0.5000 0.0702 0.0212 0.4926 1.7500 0.2500 | 54.000 83.000 0.323 0.842 0.563 0.479 1.538 1.256 1.207 4.000 | 0.000
+TOOLL tool 710024 0.5000 0.5000 0.5000 0.1042 0.0282 0.5268 6.2500 1.2500 | 100.000 40.000 0.209 0.892 -0.228 0.301 1.033 0.508 0.455 3.000 | 0.000
+TOOLL tool 710025 0.5000 0.5000 0.5000 0.0780 0.1194 0.5472 3.0000 1.5000 | 76.000 65.000 0.529 0.933 0.891 0.774 1.233 1.516 1.481 4.000 | 0.000
+TOOLL tool 710026 0.5000 0.5000 0.5000 0.0183 0.0647 0.4815 4.5000 0.7500 | 76.000 76.000 0.181 0.263 -0.208 0.779 0.897 0.884 1.249 4.000 | 0.000
+TOOLL tool 710027 0.5000 0.5000 0.5000 0.0316 0.0834 0.4893 4.0000 0.2500 | 61.000 61.000 0.249 0.556 0.467 0.400 0.939 0.738 1.185 3.000 | 0.000
+TOOLL tool 710028 0.5000 0.5000 0.5000 0.0416 0.0196 0.4796 4.2500 0.7500 | 80.000 68.000 0.234 0.269 0.705 0.561 0.426 0.449 0.613 4.000 | 0.000
+TOOLL tool 710029 0.5000 0.5000 0.5000 0.0243 0.0193 0.4947 4.2500 1.2500 | 59.000 75.000 0.162 -0.644 0.719 0.417 0.707 0.928 0.777 4.000 | 0.000
+TOOLL tool 710030 0.5000 0.5000 0.5000 0.0423 0.0396 0.4880 1.7500 0.5000 | 94.000 69.000 0.500 0.536 0.416 -0.265 1.216 1.795 0.969 4.000 | 0.000
+TOOLL tool 710031 0.5000 0.5000 0.5000 0.0374 0.1580 0.5109 5.7500 2.2500 | 77.000 78.000 0.566 -0.021 0.940 0.628 0.250 1.095 1.315 3.000 | 0.000
+TOOLX tool: expert_changes_after 67.469 (3.436) expert_changes_warm 68.062 (2.600) share_after_under_warm_expert 0.324 (0.033) fit_warm_end 0.372 (0.078) fit_8000 0.477 (0.057) fit_end 0.475 (0.061) size_warm_end 0.817 (0.065) size_8000 0.959 (0.054) size_end 0.931 (0.058) experts_end 3.656 (0.085)
+MODES harlow sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.4 planner_s 0.0 habit_unc 0.47 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit 245.4 planner 0.0 acts_steer_senses 0.08 way2 0.000 way_changes 0.0
+MODES maze sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.5 planner_s 0.0 habit_unc 0.99 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit 24.5 planner 0.0 acts_steer_senses 0.15 way2 0.000 way_changes 0.0
+MODES probreversal sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.2 planner_s 0.0 habit_unc 0.65 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit 182.1 planner 0.0 acts_steer_senses 0.09 way2 0.000 way_changes 0.0
+MODES distract sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.5 planner_s 0.0 habit_unc 0.87 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit 31.7 planner 0.0 acts_steer_senses 0.05 way2 0.000 way_changes 0.0
+MODES tool sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.3 planner_s 0.0 habit_unc 1.00 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit 1.1 planner 0.0 acts_steer_senses 0.77 way2 0.000 way_changes 0.0
+MODES detour sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.3 planner_s 0.0 habit_unc 0.98 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit 2.5 planner 0.0 acts_steer_senses 0.60 way2 0.000 way_changes 0.0
+MODES watermaze sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.2 planner_s 0.0 habit_unc 0.85 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit 32.3 planner 0.0 acts_steer_senses 0.27 way2 0.000 way_changes 0.0
+MODES observe sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.3 planner_s 0.0 habit_unc 0.50 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit 151.6 planner 0.0 acts_steer_senses 0.13 way2 0.000 way_changes 0.0
+MODES bandit4 sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.2 planner_s 0.0 habit_unc 0.75 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit 132.1 planner 0.0 acts_steer_senses 0.05 way2 0.000 way_changes 0.0
+MODES context sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.3 planner_s 0.0 habit_unc 0.71 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit 176.3 planner 0.0 acts_steer_senses 0.06 way2 0.000 way_changes 0.0
+MODESALL sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.3 planner_s 0.0 searches 0 rethinks 0
+GYM harlow 1 32 32 30.0 33.5 105 -1.0 0.853 0.852 0.007
+HARLOW second-trial accuracy by quarter of the problems: 0.902 0.897 0.881 0.880
+GYM maze 1 32 5 100.0 91.0 12000 -1.0 0.148 0.090 0.040
+FAILREP maze maze_repeat_wrong 0.4901 0.4630 (0.0209) maze_err_known_fork 0.9918 0.9909 (0.0009)
+GYM probreversal 1 32 27 45.0 77.2 156 61.6 0.745 0.690 0.014
+GYM distract 1 32 19 501.0 414.6 7572 -1.0 0.549 0.309 0.061
+GYM tool 1 32 0 300.0 300.0 12000 -1.0 0.047 0.000 0.000
+TOOLW tool: toward the food at the warm-up's end 0.500 (0.000); the shut food early 0.500 (0.000) late 0.500 (0.000); at the shut food (share of shut thoughts) early 0.044 (0.005) late 0.053 (0.007); the food once open 0.507 (0.005); opens a 1000 thoughts late 4.27 (0.33) feeds 1.37 (0.20)
+FAILREP tool fail_share 0.9052 0.9064 (0.0093) rebump_trial 0.4587 0.4556 (0.0089) rebump_life 0.9202 0.9187 (0.0025) bumps_a_trial 4.4456 4.4584 (0.1066) touch_a_bump 8.0839 8.2027 (0.3123) failend_repeat 0.5570 0.5542 (0.0088) jacc_fail_fail 0.2001 0.1995 (0.0040) jacc_ok_ok 0.1294 0.1283 (0.0069) ok_after_ok 0.2123 0.1433 (0.0241) ok_after_fail 0.0826 0.0842 (0.0071) reach_steps_a_trial 4.3581 4.3411 (0.3867)
+GYM detour 1 32 5 300.0 261.8 12000 -1.0 0.057 0.127 0.054
+FAILREP detour fail_share 0.8088 0.8157 (0.0150) rebump_trial 0.5331 0.5291 (0.0105) rebump_life 0.8346 0.8295 (0.0075) bumps_a_trial 5.8541 5.9265 (0.1904) touch_a_bump 6.5243 6.6977 (0.2574) failend_repeat 0.5547 0.5516 (0.0088) jacc_fail_fail 0.2167 0.2159 (0.0069) jacc_ok_ok 0.0933 0.0992 (0.0049) ok_after_ok 0.3739 0.3148 (0.0278) ok_after_fail 0.1481 0.1497 (0.0120) reach_steps_a_trial 7.8467 7.7333 (0.5111)
+GYM watermaze 1 32 27 46.5 56.1 2129 -1.0 0.469 0.439 0.053
+FAILREP watermaze fail_share 0.1644 0.2511 (0.0384) rebump_trial 0.4118 0.3890 (0.0178) rebump_life 0.9062 0.8985 (0.0053) bumps_a_trial 1.1506 1.5979 (0.2069) touch_a_bump 5.0488 5.1223 (0.1663) failend_repeat 0.4705 0.4166 (0.0239) jacc_fail_fail 0.2102 0.2053 (0.0070) jacc_ok_ok 0.1310 0.1381 (0.0056) ok_after_ok 0.9301 0.8803 (0.0161) ok_after_fail 0.3604 0.4332 (0.0336) reach_steps_a_trial 12.6868 12.7687 (0.6021)
+GYM observe 1 32 29 202.5 266.1 1116 -1.0 0.894 0.556 0.050
+GYM bandit4 1 32 23 67.5 69.1 236 70.5 0.451 0.413 0.011
+GYM context 1 32 12 60.0 49.4 12000 44.6 0.722 0.255 0.038
+GYMSCORE train -1.0000 heldout 0.3731

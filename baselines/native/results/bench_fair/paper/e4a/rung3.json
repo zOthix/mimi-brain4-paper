@@ -1,0 +1,398 @@
+{
+ "ppo": {
+  "rung": 2,
+  "budget": 20000000,
+  "table": [
+   {
+    "cid": 22,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.26592071464983746,
+    "se": 0.039905501600406,
+    "seeds": [
+     0.295216958814611,
+     0.18697916574698561,
+     0.31556601938791573
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/ppo",
+    "excluded": false
+   },
+   {
+    "cid": 6,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.3347316180782703,
+    "se": 0.07263154086013139,
+    "seeds": [
+     0.35746200995830196,
+     0.19911458453861997,
+     0.447618259737889
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/ppo",
+    "excluded": false
+   },
+   {
+    "cid": 8,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.22541303482527533,
+    "se": 0.04280891089544284,
+    "seeds": [
+     0.18270833293596903,
+     0.3110307721265902,
+     0.18249999941326678
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/ppo",
+    "excluded": false
+   },
+   {
+    "cid": 7,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.26840747495751,
+    "se": 0.0696226184031693,
+    "seeds": [
+     0.21251736057456583,
+     0.18590277743836245,
+     0.40680228685960174
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/ppo",
+    "excluded": false
+   },
+   {
+    "cid": 16,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.29966326348221634,
+    "se": 0.06596118837789945,
+    "seeds": [
+     0.4315418722277779,
+     0.23078125063329935,
+     0.23666666758557162
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/ppo",
+    "excluded": false
+   },
+   {
+    "cid": 14,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.3114323232115971,
+    "se": 0.06272574781190618,
+    "seeds": [
+     0.20105902707049003,
+     0.4182606205577031,
+     0.3149773220065981
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/ppo",
+    "excluded": false
+   }
+  ],
+  "next": [
+   {
+    "cid": 6,
+    "mode": "det",
+    "mean": 0.3347316180782703,
+    "se": 0.07263154086013139
+   },
+   {
+    "cid": 14,
+    "mode": "det",
+    "mean": 0.3114323232115971,
+    "se": 0.06272574781190618
+   }
+  ]
+ },
+ "rppo": {
+  "rung": 2,
+  "budget": 20000000,
+  "table": [
+   {
+    "cid": 14,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.3154879719174157,
+    "se": 0.007206322593806965,
+    "seeds": [
+     0.32078806885207695,
+     0.32444503270865727,
+     0.30123081419151276
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rppo",
+    "excluded": false
+   },
+   {
+    "cid": 21,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.30386701121460646,
+    "se": 0.05710309952471456,
+    "seeds": [
+     0.2755434055579826,
+     0.22221325190427402,
+     0.4138443761815627
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rppo",
+    "excluded": false
+   },
+   {
+    "cid": 19,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.2621923988982518,
+    "se": 0.04602801119764912,
+    "seeds": [
+     0.3017281624294507,
+     0.31442053088297445,
+     0.17042850338233015
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rppo",
+    "excluded": false
+   },
+   {
+    "cid": 10,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.2334896417774467,
+    "se": 0.08338656244221467,
+    "seeds": [
+     0.1046527778186525,
+     0.20619791482264796,
+     0.3896182326910396
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rppo",
+    "excluded": false
+   },
+   {
+    "cid": 6,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.25432035524217,
+    "se": 0.03519741847846153,
+    "seeds": [
+     0.1840104150081364,
+     0.29246848938055336,
+     0.2864821613378202
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rppo",
+    "excluded": false
+   },
+   {
+    "cid": 16,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.10849722202530958,
+    "se": 0.022136129096318853,
+    "seeds": [
+     0.12177083346371849,
+     0.13843750016530976,
+     0.0652833324469005
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rppo",
+    "excluded": false
+   }
+  ],
+  "next": [
+   {
+    "cid": 14,
+    "mode": "det",
+    "mean": 0.3154879719174157,
+    "se": 0.007206322593806965
+   },
+   {
+    "cid": 21,
+    "mode": "det",
+    "mean": 0.30386701121460646,
+    "se": 0.05710309952471456
+   }
+  ]
+ },
+ "rl2na": {
+  "rung": 2,
+  "budget": 20000000,
+  "table": [
+   {
+    "cid": 16,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.20118995097517556,
+    "se": 0.11217437352147847,
+    "seeds": [
+     0.38775714839963865,
+     0.21581270452588797,
+     0.0
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rl2na",
+    "excluded": false
+   },
+   {
+    "cid": 16,
+    "mode": "sto",
+    "n": 3,
+    "mean": 0.03991648675744525,
+    "se": 0.020023703969816183,
+    "seeds": [
+     0.05707263704001283,
+     0.06267682323232293,
+     0.0
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rl2na",
+    "excluded": false
+   },
+   {
+    "cid": 0,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.3127124563907273,
+    "se": 0.07567891355308524,
+    "seeds": [
+     0.29122436535544693,
+     0.4532085359096527,
+     0.1937044679070823
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rl2na",
+    "excluded": false
+   },
+   {
+    "cid": 0,
+    "mode": "sto",
+    "n": 3,
+    "mean": 0.31200866307739894,
+    "se": 0.07655983050036691,
+    "seeds": [
+     0.2927036569453776,
+     0.4532085359096527,
+     0.1901137963771665
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rl2na",
+    "excluded": false
+   },
+   {
+    "cid": 1,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.2247484927971123,
+    "se": 0.09180644689682242,
+    "seeds": [
+     0.3029745228899022,
+     0.04177517315838486,
+     0.3294957823430498
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rl2na",
+    "excluded": false
+   },
+   {
+    "cid": 1,
+    "mode": "sto",
+    "n": 3,
+    "mean": 0.21894483002445972,
+    "se": 0.09695359078032169,
+    "seeds": [
+     0.30086518280828994,
+     0.02577825381498163,
+     0.3301910534501076
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rl2na",
+    "excluded": false
+   },
+   {
+    "cid": 4,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.21791831989927837,
+    "se": 0.014209565779210358,
+    "seeds": [
+     0.21581270452588797,
+     0.19442708417773247,
+     0.2435151709942147
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rl2na",
+    "excluded": false
+   },
+   {
+    "cid": 4,
+    "mode": "sto",
+    "n": 3,
+    "mean": 0.11880159003259096,
+    "se": 0.06894500271060947,
+    "seeds": [
+     0.004310081819615637,
+     0.10949652816634625,
+     0.242598160111811
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rl2na",
+    "excluded": false
+   },
+   {
+    "cid": 23,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.23775603013928048,
+    "se": 0.006349156253254949,
+    "seeds": [
+     0.24610784296722463,
+     0.22529635814134963,
+     0.2418638893092672
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rl2na",
+    "excluded": false
+   },
+   {
+    "cid": 23,
+    "mode": "sto",
+    "n": 3,
+    "mean": 0.000919973548863911,
+    "se": 0.0007862734717653863,
+    "seeds": [
+     0.002484457683749497,
+     0.0,
+     0.000275462962842236
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rl2na",
+    "excluded": false
+   },
+   {
+    "cid": 22,
+    "mode": "det",
+    "n": 3,
+    "mean": 0.22985586999695642,
+    "se": 0.034429067103477186,
+    "seeds": [
+     0.20340827308245935,
+     0.29813850469266373,
+     0.18802083221574625
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rl2na",
+    "excluded": false
+   },
+   {
+    "cid": 22,
+    "mode": "sto",
+    "n": 3,
+    "mean": 0.22997571662158914,
+    "se": 0.03431859041324835,
+    "seeds": [
+     0.20390916133571105,
+     0.2979971563133101,
+     0.18802083221574625
+    ],
+    "src": "native/results/bench_fair/paper/e4a/r2/tune/rl2na",
+    "excluded": false
+   }
+  ],
+  "next": [
+   {
+    "cid": 0,
+    "mode": "det",
+    "mean": 0.3127124563907273,
+    "se": 0.07567891355308524
+   },
+   {
+    "cid": 23,
+    "mode": "det",
+    "mean": 0.23775603013928048,
+    "se": 0.006349156253254949
+   }
+  ]
+ }
+}

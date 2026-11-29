@@ -1,0 +1,173 @@
+% Fig. 1 (fig:arch): overall architecture with dimensions, task-suite configuration.
+% Spec: figs/FIGURE-SPEC.md, Figure 1. Units: 1 = 1 mm. Data flow left to right.
+\documentclass[border=2pt]{standalone}
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+
+% ======================= agent boundary =======================
+\draw[boundary] (28,-37) rectangle (150,41);
+\node[anchor=north west,font=\fl\sffamily\bfseries,text=black!70] at (29.5,40) {agent: parameters $\theta$};
+\node[dim,anchor=north east,align=right] at (148.5,40)
+  {$P=23{,}882$ gradient-trained parameters\\(suite configuration)};
+
+% ======================= inputs =======================
+\node[lab] (x)  at (5,0)   {$x_t$};
+\node[lab] (ap) at (5,-12) {$a_{t-1}$};
+
+% ======================= encoder phi (F, outside the agent) =======================
+\node[frz,opt,minimum width=20mm,minimum height=8mm,font=\fd\sffamily] (enc1) at (10.5,13)
+  {conv $3{\times}3$, $C_1$,\\ReLU, pool $2{\times}2$};
+\node[frz,opt,minimum width=20mm,minimum height=8mm,font=\fd\sffamily] (enc2) at (10.5,22.5)
+  {conv $3{\times}3$, $C_2$,\\ReLU};
+\node[lab,anchor=south west,inner sep=0.5pt] at (enc2.north west) {encoder $\phi$};
+\tagon{enc2}{F}
+\draw[thin] (x.north) -- node[dim,right,pos=.45]{image} (x.north |- enc1.south);
+\draw[thin] (enc1.north) -- (enc2.south);
+\node[dim,anchor=south west,align=left] at (0.5,31) {$49\,C_2$ features\\($14{\times}14$ input)};
+
+% ======================= concatenation and GRU =======================
+\node[op] (cat) at (34,-6) {\fd$[\cdot,\cdot]$};
+\draw[act] (x.east) -- node[dim,above,pos=.35]{$n_i{=}24$} (34,0) -- (cat.north);
+\draw[act] (ap.east) -- node[dim,below,pos=.4]{$n_o{=}3$} (34,-12) -- (cat.south);
+
+\node[frz,minimum width=30mm,minimum height=22mm] (gru) at (61,-6) {};
+\node[font=\fl\sffamily\bfseries] at (61,-3) {GRU};
+\node at (61,-8.5) {$\rho_t,\ z_t,\ n_t$};
+\draw[act] (cat.east) -- node[dim,above]{$u_t$} node[dim,below]{27} (gru.west |- cat);
+\node[dim,anchor=north] at (61,-18) {$H=64$;\ 17{,}728\\$W_x\ 192{\times}27$,\ $U_h\ 192{\times}64$};
+% recurrence loop h_{t-1} -> h_t on top of the GRU
+\draw[act,rounded corners=2pt] (70,5) -- (70,10) -- (52,10) -- (52,5.4);
+\node[dim,anchor=north] at (61,9.7) {$h_{t-1}$};
+
+% ======================= head selection (S) =======================
+\node[rule,minimum width=24mm,minimum height=7mm] (sel) at (66,16) {head selection $c_t$};
+\tagon{sel}{S}
+\node[dim,anchor=east,align=right] at (53,16) {reward predictors,\\100 weights per head};
+
+% ======================= policy heads (stack of E=4) =======================
+\foreach \k in {3,2,1} {
+  \node[frz,minimum width=22mm,minimum height=10mm] at (98+1.5*\k,4+1.5*\k) {};
+}
+\node[frz,minimum width=22mm,minimum height=10mm] (pol) at (98,4) {};
+\node at (98,5.4) {$W_\mu^{(c)},\,b_\mu^{(c)}$};
+\node[dim] at (98,1.6) {head $c_t$ of $E{=}4$};
+\node[dim,anchor=north] at (98,-1.2) {$3{\times}64$ each; 780};
+\draw[write] (sel.east) -- (96.5,16) -- node[dim,right,pos=.2]{$c_t$} (96.5,9.1);
+
+% ======================= skip pathway: slow S and fast F =======================
+\node[frz,minimum width=16mm,minimum height=7mm] (S) at (98,33.5) {$S^{(c)}$};
+\node[pla,minimum width=16mm,minimum height=7mm] (F) at (98,24.5) {$F^{(c)}$};
+\node[junc] (jx) at (24,0) {};
+\draw[line width=.6pt] (jx) -- (24,29);
+\node[junc] at (24,29) {};
+\draw[line width=.6pt] (24,29) -- node[dim,above,pos=.35]{skip (observation only)} (86,29);
+\draw[act] (86,29) |- (S.west);
+\draw[act] (86,29) |- (F.west);
+\node[dim,anchor=south east] at (85,33.5) {$24{\times}3$ per head; 288};
+\node[dim,anchor=north east] at (85,24.5) {$24{\times}3$ per head; 288};
+
+% ======================= sum and sampling =======================
+\node[op] (sum) at (118.5,4) {$+$};
+\draw[act] (pol.east) -- (sum.west);
+\draw[act] (S.east) -- (117,33.5) -- (117,6);
+\draw[act,draw=cPlaD] (F.east) -- (120,24.5) -- (120,6);
+\node[op,minimum size=7mm] (smp) at (138,4) {\fd$\sim$};
+\draw[act] (sum.east) -- node[above]{$\mu_t$} (smp.west);
+\node[dim,anchor=south] at (138,9.3) {$s_t=\sigma_0\kappa_n(1{+}\kappa_a\alpha_t)$};
+\node[dim,anchor=north east] at (135,0.2) {$\tanh(\mu_t+s_t\xi_t)$};
+
+% external drive port, directly below the sampling node
+\node[draw=cMemD,fill=cMem,line width=.5pt,isosceles triangle,isosceles triangle apex angle=60,
+      shape border rotate=90,inner sep=0pt,minimum size=3.4mm] (port) at (138,-10) {};
+\draw[read] (port.apex) -- (smp.south);
+\node[dim,anchor=west,align=left] at (140.3,-10.6) {external\\drive $d_o$};
+
+% ======================= value head =======================
+\node[frz,minimum width=22mm] (val) at (98,-12) {$w_v,\ s_v,\ b_v$};
+\node[dim,anchor=west] at (val.east) {$V_t$;\ 89};
+
+% ======================= auxiliary heads =======================
+\node[frzl,minimum width=22mm] (aux) at (98,-27) {$\zeta_t$, tanh};
+\node[dim,anchor=north] at (98,-31.1) {$Z=32$};
+\node[lab,text=black!70] (o1) at (114,-22.5) {$\widehat{\Delta x}_t$};
+\node[lab,text=black!70] (o2) at (114,-27)   {$\hat r_t$};
+\node[lab,text=black!70] (o3) at (114,-31)   {$\hat e_t$};
+\draw[decorate,decoration={brace,amplitude=1.2mm},draw=black!60,line width=.4pt] (117.6,-20.5) -- (117.6,-33);
+\node[dim,anchor=west,align=left] at (119.2,-26.8) {auxiliary\\losses only\\(4{,}709)};
+\foreach \o in {o1,o2,o3} \draw[actl] (aux.east) -- (\o.west);
+
+% GRU output bus
+\draw[line width=.6pt] (gru.east |- 0,-6) -- (81,-6);
+\node[junc] at (81,-6) {};
+\draw[act] (81,-6) |- node[above,pos=.75]{$h_t$} (pol.west);
+\draw[act] (81,-6) |- (val.west);
+\draw[actl] (81,-6) |- (aux.west);
+\node[dim,anchor=east,text=black!70] at (80.5,-27) {$[h_t,a_t]$};
+% linear skip W_p, w_r from [h_t,a_t] to the auxiliary outputs, under box 14
+\draw[actl,rounded corners=1pt] (81,-27) -- (81,-34.6) -- (110.5,-34.6) -- (110.5,-31.6) -- (o3.west);
+\node[dim,anchor=south,text=black!60] at (66,-34.6) {linear $W_p,w_r$};
+% x_t into the value head (via s_v), a_t into the auxiliary layer (stubs)
+\draw[thin] (91,-20.3) -- (91,-16);
+\node[dim,anchor=east] at (91,-19.6) {$x_t$};
+\draw[actl] (104,-19) -- (104,-23);
+\node[dim,anchor=east,text=black!70] at (104,-19.6) {$a_t$};
+
+% ======================= action out, failure memory (S, outside) =======================
+\node[lab,fill=white] (a) at (150,4) {$a_t$};
+\draw[act] (smp.east) -- (a.west);
+\node[mem,opt,minimum width=19mm,minimum height=15mm] (fm) at (165,4) {failure\\memory\\[1pt]{\fd$65{,}536{\times}8$}\\[-1pt]{\fd scores}};
+\tagon{fm}{S}
+\node[dim,anchor=north] at (165,-3.9) {action filter};
+\node[junc] (ja) at (153.2,4) {};
+\draw[line width=.6pt] (a.east) -- (ja);
+\draw[act] (ja) -- (fm.west);
+\node[lab] (at) at (181,4) {$\tilde a_t$};
+\draw[read] (fm.east) -- (at.west);
+\node[box,minimum width=16mm,minimum height=7mm] (env) at (180,-14) {environment};
+\draw[act] (at.south) -- (at.south |- env.north);
+
+% key: quantised x_t, routed outside and above the boundary
+\draw[thin,rounded corners=1pt] (24,29) -- (24,44) -- (165,44) -- (fm.north);
+\node[dim,anchor=south] at (100,44) {key: quantised $x_t$};
+
+% own sample a_t back to the input as a_{t-1}, leaving before the failure memory, along the bottom
+\draw[thin,rounded corners=1pt] (ja) -- (153.2,-40.5) -- (5,-40.5) -- (ap.south);
+\node[dim,anchor=south] at (60,-40.5) {own sample $a_t$ (next step: $a_{t-1}$), not $\tilde a_t$};
+
+% ======================= skill library (M) and retrieval memory (F) =======================
+\node[mem,opt,minimum width=20mm] (sk) at (114,-49) {skill library};
+\tagon{sk}{M}
+\node[mem,opt,minimum width=20mm] (rm) at (138,-49) {retrieval\\memory};
+\tagon{rm}{F}
+\node[junc,fill=cMemD] (jm) at (138,-42.8) {};
+\draw[read,-] (sk.north) |- (jm);
+\draw[read,-] (rm.north) -- (jm);
+\draw[bridge] (136.6,-40.5) -- (139.4,-40.5);
+\draw[read] (jm) -- (port.south);
+
+% encoder -> retrieval memory (key), along the bottom outside the boundary
+\draw[thin,rounded corners=1pt] (enc2.west) -- (-1.5,22.5) -- (-1.5,-56) -- (135,-56) -- (135,-53);
+\node[dim,anchor=north] at (60,-56) {key $\phi(x_t)$};
+% retrieval error -> encoder (the only learning signal in this figure)
+\draw[grad,rounded corners=1pt] (141,-53) -- (141,-59.5) -- (-4.5,-59.5) -- (-4.5,13) -- (enc1.west);
+\node[dim,anchor=north,text=cGrad] at (100,-59.5) {retrieval error};
+
+% ======================= legend strip =======================
+\begin{scope}[shift={(-4,-70)}]
+  \legbox{0}{0}{frz}{gradient-trained, frozen at deployment}
+  \legbox{50}{0}{pla}{plastic at deployment}
+  \legbox{86}{0}{mem}{non-parametric memory}
+  \legbox{126}{0}{rule}{non-gradient rule / statistic}
+  \legbox{0}{-5.5}{box,opt}{optional / experiment-specific}
+  \node[tagc] at (52.5,-5.5) {S}; \node[note,anchor=west] at (54.5,-5.5) {task suite};
+  \node[tagc] at (73,-5.5) {M}; \node[note,anchor=west] at (75,-5.5) {repeated matches};
+  \node[tagc] at (100,-5.5) {F}; \node[note,anchor=west] at (102,-5.5) {few-shot};
+  \node[tagc] at (118,-5.5) {B}; \node[note,anchor=west] at (120,-5.5) {public benchmarks};
+  \legarrow{0}{-11}{act}{activation at step $t$}
+  \legarrow{43}{-11}{read}{read from memory (changes the action)}
+  \legarrow{103}{-11}{write}{non-gradient write / selection}
+  \legarrow{150}{-11}{grad}{learning signal}
+\end{scope}
+\end{tikzpicture}
+\end{document}

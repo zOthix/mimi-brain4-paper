@@ -1,0 +1,18 @@
+header sha 8e21ecc47dc3f420 from allround 04d416cf
+header /tmp/tmp.R9bxmvapQI/brain4_fmem.h b3 1
+OK   settings pos=0,keep=1,slots=65536,k=1.5     records 60000 max|a_c - a_py| 2.38e-07 over-tol 0 counters-equal True (still 10812 paid 0 failed 636 biased 26232 evicted 119; acts leaned 26232)
+OK   settings pos=0,keep=1,slots=65536,k=0.5     records 60000 max|a_c - a_py| 1.19e-07 over-tol 0 counters-equal True (still 10953 paid 0 failed 1211 biased 27183 evicted 122; acts leaned 27183)
+OK   settings pos=0,keep=1,slots=65536,k=3       records 60000 max|a_c - a_py| 4.77e-07 over-tol 0 counters-equal True (still 11587 paid 0 failed 510 biased 25926 evicted 132; acts leaned 25926)
+OK   settings -                                  records 60000 max|a_c - a_py| 1.19e-07 over-tol 0 counters-equal True (still 11847 paid 3766 failed 1450 biased 32808 evicted 1885; acts leaned 32808)
+OK   settings slots=16,k=1.5                     records 60000 max|a_c - a_py| 2.38e-07 over-tol 0 counters-equal True (still 11345 paid 3625 failed 1701 biased 27057 evicted 18822; acts leaned 27057)
+OK   settings pos=1,keep=0.99,slots=64,k=1       records 60000 max|a_c - a_py| 1.19e-07 over-tol 0 counters-equal True (still 10697 paid 3928 failed 922 biased 31000 evicted 14060; acts leaned 30985)
+VERDICT PASS fmem.py matches brain4_fmem.h to 1e-05
+---- old header, b3 absent (must be the old PASS):
+header <worktree:paper-e34>/native/src/brain4_fmem.h b3 0
+OK   settings pos=0,keep=1,slots=65536,k=1.5     records 60000 max|a_c - a_py| 2.38e-07 over-tol 0 counters-equal True (still 10812 paid 0 failed 636 biased 26230 evicted 262; acts leaned 26230)
+OK   settings pos=0,keep=1,slots=65536,k=0.5     records 60000 max|a_c - a_py| 1.19e-07 over-tol 0 counters-equal True (still 10933 paid 0 failed 1211 biased 27143 evicted 259; acts leaned 27143)
+OK   settings pos=0,keep=1,slots=65536,k=3       records 60000 max|a_c - a_py| 4.77e-07 over-tol 0 counters-equal True (still 11584 paid 0 failed 508 biased 25920 evicted 269; acts leaned 25920)
+OK   settings -                                  records 60000 max|a_c - a_py| 1.19e-07 over-tol 0 counters-equal True (still 11863 paid 3760 failed 1449 biased 32643 evicted 3412; acts leaned 32643)
+OK   settings slots=16,k=1.5                     records 60000 max|a_c - a_py| 2.38e-07 over-tol 0 counters-equal True (still 11376 paid 3638 failed 1705 biased 26563 evicted 19757; acts leaned 26563)
+OK   settings pos=1,keep=0.99,slots=64,k=1       records 60000 max|a_c - a_py| 1.19e-07 over-tol 0 counters-equal True (still 10827 paid 3663 failed 1774 biased 28285 evicted 17239; acts leaned 28285)
+VERDICT PASS fmem.py matches brain4_fmem.h to 1e-05

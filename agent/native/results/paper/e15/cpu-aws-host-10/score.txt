@@ -1,0 +1,3 @@
+GYMSCORE train -1.0000 heldout 0.5135
+GYMSCORE train -1.0000 heldout 0.4934
+E15-CPU SAME [0.5135, 0.4934] vs 0.5135 0.4934
