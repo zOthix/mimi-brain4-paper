@@ -1,0 +1,33 @@
+== blind (way dbe, minds c1 c2 c3 c4 c5 c6, blocks 8710000 8720000 8730000)
+arm       bandit3  cuemap5 relevant delaymat hiddengo cuecorne sequence linearru  score
+nofm        0.178    0.099    0.057    0.005    0.089    0.005    0.007    0.094  0.0668
+fm          0.052    0.232    0.057    0.001    0.062    0.002    0.004    0.092  0.0626
+sa          0.144    0.543    0.057    0.001    0.109    0.002    0.003    0.092  0.1187
+pc          0.322    0.614    0.057    0.001    0.095    0.002    0.009    0.092  0.1489
+ad          0.052    0.231    0.057    0.001    0.065    0.001    0.004    0.092  0.0630
+saad        0.142    0.545    0.057    0.001    0.100    0.002    0.004    0.092  0.1178
+all      (missing: c1 c2 c3 c4 c5 c6)
+== ho (way dbe, minds c1 c2 c3 c4 c5 c6, blocks 8710000 8720000 8730000)
+arm        harlow     maze probreve distract     tool   detour watermaz  observe  bandit4  context  score
+nofm        0.423    0.294    0.785    0.479    0.030    0.284    0.380    0.365    0.488    0.496  0.4025
+fm          0.424    0.728    0.786    0.434    0.025    0.478    0.364    0.362    0.489    0.488  0.4580
+sa       (missing: c1 c2 c3 c4 c5 c6)
+pc          0.424    0.728    0.786    0.254    0.025    0.478    0.364    0.362    0.489    0.254  0.4165
+ad       (missing: c1 c2 c3 c4 c5 c6)
+saad        0.424    0.732    0.786    0.421    0.034    0.475    0.377    0.370    0.489    0.487  0.4594
+all      (missing: c1 c2 c3 c4 c5 c6)
+BLIND sa - fm +0.0561 (se 0.0019)   sa - nofm +0.0519 (se 0.0032)
+BLIND pc - fm +0.0863 (se 0.0042)   pc - nofm +0.0821 (se 0.0024)
+BLIND ad - fm +0.0003 (se 0.0008)   ad - nofm -0.0038 (se 0.0032)
+BLIND saad - fm +0.0552 (se 0.0017)   saad - nofm +0.0511 (se 0.0034)
+HO saad - fm score +0.0015 (se 0.0019)
+HO saad - fm maze +0.0037 (se 0.0021)
+HO saad - fm detour -0.0031 (se 0.0205)
+HO saad - fm distract -0.0133 (se 0.0125)
+HO saad - fm context -0.0013 (se 0.0008)
+HO pc - fm score -0.0415 (se 0.0023)
+HO pc - fm maze +0.0000 (se 0.0000)
+HO pc - fm detour +0.0000 (se 0.0000)
+HO pc - fm distract -0.1802 (se 0.0193)
+HO pc - fm context -0.2348 (se 0.0229)
+VERDICT PASS fmem2 blind +0.0552 (se 0.0017) held-out +0.0015 (se 0.0019) maze +0.0037 (0.0021) detour -0.0031 (0.0205)

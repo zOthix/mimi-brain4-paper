@@ -1,4 +1,4 @@
-# Code and data for "Deployment-Time Plasticity and Experience-Driven Memory in a Compact Recurrent Reinforcement Learner: A Pre-Registered Empirical Study"
+# Code and data for "Deployment-Time Plasticity and Experience-Driven Memory in a Compact Recurrent Reinforcement Learner: An Empirical Study with Pre-Specified Decision Rules"
 
 This repository holds the code and the result files behind the numbers reported in the paper: the agent library
 (libbrain4, called "Mimi" in our public material), the task suite and its scorer, the baselines, the pre-registered
@@ -26,6 +26,7 @@ lists the original commit of every snapshot.
 | `fewshot/` | E8 | the Omniglot reader (`native/image/b4_omni.c`), the Vinyals splits, the three raised encoders (`w64.b4`), the reads, the prototypical-network baseline and its logs |
 | `xland/` | E9c | the XLand-MiniGrid adapter and RL2 baseline (`native/bench/xland`), evaluation files, verdict |
 | `rules/` | all | the pre-registration plan (`p0-runplan.md`); each experiment's own rule is in its snapshot's `native/findings/paper_*.md` |
+| `followup-fmem2/` | Section 7.4 / Supplement S18 (follow-up, not pre-registered) | the revised failure memory (`brain4_fmem.h` v2: switches sa, pc, ad), its probe, runner and verdict reader, the lives of 6 minds x 3 blocks and the verdict; see its README |
 | `figures/` | Figs. 1-6 | TikZ sources of the method figures, `make_data_figs.py` and the summary data it plots (`figures/data/*.json`) |
 
 `native/findings/*.md` are the lab notes written while the experiments ran: the rule of each experiment (committed before
@@ -72,6 +73,7 @@ Each command prints the table and the VERDICT line of its pre-registered rule.
 | R3 | `matches/` | `python3 native/fight/paper_e6_verdict.py --c native/results/fight/e6c2 --cref native/results/fight/e6c2 --seeds-c 51,52,53,54,55,56,57,58,59,60` | +3.64 [+2.29, +4.99]; PASS |
 | E8 | `fewshot/` | `python3 native/image/paper-e8-verdict.py` | 5-way 1-shot 0.8832 vs protonet 0.9631; FAIL |
 | E9c | `xland/` | `python3 native/bench/xland/paper_e9c_verdict.py` | B2 3.6561 vs RL2 5.3264, diff -1.670 [-2.056, -1.285]; FAIL |
+| Follow-up (7.4) | `followup-fmem2/` | `python3 native/gym/fmem2-verdict.py` | blind 0.063 -> 0.118, +0.0552 (se 0.0017); held-out +0.0015 (se 0.0019); PASS |
 
 The exact usage of each script is in its header comment; the "read" sections of `native/findings/paper_*.md` give the
 command that produced the committed verdict.

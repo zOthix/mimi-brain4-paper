@@ -22,6 +22,7 @@ editors and reviewers on request.
 | `xland/` | a8b0f04c7f1347eeaadf0149d74b3b0dece4605a | paper-e9c | E9c |
 | `rules/p0-runplan.md` | e438bb771b811c20835c0eec4db15c1509c226cd | paper-2026-11 | pre-registration plan |
 | `figures/` | ec9ba2a497c20d3623407ce69d98012d93d64f2c | paper-rewrite-2026-11-27 | figures |
+| `followup-fmem2/` | cd37138abc6ac1a5dce512ebd30a7d141440fdb3 | playmix-brain4-fmem2 (rule and switches 52185791, verdict 07b3b7a3; lives of jobs 3615-3620) | follow-up of Section 7.4 (not pre-registered in the paper's plan; own rule `fmem2`) |
 
 The patches in `matches/cores/` turn `matches/native` (src, fight, gym, CMakeLists.txt) into the core of that cell:
 `cp -r matches cell-d && cd cell-d && git apply cores/cell-d_paper-e6-rt.patch` (or `patch -p1`).
@@ -37,3 +38,6 @@ The patches in `matches/cores/` turn `matches/native` (src, fight, gym, CMakeLis
 3. Three baseline verdict scripts (`paper_e3.py`, `paper_r1_verdict.py`, `paper_r2.py`) read the agent's verdict
    files with `git show origin/paper-e1:...`; they now read the same files from `../agent/`.
 4. Large binaries left out are listed in the README ("Not included").
+5. `followup-fmem2/` holds only the follow-up's files (not a full core snapshot); `brain4_pmath.h` is the copy already in
+   `agent-current/`; `native/findings/brain_v4_failmem-s17.md` is section 17 of the lab notes `brain_v4_failmem.md`; the
+   E1-CURRENT minds are not duplicated (hashes only).

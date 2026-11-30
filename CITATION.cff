@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the paper below."
-title: "Code and data for: Deployment-Time Plasticity and Experience-Driven Memory in a Compact Recurrent Reinforcement Learner: A Pre-Registered Empirical Study"
+title: "Code and data for: Deployment-Time Plasticity and Experience-Driven Memory in a Compact Recurrent Reinforcement Learner: An Empirical Study with Pre-Specified Decision Rules"
 type: software
 license: "LicenseRef-PolyForm-Noncommercial-1.0.0"
 version: "paper-1.0"
@@ -16,7 +16,7 @@ authors:
     affiliation: "Department of Computer Science, National University of Modern Languages (NUML), Islamabad, Pakistan"
 preferred-citation:
   type: article
-  title: "Deployment-Time Plasticity and Experience-Driven Memory in a Compact Recurrent Reinforcement Learner: A Pre-Registered Empirical Study"
+  title: "Deployment-Time Plasticity and Experience-Driven Memory in a Compact Recurrent Reinforcement Learner: An Empirical Study with Pre-Specified Decision Rules"
   authors:
     - family-names: "Aitsam"
       given-names: "Rana"

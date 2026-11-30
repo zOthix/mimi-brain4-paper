@@ -1,0 +1,18 @@
+MODES bandit3 sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.1 planner_s 0.0 habit_unc 0.84 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit 234.3 planner 0.0 acts_steer_senses 0.09 way2 0.456 way_changes 11.9
+MODES cuemap5 sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.1 planner_s 0.0 habit_unc 0.71 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit 318.6 planner 0.0 acts_steer_senses 0.07 way2 0.522 way_changes 12.1
+MODES relevantfeature sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.2 planner_s 0.0 habit_unc 0.70 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit 102.8 planner 0.0 acts_steer_senses 0.05 way2 0.549 way_changes 12.7
+MODES delaymatch sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.1 planner_s 0.0 habit_unc 0.94 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit -74.2 planner 0.0 acts_steer_senses 0.08 way2 0.447 way_changes 12.1
+MODES hiddengoal sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.1 planner_s 0.0 habit_unc 0.98 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit 6.6 planner 0.0 acts_steer_senses 0.14 way2 0.318 way_changes 11.2
+MODES cuecorner sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.0 planner_s 0.0 habit_unc 1.00 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit -5.4 planner 0.0 acts_steer_senses 0.19 way2 0.505 way_changes 11.0
+MODES sequence4 sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.2 planner_s 0.0 habit_unc 0.97 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit -130.2 planner 0.0 acts_steer_senses 0.12 way2 0.381 way_changes 11.2
+MODES linearrule sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.0 planner_s 0.0 habit_unc 0.74 model_unrel 1.00 mode_changes 0.0 searches 0 rethinks 0 reward_per_1000_habit 155.9 planner 0.0 acts_steer_senses 0.05 way2 0.546 way_changes 11.7
+MODESALL sleep 1.000 invest 0.000 plan 0.000 planner_steps 0 planner_Gflop 0.00 habit_Gflop 13.38 habit_s 4.1 planner_s 0.0 searches 0 rethinks 0
+GYM bandit3 2 32 0 120.0 120.0 12000 119.5 0.352 0.005 0.001
+GYM cuemap5 2 32 17 158.5 137.0 158 142.7 0.657 0.287 0.006
+GYM relevantfeature 2 32 0 150.0 150.0 12000 148.1 0.566 0.012 0.003
+GYM delaymatch 2 32 0 120.0 120.0 12000 119.7 0.349 0.003 0.001
+GYM hiddengoal 2 32 8 100.0 90.9 12000 92.6 0.222 0.076 0.013
+GYM cuecorner 2 32 0 100.0 100.0 12000 99.8 0.032 0.002 0.001
+GYM sequence4 2 32 1 150.0 146.6 12000 147.5 0.035 0.017 0.003
+GYM linearrule 2 32 0 250.0 250.0 12000 242.3 0.571 0.030 0.005
+GYMSCORE train -1.0000 heldout -1.0000
