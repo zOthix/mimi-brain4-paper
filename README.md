@@ -1,7 +1,11 @@
 # Code and data for "Deployment-Time Plasticity and Experience-Driven Memory in a Compact Recurrent Reinforcement Learner: An Empirical Study with Pre-Specified Decision Rules"
 
+The agent studied in the paper is called **Mimi**: a compact recurrent RL agent (a gated recurrent actor-critic with a
+meta-learned initialisation, a small plastic parameter subset and experience-driven memories). The paper uses the name
+Mimi throughout; in the code the agent library is `libbrain4` ("brain v4").
+
 This repository holds the code and the result files behind the numbers reported in the paper: the agent library
-(libbrain4, called "Mimi" in our public material), the task suite and its scorer, the baselines, the pre-registered
+(libbrain4, i.e. Mimi), the task suite and its scorer, the baselines, the pre-registered
 decision rules, the result files with their verdicts, and the figure scripts.
 
 Licence: **PolyForm Noncommercial 1.0.0** (`LICENSE`). Research, teaching and other non-commercial use are allowed.
